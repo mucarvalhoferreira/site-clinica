@@ -1,3015 +1,463 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Centro Odontológico Imperial</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #ffffff;
-            color: #243447;
-        }
-
-        header {
-    background: linear-gradient(160deg, #082d52 0%, #07325d 64%, #0b4771 100%);
-    padding: 15px 1%;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 16px;
-    align-items: center;
-    border-bottom: 3px solid #00cfff;
-    box-shadow:
-    0 8px 15px rgba(0, 220, 255, 0.9),
-    0 12px 35px rgba(0, 220, 255, 0.7),
-    0 0 50px rgba(0, 220, 255, 0.8);
-position: relative;
-z-index: 2;
-}
-
-        header h1 {
-    color: white;
-    font-family: 'Cinzel', serif;
-    line-height: 1.1;
-}
-
-        nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-width: 0;
-    gap: clamp(8px, 1.2vw, 24px);
-    margin-right: 0;
-}
-
-nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 8px 10px;
-    color: #fff;
-    text-decoration: none;
-    text-align: center;
-    font: 600 16px 'Lora', Georgia, serif;
-    white-space: nowrap;
-    background: linear-gradient(180deg, #194971, #10375b);
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(2, 17, 33, 0.3);
-    transition: color 180ms ease, box-shadow 180ms ease;
-}
-
-nav a:hover,
-nav a:focus-visible {
-    color: #ffe3a0;
-    box-shadow: 0 2px 8px rgba(2, 17, 33, 0.55);
-}
-
-nav a:focus-visible {
-    outline: 2px solid rgba(201, 154, 46, 0.75);
-    outline-offset: 2px;
-}
-
-header .header-telefone {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 8px;
-    justify-self: end;
-    padding: 8px 0 8px 16px;
-    border-left: 1px solid rgba(201, 154, 46, 0.75);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transform: none;
-    transition: color 180ms ease;
-}
-
-header .header-telefone i {
-    color: #c99a2e;
-    font-size: 15px;
-}
-
-header .header-telefone:hover {
-    color: #e9b94e;
-}
-
-header .header-telefone:focus-visible {
-    outline: 2px solid #c99a2e;
-    outline-offset: 4px;
-}
-
-        .inicio {
-            min-height: 500px;
-            padding: 100px 8%;
-            background-color: #102b46;
-background-image: url("imagens/fundo-inicio.webp");
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-        }
-
-        .inicio h2 {
-            font-size: 46px;
-            max-width: 600px;
-            color: #102b46;
-            margin-bottom: 20px;
-        }
-
-        .inicio p {
-            font-size: 18px;
-            max-width: 500px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
-
-        .botao {
-    display: inline-flex;
-        align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    background: linear-gradient(180deg, #ffe58a, #ffc52e 55%, #d99500);
-    color: #082747 !important;
-
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-
-    padding: 17px 30px;
-    border-radius: 50px;
-    border: 2px solid #ffdf70;
-
-    box-shadow:
-        0 0 12px rgba(255, 195, 40, 0.7),
-        0 0 25px rgba(255, 180, 0, 0.35);
-
-    text-decoration: none;
-}
-
-        .sobre {
-            padding: 90px 8%;
-            background-color: #b9cedd;
-        }
-
-        .sobre h2 {
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 38px;
-            margin-bottom: 14px;
-        }
-
-        .sobre-conteudo {
-            max-width: 1180px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-            align-items: start;
-            gap: 36px;
-        }
-
-        .sobre-destaque {
-            color: #6d5012;
-            font-size: 21px;
-            font-weight: 700;
-            line-height: 1.5;
-            margin-bottom: 18px;
-        }
-
-        .sobre-apresentacao {
-            max-width: 650px;
-            color: #102b46;
-            font-family: 'Playfair Display', serif;
-            line-height: 1.8;
-            font-size: 20px;
-            font-weight: 500;
-        }
-
-        .sobre-valores {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 32px;
-        }
-
-        .sobre-valor {
-            min-height: 112px;
-            padding: 18px 14px;
-            text-align: center;
-            border: 1px solid rgba(201, 154, 46, 0.32);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.82);
-            box-shadow: 0 10px 25px rgba(16, 43, 70, 0.06);
-        }
-
-        .sobre-valor i {
-            display: block;
-            color: #c99a2e;
-            font-size: 27px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 8px rgba(233, 185, 78, 0.28);
-        }
-
-        .sobre-valor strong {
-            color: #102b46;
-            font-size: 15px;
-        }
-
-        .sobre-foto {
-            min-width: 0;
-            display: grid;
-            gap: 16px;
-            align-self: stretch;
-            align-content: start;
-        }
-
-        .sobre-foto-miniaturas {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .sobre-foto-ambiente h3 {
-            margin: 0 0 8px;
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 16px;
-            line-height: 1.4;
-        }
-
-        .sobre-foto-item {
-            position: relative;
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border: 5px solid #081c30;
-            outline: 1px solid rgba(214, 173, 85, 0.45);
-            cursor: zoom-in;
-            border-radius: 18px;
-            box-shadow: 0 12px 28px rgba(16, 43, 70, 0.12);
-            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-        }
-
-        .sobre-foto-miniaturas .sobre-foto-item {
-            aspect-ratio: 2 / 1;
-        }
-
-        .sobre-foto-item img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .sobre-foto-item-vazio {
-            cursor: default;
-        }
-
-        .sobre-foto-item:not(.sobre-foto-item-vazio):hover {
-            transform: translateY(-2px);
-            outline-color: #d6ad55;
-            box-shadow: 0 16px 32px rgba(16, 43, 70, 0.18);
-        }
-
-        .sobre-foto-item:focus-visible {
-            outline: 3px solid #102b46;
-            outline-offset: 3px;
-        }
-
-        #localizacao {
-            padding: 72px 8%;
-            background-color: #102b46;
-        }
-
-        #localizacao .localizacao-conteudo {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        #localizacao h2 {
-            margin: 0 0 12px;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            font-size: 34px;
-            text-align: center;
-        }
-
-        #localizacao .localizacao-apresentacao {
-            margin: 0 0 30px;
-            color: #ffffff;
-            font-size: 16px;
-            line-height: 1.7;
-            text-align: center;
-        }
-
-        #localizacao .localizacao-layout {
-            display: grid;
-            grid-template-columns: minmax(290px, 0.9fr) minmax(0, 1.1fr);
-            align-items: stretch;
-            gap: 28px;
-        }
-
-        #localizacao .localizacao-endereco {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 28px 30px;
-            border: 1px solid rgba(201, 154, 46, 0.35);
-            border-radius: 20px;
-            background: linear-gradient(145deg, #ffffff, #fbfaf7);
-            box-shadow: 0 14px 34px rgba(16, 43, 70, 0.1);
-        }
-
-        #localizacao .localizacao-identidade {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        #localizacao .localizacao-icone {
-            flex: 0 0 52px;
-            width: 52px;
-            height: 52px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(201, 154, 46, 0.3);
-            border-radius: 50%;
-            background: rgba(201, 154, 46, 0.1);
-            color: #c99a2e;
-            font-size: 22px;
-        }
-
-        #localizacao address {
-            margin: 0;
-            display: grid;
-            padding: 5px 0;
-            border-top: 1px solid rgba(16, 43, 70, 0.1);
-            border-bottom: 1px solid rgba(16, 43, 70, 0.1);
-            color: #102b46;
-            font-size: 16px;
-            font-weight: 700;
-            font-style: normal;
-            line-height: 1.5;
-        }
-
-        #localizacao .localizacao-identidade strong {
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 19px;
-            line-height: 1.4;
-        }
-
-        #localizacao address span {
-            padding: 8px 0;
-        }
-
-        #localizacao address span + span {
-            border-top: 1px solid rgba(16, 43, 70, 0.07);
-        }
-
-        #localizacao .localizacao-direcoes {
-            width: 100%;
-            min-height: 56px;
-            padding: 15px 22px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            border: 1px solid #c99a2e;
-            border-radius: 10px;
-            background: #c99a2e;
-            box-shadow: 0 7px 18px rgba(201, 154, 46, 0.22);
-            color: #102b46;
-            font-size: 17px;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-        }
-
-        #localizacao .localizacao-direcoes:hover {
-            transform: translateY(-2px);
-            background: #d3a844;
-            box-shadow: 0 11px 22px rgba(201, 154, 46, 0.28);
-        }
-
-        #localizacao .localizacao-direcoes:focus-visible {
-            outline: 3px solid rgba(16, 43, 70, 0.55);
-            outline-offset: 3px;
-        }
-
-        #localizacao .localizacao-mapa {
-            min-width: 0;
-            min-height: 360px;
-            overflow: hidden;
-            border: 1px solid rgba(201, 154, 46, 0.5);
-            border-radius: 20px;
-            background: #e8edf1;
-            box-shadow: 0 14px 34px rgba(16, 43, 70, 0.12);
-        }
-
-        #localizacao .localizacao-mapa iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            min-height: 360px;
-            border: 0;
-        }
-
-        @media (max-width: 860px) {
-            #localizacao .localizacao-endereco {
-                padding: 24px;
-            }
-
-            #localizacao .localizacao-identidade {
-                gap: 12px;
-            }
-
-            #localizacao .localizacao-icone {
-                flex-basis: 46px;
-                width: 46px;
-                height: 46px;
-                font-size: 20px;
-            }
-
-            #localizacao .localizacao-identidade strong {
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 760px) {
-            #localizacao {
-                padding: 55px 6%;
-            }
-
-            #localizacao h2 {
-                font-size: 28px;
-            }
-
-            #localizacao .localizacao-layout {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            #localizacao .localizacao-endereco {
-                gap: 18px;
-                padding: 22px;
-            }
-
-            #localizacao .localizacao-mapa,
-            #localizacao .localizacao-mapa iframe {
-                min-height: 300px;
-            }
-        }
-
-        footer {
-            background-color: #102b46;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        @media (min-width: 701px) and (max-width: 1280px) {
-            header {
-                display: flex;
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            nav {
-                width: 100%;
-                max-width: 100%;
-                margin-right: 0;
-                gap: 20px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            header .header-telefone {
-                margin-top: -8px;
-                padding: 8px 0 0;
-                border-top: 1px solid rgba(201, 154, 46, 0.45);
-                border-left: 0;
-            }
-        }
-
-        @media (min-width: 1281px) and (max-width: 1340px) {
-            nav {
-                gap: 6px;
-            }
-        }
-
-        @media (max-width: 700px) {
-            header {
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-                padding-inline: 4%;
-            }
-
-            nav {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                width: 100%;
-                max-width: 400px;
-                margin-right: 0;
-                gap: 8px 12px;
-                position: relative;
-                padding-top: 12px;
-            }
-
-            nav::before {
-                content: "";
-                position: absolute;
-                inset: 0 0 auto;
-                height: 2px;
-                background: linear-gradient(90deg, transparent, #e9b94e 20%, #fff0b5 50%, #e9b94e 80%, transparent);
-                box-shadow: 0 0 8px rgba(233, 185, 78, 0.75);
-            }
-
-            nav a,
-            nav a:hover,
-            nav a:focus-visible {
-                font-size: 14px;
-                background: transparent;
-                box-shadow: none;
-            }
-
-            nav a {
-                position: relative;
-            }
-
-            nav a::after {
-                content: "";
-                position: absolute;
-                bottom: 3px;
-                left: 50%;
-                width: 28px;
-                height: 1px;
-                background: #e9b94e;
-                transform: translateX(-50%);
-            }
-
-            header .header-telefone {
-                padding: 8px 0;
-                font-size: 14px;
-            }
-
-            .inicio h2 {
-                font-size: 34px;
-            }
-
-            .sobre {
-                padding: 70px 6%;
-            }
-
-            .sobre h2 {
-                font-size: 32px;
-            }
-
-            .sobre-apresentacao {
-                font-size: 17px;
-            }
-
-            .sobre-conteudo {
-                grid-template-columns: 1fr;
-                gap: 42px;
-            }
-
-            .sobre-valores {
-                grid-template-columns: 1fr;
-            }
-
-            .sobre-valor {
-                min-height: 96px;
-            }
-
-            .sobre-foto {
-                gap: 12px;
-            }
-
-            .sobre-foto-miniaturas {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            .sobre-foto-item {
-                border-radius: 14px;
-            }
-
-            .sobre-foto-item figcaption {
-                padding: 7px 9px;
-                font-size: 12px;
-            }
-        }
-        
-        
-        #tratamentos {
-            padding: 72px 8%;
-            text-align: center;
-            background-color: #8fafbe;
-        }
-
-        #tratamentos h2 {
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 34px;
-            margin-bottom: 30px;
-        }
-
-        .tratamentos-lista {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            grid-template-rows: repeat(3, minmax(58px, 1fr));
-            grid-auto-flow: row;
-            gap: 12px;
-            text-align: center;
-        }
-
-        #tratamentos .tratamentos-conteudo {
-            max-width: 1127px;
-            margin: 0 auto;
-            display: block;
-        }
-
-        #tratamentos .tratamentos-lista {
-            width: 100%;
-            max-width: 1127px;
-            margin: 0 auto;
-            grid-template-rows: none;
-            grid-auto-rows: auto;
-            justify-self: center;
-        }
-
-        @media (min-width: 901px) {
-            #tratamentos .tratamentos-conteudo {
-                position: relative;
-                left: 50%;
-                width: min(1127px, calc(100vw - 32px));
-                max-width: 1127px;
-                margin: 0;
-                transform: translateX(-50%);
-            }
-        }
-
-        #tratamentos .tratamento-item {
-            position: relative;
-            display: block;
-            min-height: 58px;
-            aspect-ratio: 2.08 / 1;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            width: 100%;
-            color: #102b46;
-            font: inherit;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 180ms ease, box-shadow 180ms ease;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="lentes"],
-        #tratamentos .tratamento-item[data-treatment="proteses"],
-        #tratamentos .tratamento-item[data-treatment="restauracoes"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="implantes"],
-        #tratamentos .tratamento-item[data-treatment="reabilitacao"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="clareamento"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="endodontia"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="profilaxia"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="ortodontia"] {
-            aspect-ratio: 2.08 / 1;
-        }
-
-        #tratamentos .tratamento-item-imagem {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
-            pointer-events: none;
-        }
-
-        #tratamentos .tratamento-item[data-treatment="reabilitacao"] {
-            --tratamento-arte-largura: 494;
-            --tratamento-foto: url("imagens/vilkasss-ai-generated-9431605.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="lentes"] {
-            --tratamento-arte-largura: 491;
-            --tratamento-foto: url("imagens/lentes-dentais-amostras-marfim.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="proteses"] {
-            --tratamento-arte-largura: 491;
-            --tratamento-arte-altura: 305;
-            --tratamento-foto: url("imagens/jaraquemada-teeth-2523397_1920.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="ortodontia"] {
-            --tratamento-arte-largura: 491;
-            --tratamento-arte-altura: 312;
-            --tratamento-foto: url("imagens/dd_uriberos-zoom-2367740.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="implantes"] {
-            --tratamento-arte-largura: 494;
-            --tratamento-arte-altura: 305;
-            --tratamento-foto: url("imagens/rhdostocker-dental-implant-10510067.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="clareamento"] {
-            --tratamento-arte-largura: 491;
-            --tratamento-arte-altura: 305;
-            --tratamento-foto: url("imagens/u_jlk8ezx283-smile-10464999.webp");
-        }
-
-        #tratamentos .tratamento-item[data-treatment="restauracoes"] {
-            --tratamento-arte-largura: 491;
-            --tratamento-arte-altura: 305;
-            --tratamento-foto: url("imagens/huertacs-odontology-4472925.webp");
-        }
-
-        #tratamentos .tratamento-foto-quadro {
-            position: absolute;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            container-type: size;
-            pointer-events: none;
-        }
-
-        #tratamentos .tratamento-foto-arte {
-            position: relative;
-            width: min(100%, calc(100cqh * var(--tratamento-arte-largura) / var(--tratamento-arte-altura, 305)));
-            aspect-ratio: var(--tratamento-arte-largura) / var(--tratamento-arte-altura, 305);
-        }
-
-        #tratamentos .tratamento-foto-arte::after {
-            position: absolute;
-            inset: 2% 1.2% 2% 41%;
-            border-radius: 0 11% 11% 0;
-            background:
-                linear-gradient(to right, #081c30 0%, transparent 25%),
-                var(--tratamento-foto) center / cover no-repeat;
-            mask-image: linear-gradient(to right, transparent, #000 18%);
-            content: "";
-        }
-
-        #tratamentos [data-treatment="proteses"] .tratamento-foto-arte,
-        #tratamentos [data-treatment="restauracoes"] .tratamento-foto-arte,
-        #tratamentos [data-treatment="clareamento"] .tratamento-foto-arte,
-        #tratamentos [data-treatment="implantes"] .tratamento-foto-arte,
-        #tratamentos [data-treatment="ortodontia"] .tratamento-foto-arte {
-            overflow: hidden;
-            border: 2px solid transparent;
-            border-radius: 16px;
-            background:
-                linear-gradient(145deg, #031b2d, #041222) padding-box,
-                linear-gradient(135deg, #fbe29a, #d19532 38%, #f4d17a 63%, #c1872c) border-box;
-        }
-
-        #tratamentos [data-treatment="proteses"] .tratamento-foto-arte::after,
-        #tratamentos [data-treatment="restauracoes"] .tratamento-foto-arte::after,
-        #tratamentos [data-treatment="clareamento"] .tratamento-foto-arte::after,
-        #tratamentos [data-treatment="implantes"] .tratamento-foto-arte::after,
-        #tratamentos [data-treatment="ortodontia"] .tratamento-foto-arte::after {
-            inset: 0 0 0 41%;
-            border-radius: 0;
-        }
-
-        #tratamentos :is([data-treatment="proteses"], [data-treatment="restauracoes"], [data-treatment="clareamento"], [data-treatment="implantes"], [data-treatment="ortodontia"]) .tratamento-foto-arte::before {
-            position: absolute;
-            z-index: 1;
-            inset: 0;
-            background: url("imagens/9_botoes_sem_borda_azul/reabilitacao-oral.webp") center / 100% 100% no-repeat;
-            clip-path: polygon(2.5% 94%, 13% 89%, 23% 79%, 29% 75%, 36% 75%, 44% 73%, 53% 73%, 53% 77%, 43% 79%, 36% 84%, 29% 90%, 20% 94%, 10% 96%, 2.5% 96%);
-            mask-image: linear-gradient(to right, #000 39%, transparent 53%);
-            mix-blend-mode: lighten;
-            content: "";
-        }
-
-        #tratamentos .tratamento-foto-titulo {
-            z-index: 1;
-            clip-path: inset(14% 57.4% 32% 5%);
-            mix-blend-mode: lighten;
-        }
-
-        #tratamentos [data-treatment="ortodontia"] .tratamento-foto-titulo {
-            clip-path: polygon(14% 17%, 36% 17%, 36% 43%, 48% 43%, 48% 56%, 5% 56%, 5% 43%, 14% 43%);
-        }
-
-        #tratamentos [data-treatment="implantes"] .tratamento-foto-titulo {
-            clip-path: inset(13% 55% 32% 7%);
-        }
-
-        #tratamentos [data-treatment="clareamento"] .tratamento-foto-arte::after {
-            background-position: center, 52% 42%;
-        }
-
-        #tratamentos [data-treatment="clareamento"] .tratamento-foto-titulo {
-            clip-path: polygon(15% 12%, 34% 12%, 34% 42%, 48% 42%, 48% 56%, 39% 56%, 39% 69%, 12% 69%, 12% 56%, 4% 56%, 4% 42%, 15% 42%);
-        }
-
-        #tratamentos [data-treatment="restauracoes"] .tratamento-foto-titulo {
-            clip-path: polygon(16% 15%, 34% 15%, 34% 44%, 53% 44%, 53% 59%, 5% 59%, 5% 44%, 16% 44%);
-        }
-
-        #tratamentos .tratamento-item:hover,
-        #tratamentos .tratamento-item:focus,
-        #tratamentos .tratamento-item:active {
-            background-color: transparent;
-            color: #102b46;
-        }
-
-        #tratamentos .tratamento-item:hover {
-            transform: translateY(-2px);
-        }
-
-        #tratamentos .tratamento-item:focus-visible {
-            outline: 3px solid rgba(201, 154, 46, 0.6);
-            outline-offset: 3px;
-        }
-
-        #tratamentos .tratamentos-agendamento {
-            width: 100%;
-            max-width: 1100px;
-            margin: 42px auto 0;
-            padding: 28px 34px;
-            border: 1px solid rgba(233, 185, 78, 0.5);
-            border-radius: 20px;
-            background: linear-gradient(135deg, #102b46, #173c60);
-            box-shadow: 0 16px 38px rgba(16, 43, 70, 0.18);
-        }
-
-        #tratamentos .tratamentos-agendamento-icone {
-            display: block;
-            margin: 0 auto 12px;
-            color: #e9b94e;
-            font-size: 30px;
-            text-shadow: 0 0 10px rgba(233, 185, 78, 0.35);
-        }
-
-        #tratamentos .tratamentos-agendamento h3 {
-            margin: 0 0 10px;
-            color: #fff;
-            font-family: 'Cinzel', serif;
-            font-size: 26px;
-            line-height: 1.35;
-        }
-
-        #tratamentos .tratamentos-agendamento p {
-            max-width: 760px;
-            margin: 0 auto;
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 16px;
-            line-height: 1.7;
-        }
-
-        #tratamentos .tratamentos-agendamento-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            min-height: 64px;
-            margin-top: 22px;
-            padding: 18px 30px;
-            border: 2px solid #ffdf70;
-            border-radius: 16px;
-            background: linear-gradient(180deg, #ffe58a, #ffc52e 55%, #d99500);
-            box-shadow: 0 0 14px rgba(255, 195, 40, 0.45), 0 8px 20px rgba(0, 0, 0, 0.18);
-            color: #082747;
-            font-size: 19px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-        }
-
-        #tratamentos .tratamentos-agendamento-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(255, 195, 40, 0.65), 0 11px 24px rgba(0, 0, 0, 0.22);
-            filter: brightness(1.04);
-        }
-
-        #tratamentos .tratamentos-agendamento-link:focus-visible {
-            outline: 3px solid #102b46;
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 700px) {
-            #tratamentos {
-                padding: 55px 6%;
-            }
-
-            #tratamentos .tratamentos-lista {
-                grid-template-columns: 1fr;
-                grid-template-rows: none;
-                grid-auto-flow: row;
-                grid-auto-rows: auto;
-                gap: 10px;
-            }
-
-            #tratamentos .tratamento-item {
-                min-height: 0;
-                aspect-ratio: var(--tratamento-arte-largura) / var(--tratamento-arte-altura, 305);
-            }
-
-            #tratamentos .tratamentos-agendamento {
-                margin-top: 30px;
-                padding: 24px 18px;
-            }
-
-            #tratamentos .tratamentos-agendamento h3 {
-                font-size: 21px;
-            }
-
-            #tratamentos .tratamentos-agendamento-link {
-                min-height: 60px;
-                padding: 16px 18px;
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 900px) {
-            #tratamentos .tratamentos-conteudo {
-                display: block;
-                width: 100%;
-                max-width: 1127px;
-            }
-
-            #tratamentos .tratamentos-lista {
-                width: 100%;
-                max-width: 1127px;
-                margin: 0 auto;
-            }
-        }
-
-        #profissionais {
-            padding: 72px 8%;
-            background-color: #f0e3c9;
-        }
-
-        #profissionais .profissionais-conteudo {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        #profissionais h2 {
-            margin: 0 0 12px;
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 34px;
-            text-align: center;
-        }
-
-        #profissionais .profissionais-subtitulo {
-            margin: 0 0 34px;
-            color: #536273;
-            font-size: 16px;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        #profissionais .profissionais-grade {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: start;
-            gap: 28px;
-        }
-
-        #profissionais .profissionais-card {
-            overflow: hidden;
-            border: 1px solid rgba(201, 154, 46, 0.3);
-            border-radius: 18px;
-            background: #ffffff;
-            box-shadow: 0 12px 30px rgba(16, 43, 70, 0.09);
-        }
-
-        #profissionais .profissionais-foto {
-            aspect-ratio: 4 / 3;
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 24px;
-            border-bottom: 1px solid rgba(201, 154, 46, 0.3);
-            background: linear-gradient(145deg, #f3f5f7, #e8edf1);
-            color: #536273;
-            text-align: center;
-        }
-
-        #profissionais .profissionais-foto i {
-            color: #c99a2e;
-            font-size: 38px;
-        }
-
-        #profissionais .profissionais-foto-sandra {
-            display: block;
-            width: 100%;
-            padding: 0;
-            object-fit: cover;
-            object-position: 50% 20%;
-        }
-
-        #profissionais .profissionais-foto-luciano {
-            display: block;
-            width: 100%;
-            padding: 0;
-            object-fit: cover;
-            object-position: 50% 20%;
-        }
-
-        #profissionais .profissionais-retrato {
-            position: relative;
-        }
-
-        #profissionais .profissionais-instagram {
-            position: absolute;
-            right: 14px;
-            bottom: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 44px;
-            padding: 8px 14px;
-            border: 1px solid #d6ad55;
-            border-radius: 999px;
-            background: #102b46;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        #profissionais .profissionais-instagram i {
-            color: #f0d58a;
-            font-size: 18px;
-        }
-
-        #profissionais .profissionais-instagram:hover,
-        #profissionais .profissionais-instagram:focus-visible {
-            background: #1b3d5b;
-            outline: 2px solid #f0d58a;
-            outline-offset: 2px;
-        }
-
-        #profissionais .profissionais-card-conteudo {
-            padding: 26px 28px 30px;
-            background: #102b46;
-            color: #e4ebf2;
-        }
-
-        #profissionais .profissionais-card h3 {
-            margin: 0 0 7px;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            font-size: 24px;
-            line-height: 1.35;
-        }
-
-        #profissionais .profissionais-identificacao {
-            margin: 0 0 10px;
-            color: #d6ad55;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.55;
-        }
-
-        #profissionais .profissionais-dados {
-            margin: 0;
-            display: grid;
-            gap: 15px;
-        }
-
-        #profissionais .profissionais-dados dt {
-            margin-bottom: 4px;
-            color: #d6ad55;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        #profissionais .profissionais-dados dd {
-            margin: 0;
-            color: #e4ebf2;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-cro,
-        #profissionais .profissionais-card-sandra .profissionais-cro {
-            width: fit-content;
-            margin: 0 0 22px;
-            padding: 8px 12px;
-            border-left: 3px solid #c99a2e;
-            background: transparent;
-            color: #d6ad55;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-biografia p,
-        #profissionais .profissionais-card-luciano .profissionais-luciano-secao p,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-biografia p,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-secao p {
-            margin: 0 0 13px;
-            color: #e4ebf2;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-secao,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-secao {
-            margin-top: 22px;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-secao h4,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-secao h4 {
-            margin: 0 0 11px;
-            padding-bottom: 7px;
-            border-bottom: 1px solid rgba(201, 154, 46, 0.35);
-            color: #d6ad55;
-            font-family: 'Cinzel', serif;
-            font-size: 16px;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-formacao,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-formacao {
-            margin: 0;
-            padding: 0;
-            display: grid;
-            gap: 11px;
-            list-style: none;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-formacao li,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-formacao li {
-            position: relative;
-            padding-left: 16px;
-            color: #e4ebf2;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-formacao li::before,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-formacao li::before {
-            position: absolute;
-            top: 0.65em;
-            left: 0;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #c99a2e;
-            content: "";
-        }
-
-        #profissionais .profissionais-card-luciano .profissionais-luciano-formacao strong,
-        #profissionais .profissionais-card-sandra .profissionais-sandra-formacao strong {
-            color: #c99a2e;
-        }
-
-        #resultados {
-            position: relative;
-            padding: 76px 8%;
-            background: #102b46;
-            color: #e4ebf2;
-        }
-
-        #resultados .resultados-conteudo {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        #resultados h2 {
-            margin: 0 0 12px;
-            color: #d6ad55;
-            font-family: 'Cinzel', serif;
-            font-size: 36px;
-            text-align: center;
-        }
-
-        #resultados .resultados-subtitulo,
-        #resultados .resultados-introducao {
-            max-width: 820px;
-            margin-right: auto;
-            margin-left: auto;
-            line-height: 1.7;
-            text-align: center;
-        }
-
-        #resultados .resultados-subtitulo {
-            margin-bottom: 10px;
-            color: #e4ebf2;
-            font-size: 17px;
-        }
-
-        #resultados .resultados-introducao {
-            margin-bottom: 36px;
-            color: rgba(228, 235, 242, 0.82);
-            font-size: 15px;
-        }
-
-        #resultados .resultados-equipe {
-            display: grid;
-            gap: 40px;
-        }
-
-        #resultados .resultados-grupo-titulo {
-            margin: 0 0 14px;
-            color: #d6ad55;
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            text-align: center;
-        }
-
-        #resultados .resultados-galeria {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: start;
-            gap: 18px;
-        }
-
-        #resultados .resultados-cartao {
-            min-width: 0;
-            flex: 0 1 calc((100% - 54px) / 4);
-            max-width: 280px;
-            padding: 8px;
-            border: 1px solid rgba(214, 173, 85, 0.32);
-            border-radius: 18px;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
-            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-        }
-
-        #resultados .resultados-cartao:hover {
-            transform: translateY(-3px);
-            border-color: rgba(214, 173, 85, 0.58);
-            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
-        }
-
-        #resultados .resultados-ver-mais {
-            display: block;
-            margin: 18px auto 0;
-            padding: 10px 22px;
-            border: 1px solid #d6ad55;
-            border-radius: 999px;
-            background: #d6ad55;
-            color: #102b46;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        #resultados .resultados-aviso {
-            max-width: 900px;
-            margin: 28px auto 0;
-            color: rgba(228, 235, 242, 0.72);
-            font-size: 12px;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        #resultados .resultados-foto {
-            position: relative;
-            display: block;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0;
-            overflow: hidden;
-            border: 1px solid rgba(214, 173, 85, 0.45);
-            border-radius: 12px;
-            background: #081c30;
-            cursor: zoom-in;
-            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-        }
-
-        #resultados .resultados-foto:hover,
-        #resultados .resultados-foto:focus-visible {
-            transform: translateY(-2px);
-            border-color: rgba(214, 173, 85, 0.82);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-        }
-
-        #resultados .resultados-foto:focus-visible {
-            outline: 3px solid #d6ad55;
-            outline-offset: 3px;
-        }
-
-        #resultados .resultados-foto-reservada {
-            display: grid;
-            aspect-ratio: 1;
-            place-content: center;
-            gap: 8px;
-            border: 1px dashed rgba(214, 173, 85, 0.55);
-            border-radius: 12px;
-            background: #081c30;
-            color: #e4ebf2;
-            font-size: 14px;
-            text-align: center;
-        }
-
-        #resultados .resultados-foto-reservada i {
-            color: #d6ad55;
-            font-size: 22px;
-        }
-
-        #resultados .resultados-lupa {
-            position: absolute;
-            right: 8px;
-            bottom: 8px;
-            display: grid;
-            place-items: center;
-            width: 30px;
-            height: 30px;
-            border: 1px solid #d6ad55;
-            border-radius: 50%;
-            background: #102b46;
-            color: #f0d58a;
-            font-size: 13px;
-        }
-
-        #resultados .resultados-foto img {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            background: #081c30;
-        }
-
-        #resultados-fotos-luciano .resultados-foto img {
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-        }
-
-        #resultados-fotos-luciano .resultados-foto img[src="imagens/dente11luciano.jpeg"] {
-            object-position: left center;
-        }
-
-        #resultados-modal {
-            position: fixed;
-            z-index: 1200;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            background: rgba(4, 18, 31, 0.88);
-        }
-
-        #resultados-modal[hidden] {
-            display: none;
-        }
-
-        #resultados-modal .resultados-modal-painel {
-            position: relative;
-            box-sizing: border-box;
-            width: min(860px, calc(100vw - 48px), calc((90vh - 30px) * var(--proporcao-resultado, 1) + 30px));
-            max-height: 90vh;
-            padding: 14px;
-            border: 1px solid rgba(214, 173, 85, 0.78);
-            border-radius: 16px;
-            background: #102b46;
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-        }
-
-        #resultados-modal img {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: calc(90vh - 30px);
-            object-fit: contain;
-            border-radius: 10px;
-            background: #081c30;
-        }
-
-        #resultados-modal img[src$="/dente11luciano.jpeg"] {
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            object-position: left center;
-        }
-
-        #resultados-modal[data-foto-clinica] .resultados-modal-painel {
-            width: min(860px, 92vw, calc((90vh - 30px) * var(--proporcao-foto-clinica) + 30px));
-        }
-
-        #resultados-modal[data-foto-clinica] img {
-            aspect-ratio: var(--proporcao-foto-clinica);
-            max-height: none;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        #resultados-modal .resultados-modal-fechar {
-            position: absolute;
-            z-index: 2;
-            top: 24px;
-            right: 24px;
-            width: 44px;
-            height: 44px;
-            border: 1px solid rgba(214, 173, 85, 0.72);
-            border-radius: 50%;
-            background: #102b46;
-            color: #f4df9a;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        #resultados-modal .resultados-modal-fechar:focus-visible {
-            outline: 3px solid #d6ad55;
-            outline-offset: 3px;
-        }
-
-        @media (max-width: 900px) {
-            #resultados .resultados-cartao {
-                flex-basis: calc((100% - 36px) / 3);
-            }
-        }
-
-        @media (max-width: 700px) {
-            #profissionais {
-                padding: 55px 6%;
-            }
-
-            #profissionais h2 {
-                font-size: 28px;
-            }
-
-            #profissionais .profissionais-subtitulo {
-                margin-bottom: 26px;
-            }
-
-            #profissionais .profissionais-grade {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            #profissionais .profissionais-foto {
-                min-height: 230px;
-            }
-
-            #profissionais .profissionais-card-conteudo {
-                padding: 22px 20px 26px;
-            }
-
-            #resultados {
-                padding: 58px 6%;
-            }
-
-            #resultados h2 {
-                font-size: 28px;
-            }
-
-            #resultados .resultados-subtitulo {
-                font-size: 15px;
-            }
-
-            #resultados .resultados-introducao {
-                margin-bottom: 26px;
-                font-size: 14px;
-            }
-
-            #resultados .resultados-cartao {
-                padding: 10px;
-                flex-basis: calc((100% - 18px) / 2);
-            }
-
-            #resultados .resultados-aviso {
-                margin-top: 22px;
-            }
-        }
-
-        #profissionais,
-        #resultados,
-        .sobre,
-        #localizacao {
-            position: relative;
-        }
-
-        #profissionais::before,
-        #resultados::before,
-        .sobre::before,
-        #localizacao::before {
-            position: absolute;
-            z-index: 1;
-            top: 0;
-            right: 24px;
-            left: 24px;
-            height: 2px;
-            transform: translateY(-50%);
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(201, 154, 46, 0.12) 10%,
-                rgba(201, 154, 46, 0.78) 38%,
-                #fff0af 50%,
-                rgba(201, 154, 46, 0.78) 62%,
-                rgba(201, 154, 46, 0.12) 90%,
-                transparent 100%
-            );
-            filter: drop-shadow(0 0 2px rgba(255, 240, 175, 0.75)) drop-shadow(0 0 7px rgba(201, 154, 46, 0.45));
-            content: "";
-            pointer-events: none;
-        }
-
-        #tratamento-modal[hidden] {
-            display: none;
-        }
-
-        #tratamento-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 22px;
-            overflow-y: auto;
-            background: rgba(7, 21, 36, 0.68);
-            backdrop-filter: blur(3px);
-            opacity: 0;
-            transition: opacity 200ms ease;
-        }
-
-        #tratamento-modal.is-open {
-            opacity: 1;
-        }
-
-        #tratamento-modal .tratamento-modal-painel {
-            position: relative;
-            width: min(100%, 500px);
-            max-height: calc(100vh - 44px);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: 42px 38px 34px;
-            border: 1px solid rgba(201, 154, 46, 0.55);
-            border-radius: 20px;
-            background: #fff;
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
-            text-align: center;
-            transform: translateY(12px) scale(0.98);
-            transition: transform 200ms ease;
-        }
-
-        #tratamento-modal.is-open .tratamento-modal-painel {
-            transform: translateY(0) scale(1);
-        }
-
-        #tratamento-modal .tratamento-modal-fechar {
-            position: absolute;
-            top: 13px;
-            right: 14px;
-            width: 40px;
-            height: 40px;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: #102b46;
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        #tratamento-modal .tratamento-modal-fechar:hover,
-        #tratamento-modal .tratamento-modal-fechar:focus-visible {
-            background: #f3f5f7;
-            outline: 2px solid #c99a2e;
-        }
-
-        #tratamento-modal .tratamento-modal-icone {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 58px;
-            height: 58px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(201, 154, 46, 0.35);
-            border-radius: 50%;
-            color: #c99a2e;
-            background: #fffdf8;
-            font-size: 26px;
-            text-shadow: 0 0 9px rgba(233, 185, 78, 0.3);
-        }
-
-        #tratamento-modal .tratamento-modal-titulo {
-            margin: 0 0 14px;
-            color: #102b46;
-            font-family: 'Cinzel', serif;
-            font-size: 27px;
-            line-height: 1.3;
-        }
-
-        #tratamento-modal .tratamento-modal-descricao {
-            margin: 0 0 26px;
-            color: #102b46;
-            font-family: 'Lora', serif;
-            font-size: 19px;
-            font-weight: 600;
-            line-height: 1.8;
-        }
-
-        #tratamento-modal .tratamento-modal-profissionais {
-            margin: 0 0 24px;
-            text-align: left;
-        }
-
-        #tratamento-modal .tratamento-modal-profissionais h4 {
-            margin: 0 0 12px;
-            color: #102b46;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        #tratamento-modal .tratamento-modal-profissionais-lista {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        #tratamento-modal .tratamento-modal-profissionais-lista.is-single {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        #tratamento-modal .tratamento-modal-profissional {
-            display: grid;
-            grid-template-columns: 46px minmax(0, 1fr);
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-            padding: 11px;
-            border: 3px solid #D4A72C;
-            border-radius: 12px;
-            background: #fbfcfd;
-            box-shadow: 0 0 10px rgba(212, 167, 44, 0.22);
-        }
-
-        #tratamento-modal .tratamento-modal-profissional-foto {
-            display: block;
-            width: 46px;
-            height: 46px;
-            border: 1px solid rgba(201, 154, 46, 0.55);
-            border-radius: 50%;
-            background: #fff;
-            object-fit: cover;
-            object-position: center 20%;
-        }
-
-        #tratamento-modal .tratamento-modal-profissional-nome {
-            display: block;
-            color: #102b46;
-            font-size: 14px;
-            margin-bottom: 3px;
-        }
-
-        #tratamento-modal .tratamento-modal-aviso {
-            max-width: 390px;
-            margin: 12px auto 0;
-            color: #687784;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 500px) {
-            #tratamento-modal {
-                padding: 12px;
-                align-items: flex-start;
-            }
-
-            #tratamento-modal .tratamento-modal-painel {
-                max-height: calc(100vh - 24px);
-                margin: auto 0;
-                padding: 42px 22px 26px;
-            }
-
-            #tratamento-modal .tratamento-modal-titulo {
-                font-size: 23px;
-            }
-
-            #tratamento-modal .tratamento-modal-descricao {
-                font-size: 17px;
-            }
-
-            #tratamento-modal .tratamento-modal-profissionais-lista {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #tratamentos .tratamento-item,
-            #tratamento-modal,
-            #tratamento-modal .tratamento-modal-painel,
-            #tratamentos .tratamentos-agendamento-link,
-            #resultados .resultados-cartao,
-            #resultados .resultados-foto {
-                transition-duration: 0.01ms;
-            }
-        }
-
-.texto-clinica span {
-    display: block;
-    font-family: 'Cinzel', serif;
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.15;
-}
-header .nome-clinica {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    gap: 12px;
-}
-
-header .nome-clinica > img {
-    width: 130px;
-    height: auto;
-    flex-shrink: 0;
-}
-
-header .texto-clinica {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-.inicio .titulo-imperial {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 68px;
-    font-weight: 500;
-    color: #e9b94e;
-    letter-spacing: 4px;
-    margin: 0 0 12px 0;
-    line-height: 1.1;
-}
-.inicio .destaque {
-    color: #ffffff;
-    font-size: 20px;
-letter-spacing: 4px;
-font-weight: 700;
-font-family: Arial, sans-serif;
-    margin-bottom: 8px;
-}
-.inicio .dourado {
-    font-family: 'Cormorant Garamond', Georgia, serif !important;
-    font-size: 48px !important;
-    color: #e9b94e;
-    
-}
-.inicio .dourado {
-    position: relative;
-    display: inline-block;
-}
-
-.inicio .dourado::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -15px;
-    width: 100%;
-    height: 20px;
-
-    background: transparent;
-    border-bottom: 4px solid #e9b94e;
-    border-radius: 0 0 50% 50%;
-    transform: none;
-}
-  .inicio .dourado::before {
-content: "";
-    position: absolute;
-    left: 8%;
-    bottom: -15px;
-    width: 88%;
-    height: 18px;
-
-    background: #e9b94e;
-
-    clip-path: polygon(
-        0% 30%,
-        15% 55%,
-        35% 70%,
-        55% 65%,
-        75% 40%,
-        90% 20%,
-        100% 15%,
-        85% 45%,
-        65% 80%,
-        40% 95%,
-        20% 80%
-    );
-}
-  .inicio .dourado::after {
-content: "";
-    position: absolute;
-    left: 5%;
-    bottom: -12px;
-    width: 90%;
-    height: 14px;
-    background: transparent;
-    border-bottom: 4px solid #e9b94e;
-    border-radius: 0 0 50% 50%;
-    transform: rotate(-2deg);
-}
-   .inicio .dourado::after {
-content: "";
-    position: absolute;
-    left: 10%;
-    bottom: -8px;
-    width: 85%;
-    height: 3px;
-    background: #e9b94e;
-    border-radius: 50%;
-    transform: rotate(-3deg);
-}
-.inicio .dourado {
-    font-family: 'Brush Script MT', 'Segoe Script', cursive;
-    font-size: 68px;
-    font-style: italic;
-    color: #e9b94e;
-}
-.inicio .dourado {
-    font-family: 'Brush Script MT', 'Segoe Script', cursive;
-    font-size: 68px;
-    font-style: italic;
-    color: #e9b94e;
-}
-
-.inicio .inicio-texto h2 {
-    color: #ffffff;
-}
-.inicio h2 {
-    color: #ffffff !important;
-}
-
-.inicio h2 .dourado {
-    color: #e9b94e !important;
-}
-.inicio .destaque {
-    font-family: Arial, sans-serif !important;
-    font-style: normal;
-    color: #ffffff !important;
-}
-.inicio .destaque {
-    font-family: Arial, sans-serif !important;
-    font-style: normal !important;
-    font-weight: 400 !important;
-    color: white !important;
-}
-.inicio .inicio-texto > p:not(.destaque) {
-    color: #ffffff !important;
-    font-size: 19px;
-    line-height: 1.6;
-    margin-top: 35px;
-}
-.inicio .inicio-texto > p:not(.destaque) {
-    font-family: Arial, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 400;
-    letter-spacing: 0.5px;
-    line-height: 1.5;
-    color: #ffffff !important;
-    margin-top: 35px;
-}
-.inicio .inicio-texto h2 {
-    width: 560px;
-    max-width: 100%;
-    text-align: left;
-    font-size: 38px;
-    line-height: 1.25;
-}
-.inicio .inicio-texto h2 {
-    letter-spacing: 0px;
-}
-
-.inicio .inicio-texto h2 .dourado {
-    letter-spacing: 0;
-}
-.inicio .inicio-texto > p:not(.destaque) {
-    font-weight: 700 !important;
-    font-size: 20px !important;
-}
-.inicio .botao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    background: linear-gradient(180deg, #ffe58a, #ffc52e 55%, #d99500);
-    color: #082747 !important;
-
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-
-    padding: 17px 30px;
-    border-radius: 50px;
-    border: 2px solid #ffdf70;
-
-    box-shadow:
-        0 0 12px rgba(255, 195, 40, 0.7),
-        0 0 25px rgba(255, 180, 0, 0.35);
-
-    text-decoration: none;
-    transition: transform 300ms ease, box-shadow 300ms ease, filter 300ms ease;
-}
-
-.inicio .botao:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 16px rgba(255, 195, 40, 0.75), 0 12px 26px rgba(16, 43, 70, 0.22);
-    filter: brightness(1.04);
-}
-.inicio {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-.inicio .inicio-texto {
-    flex: 0 0 500px;
-}
-
-.inicio .diferenciais {
-    border-left: 2px solid #e9b94e;
-    padding-left: 25px;
-    display: flex !important;
-flex-direction: column !important;
-    gap: 40px;
-    max-width: 280px;
-    width: 280px;
-flex-shrink: 0;
-    transform: translateX(-30px);
-}
-
-.inicio .diferencial {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-}
-
-.inicio .diferencial strong {
-    font-size: 24px;
-    color: white;
-}
-
-.inicio .diferencial p {
-    font-size: 18px;
-    line-height: 1.4;
-    color: white;
-    margin: 5px 0 0;
-}
-
-.inicio .icone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-    color: #e9b94e;
-    text-shadow: 0 0 6px rgba(255, 215, 0, 0.55), 0 0 12px rgba(233, 185, 78, 0.35);
-    font-size: 32px;
-    line-height: 1;
-}
-.inicio .dourado::before,
-.inicio .dourado::after {
-    content: none !important;
-}
-
-.inicio .dourado {
-    position: relative;
-    display: inline-block;
-    border-bottom: none !important;
-    padding-bottom: 8px;
-}
-
-.inicio .dourado::after {
-    content: "" !important;
-    display: block !important;
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    width: 100%;
-    height: 12px;
-    background: transparent !important;
-    border-bottom: 3px solid #e9b94e;
-    border-radius: 0 0 50% 50%;
-    transform: none !important;
-}
-
-        @media (max-width: 700px) {
-            .inicio .titulo-imperial {
-                font-size: min(68px, 14vw);
-                letter-spacing: 0.04em;
-                white-space: nowrap;
-            }
-
-            header .nome-clinica {
-                gap: 8px;
-            }
-
-            header .nome-clinica > img {
-                width: 82px;
-            }
-
-            header .texto-clinica span {
-                font-size: 21px;
-            }
-
-            header .header-telefone {
-                border-top: 1px solid rgba(201, 154, 46, 0.45);
-                border-left: 0;
-            }
-        }
-
-        @media (max-width: 980px) {
-            .inicio {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .inicio .inicio-texto {
-                flex: 0 1 auto;
-                width: 100%;
-                min-width: 0;
-            }
-
-            .inicio .diferenciais {
-                width: 100%;
-                max-width: 500px;
-                transform: none;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .inicio {
-                padding: 56px 6%;
-            }
-
-            .inicio .inicio-texto h2 {
-                font-size: clamp(26px, 8vw, 34px);
-            }
-
-            .inicio .botao {
-                max-width: 100%;
-                padding-inline: 20px;
-                font-size: 16px;
-                text-align: center;
-            }
-        }
-
-
-        .tratamento-item-rotulo,
-        .profissionais-biografia-botao {
-            display: none;
-        }
-
-        @media (max-width: 700px) {
-            #tratamentos {
-                padding: 40px 4%;
-            }
-
-            #tratamentos h2 {
-                font-size: 26px;
-                margin-bottom: 20px;
-            }
-
-            #tratamentos .tratamentos-lista {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-auto-rows: 1fr;
-                gap: 8px;
-            }
-
-            #tratamentos .tratamentos-lista button.tratamento-item[data-treatment] {
-                display: grid;
-                place-items: center;
-                min-height: 60px;
-                aspect-ratio: auto;
-                padding: 8px 4px;
-                border: 1px solid #d6ad55;
-                border-radius: 10px;
-                background: linear-gradient(145deg, #102b46, #081c30);
-                color: #fff;
-            }
-
-            #tratamentos .tratamento-foto-quadro,
-            #tratamentos .tratamento-item-imagem {
-                display: none;
-            }
-
-            #tratamentos .tratamento-item-rotulo {
-                display: block;
-                min-width: 0;
-                font-size: clamp(12px, 3.2vw, 15px);
-                font-weight: 700;
-                line-height: 1.25;
-                overflow-wrap: anywhere;
-            }
-
-            #profissionais {
-                padding-inline: 4%;
-            }
-
-            #profissionais .profissionais-grade {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
-            }
-
-            #profissionais .profissionais-foto {
-                min-height: 0;
-            }
-
-            #profissionais .profissionais-instagram {
-                right: 6px;
-                bottom: 6px;
-                gap: 4px;
-                padding: 5px 7px;
-                font-size: 12px;
-            }
-
-            #profissionais .profissionais-card-conteudo {
-                padding: 12px 9px;
-                overflow-wrap: anywhere;
-            }
-
-            #profissionais .profissionais-card h3 {
-                font-size: 15px;
-            }
-
-            #profissionais .profissionais-biografia-botao {
-                display: block;
-                width: 100%;
-                min-height: 44px;
-                margin-top: 10px;
-                padding: 6px;
-                border: 1px solid #d6ad55;
-                border-radius: 8px;
-                background: transparent;
-                color: #f0d58a;
-                font: 700 13px Arial, sans-serif;
-                cursor: pointer;
-            }
-
-            #profissionais .profissionais-biografia-botao[aria-expanded="false"] + .profissionais-biografia-conteudo {
-                display: none;
-            }
-
-            #profissionais .profissionais-biografia-conteudo {
-                margin-top: 12px;
-            }
-        }
-    </style>
+    <title>Centro Odontológico Imperial | São José do Rio Preto</title>
+    <meta name="description" content="Centro Odontológico Imperial: há 38 anos, tradição e dedicação ao cuidado com o seu sorriso em São José do Rio Preto (SP).">
+    <meta name="theme-color" content="#0B1D30">
+    <link rel="icon" href="imagens/logo-imperial.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="sites-incriveis.css">
+    <link rel="stylesheet" href="estilos.css">
+    <script src="sites-incriveis.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-       <h1 class="nome-clinica">
-    <img src="imagens/logo-imperial.webp" alt="Logo Imperial">
+    <a class="pular" href="#sobre">Pular para o conteúdo</a>
 
-    <div class="texto-clinica">
-        <span>CENTRO</span>
-        <span>ODONTOLÓGICO</span>
-        <span>IMPERIAL</span>
-    </div>
-</h1>
+    <!-- ===================== TOPO ===================== -->
+    <header class="topo" id="topo">
+        <a class="marca" href="#inicio" aria-label="Centro Odontológico Imperial — início">
+            <img src="imagens/logo-imperial.webp" alt="" width="40" height="40">
+            <span class="marca-texto">
+                <span>Centro Odontológico</span>
+                <strong>Imperial</strong>
+            </span>
+        </a>
 
-        <nav>
+        <nav class="menu" id="menu" aria-label="Seções do site">
             <a href="#inicio">Início</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#tratamentos">Tratamentos</a>
-    <a href="#profissionais">Profissionais</a>
-    <a href="#resultados">Resultados</a>
-    <a href="#localizacao">Localização</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#tratamentos">Tratamentos</a>
+            <a href="#profissionais">Profissionais</a>
+            <a href="#resultados">Resultados</a>
+            <a href="#localizacao">Localização</a>
         </nav>
-            <a class="header-telefone" href="tel:+551732343379" aria-label="Ligar para (17) 3234-3379">
-                <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                <span>(17) 3234-3379</span>
-            </a>
+
+        <a class="topo-telefone" href="tel:+551732343379" aria-label="Ligar para (17) 3234-3379">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span>(17) 3234-3379</span>
+        </a>
+
+        <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+            <span></span><span></span>
+        </button>
     </header>
 
-    <section class="inicio" id="inicio">
-    <div class="inicio-texto">
-       <p class="destaque"><strong> BEM-VINDO À CLÍNICA </strong></p>
-<h1 class="titulo-imperial">IMPERIAL</h1>
+    <main>
 
-        <h2>
-    Cuidado e atenção<br>
-    para o <span class="dourado">seu sorriso</span>
-</h2>
-
-        <p>
-            Conheça o Centro Odontológico Imperial
-            e descubra mais sobre nossa companhia.
-        </p>
-
-      <a href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20tratamentos%20da%20Imperial." class="botao" target="_blank">
-    <i class="fa-brands fa-whatsapp"></i>
-    Entre em contato
-    <span>➜</span>
-</a>
-    </div>
-    <div class="diferenciais">
-    <div class="diferencial">
-    <span class="icone"><i class="fa-solid fa-tooth"></i></span>
-    <div>
-        <strong>Tratamentos com excelência</strong>
-        <p>Tecnologia e técnicas modernas para a sua saúde bucal.</p>
-    </div>
-</div>
-
-    <div class="diferencial">
-       <span class="icone"><i class="fa-solid fa-user-doctor"></i></span>
-        <div>
-            <strong>Equipe qualificada</strong>
-            <p>Profissionais experientes e sempre prontos para te atender.</p>
+    <!-- ===================== 1. ABERTURA ===================== -->
+    <section class="abertura" id="inicio" aria-labelledby="abertura-titulo" data-fx-fundo="#0B1D30" data-fx-tinta="#F5F0E6">
+        <div class="abertura-fundo" data-fx-paralaxe="0.18" aria-hidden="true">
+            <img src="imagens/fundo-inicio.webp" alt="" fetchpriority="high">
         </div>
-    </div>
 
-    <div class="diferencial">
-       <span class="icone"><i class="fa-solid fa-shield-halved"></i></span>
-        <div>
-            <strong>Conforto e segurança</strong>
-            <p>Um ambiente acolhedor, seguro e pensado para você.</p>
-        </div>
-    </div>
-</div>
-
-    
-</section>
-
-    <section id="tratamentos">
-        <h2>Nossos Tratamentos</h2>
-        <div class="tratamentos-conteudo">
-            <div class="tratamentos-lista">
-                <button type="button" class="tratamento-item" data-treatment="reabilitacao" aria-label="Reabilitação Oral" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Reabilitação Oral</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem" src="imagens/9_botoes_sem_borda_azul/reabilitacao-oral.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="lentes" aria-label="Lentes Dentais" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Lentes Dentais</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem" src="imagens/9_botoes_sem_borda_azul/lentes-dentais.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="proteses" aria-label="Próteses" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Próteses</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem tratamento-foto-titulo" src="imagens/9_botoes_sem_borda_azul/proteses.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="implantes" aria-label="Implantes" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Implantes</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem tratamento-foto-titulo" src="imagens/9_botoes_sem_borda_azul/implantes.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="clareamento" aria-label="Clareamento Dental" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Clareamento Dental</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem tratamento-foto-titulo" src="imagens/9_botoes_sem_borda_azul/clareamento-dental.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="restauracoes" aria-label="Restaurações" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Restaurações</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem tratamento-foto-titulo" src="imagens/9_botoes_sem_borda_azul/restauracoes.webp" alt="">
-                        </span>
-                    </span>
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="endodontia" aria-label="Endodontia" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Endodontia</span>
-                    <img loading="lazy" decoding="async" class="tratamento-item-imagem" src="imagens/9_botoes_sem_borda_azul/endodontia.webp" alt="" aria-hidden="true">
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="profilaxia" aria-label="Profilaxia" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Profilaxia</span>
-                    <img loading="lazy" decoding="async" class="tratamento-item-imagem" src="imagens/9_botoes_sem_borda_azul/profilaxia.webp" alt="" aria-hidden="true">
-                </button>
-                <button type="button" class="tratamento-item" data-treatment="ortodontia" aria-label="Ortodontia" aria-haspopup="dialog" aria-controls="tratamento-modal">
-                    <span class="tratamento-item-rotulo" aria-hidden="true">Ortodontia</span>
-                    <span class="tratamento-foto-quadro" aria-hidden="true">
-                        <span class="tratamento-foto-arte">
-                            <img loading="lazy" decoding="async" class="tratamento-item-imagem tratamento-foto-titulo" src="imagens/9_botoes_sem_borda_azul/ortodontia.webp" alt="">
-                        </span>
-                    </span>
-                </button>
+        <div class="abertura-conteudo">
+            <p class="rotulo" data-fx="surgir">Bem-vindo à clínica</p>
+            <h1 id="abertura-titulo" class="abertura-titulo" data-fx="subir" data-fx-atraso="120">Imperial</h1>
+            <p class="abertura-frase" data-fx="palavras" data-fx-duracao="900">Cuidado e atenção para o seu sorriso</p>
+            <p class="abertura-texto" data-fx="surgir" data-fx-atraso="700">Conheça o Centro Odontológico Imperial e descubra mais sobre nossa companhia.</p>
+            <div class="abertura-acoes" data-fx="subir" data-fx-atraso="850">
+                <a class="botao botao-ouro" href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20tratamentos%20da%20Imperial." target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    Entre em contato
+                </a>
+                <a class="botao botao-linha" href="#tratamentos">Ver tratamentos</a>
             </div>
         </div>
-        <div class="tratamentos-agendamento">
-            <i class="fa-solid fa-calendar-check tratamentos-agendamento-icone" aria-hidden="true"></i>
-            <h3>O primeiro passo para cuidar do seu sorriso</h3>
+
+        <ul class="diferenciais" aria-label="Diferenciais">
+            <li data-fx="subir" data-fx-atraso="1000">
+                <i class="fa-solid fa-tooth" aria-hidden="true"></i>
+                <div>
+                    <strong>Tratamentos com excelência</strong>
+                    <p>Tecnologia e técnicas modernas para a sua saúde bucal.</p>
+                </div>
+            </li>
+            <li data-fx="subir" data-fx-atraso="1120">
+                <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                <div>
+                    <strong>Equipe qualificada</strong>
+                    <p>Profissionais experientes e sempre prontos para te atender.</p>
+                </div>
+            </li>
+            <li data-fx="subir" data-fx-atraso="1240">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <div>
+                    <strong>Conforto e segurança</strong>
+                    <p>Um ambiente acolhedor, seguro e pensado para você.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ===================== 2. TRADIÇÃO ===================== -->
+    <section class="sobre claro" id="sobre" aria-labelledby="sobre-titulo" data-fx-fundo="#F5F0E6" data-fx-tinta="#15202B">
+        <div class="sobre-grade">
+            <div class="sobre-marco">
+                <div class="sobre-marco-fixo">
+                    <p class="rotulo">Desde a fundação pelo Dr. Ney Carvalho Ferreira</p>
+                    <p class="sobre-numero" aria-label="38 anos">
+                        <span data-fx="contar" data-fx-fim="38" data-fx-duracao="1800">38</span>
+                    </p>
+                    <p class="sobre-numero-legenda">anos de tradição</p>
+                </div>
+            </div>
+
+            <div class="sobre-texto">
+                <h2 id="sobre-titulo" class="titulo-secao" data-fx="subir">Sobre a Imperial</h2>
+                <p class="sobre-destaque" data-fx="subir" data-fx-atraso="100">Uma história de tradição, dedicação e cuidado com cada sorriso.</p>
+
+                <div class="sobre-corpo">
+                    <p data-fx="surgir">Há 38 anos, o Centro Odontológico Imperial nasceu da dedicação do Dr. Ney Carvalho Ferreira, que deu início a uma trajetória construída sobre o compromisso com a Odontologia e o cuidado com as pessoas.</p>
+                    <p data-fx="surgir">Ao longo dessas décadas, a clínica tornou-se parte da história da família Carvalho Ferreira, preservando valores como acolhimento, confiança, respeito e atenção individualizada a cada paciente.</p>
+                    <p data-fx="surgir">Essa tradição continua presente no trabalho dos profissionais que fazem parte da Imperial.</p>
+                    <p data-fx="surgir">A <strong>Dra. Sandra Cristina Salustiano Carvalho Ferreira</strong> atua nas áreas de Endodontia, Ortodontia e Restaurações, contribuindo para a saúde bucal e o bem-estar dos pacientes.</p>
+                    <p data-fx="surgir">O <strong>Dr. Luciano Pedrin Carvalho Ferreira</strong> atua nas áreas de Reabilitação Oral, Próteses Dentárias, Implantes, Lentes Dentais, Clareamento Dental, Restaurações e Profilaxia, oferecendo diferentes possibilidades de cuidado conforme as necessidades de cada paciente.</p>
+                    <p data-fx="surgir">Mais do que oferecer tratamentos odontológicos, o Centro Odontológico Imperial busca construir relações de confiança, compreendendo que cada paciente possui uma história, necessidades e expectativas próprias.</p>
+                </div>
+
+                <blockquote class="sobre-assinatura" data-fx="subir">Centro Odontológico Imperial: há 38 anos, tradição e dedicação ao cuidado com o seu sorriso.</blockquote>
+
+                <ul class="valores" aria-label="Valores">
+                    <li data-fx="subir"><i class="fa-solid fa-heart" aria-hidden="true"></i>Acolhimento</li>
+                    <li data-fx="subir" data-fx-atraso="120"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Confiança</li>
+                    <li data-fx="subir" data-fx-atraso="240"><i class="fa-solid fa-award" aria-hidden="true"></i>Excelência</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 3. TRATAMENTOS ===================== -->
+    <section class="tratamentos claro" id="tratamentos" aria-labelledby="tratamentos-titulo" data-fx-fundo="#F5F0E6" data-fx-tinta="#15202B">
+        <div class="cabeca-secao">
+            <p class="rotulo" data-fx="surgir">Especialidades</p>
+            <h2 id="tratamentos-titulo" class="titulo-secao" data-fx="subir">Nossos Tratamentos</h2>
+            <p class="cabeca-apoio" data-fx="surgir" data-fx-atraso="150">Selecione um tratamento para ver a descrição e o profissional responsável.</p>
+        </div>
+
+        <div class="tratamentos-lista">
+            <button type="button" class="tratamento" data-treatment="reabilitacao" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/reabilitacao-oral.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Reabilitação Oral</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="lentes" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="90">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/lentes-dentais.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Lentes Dentais</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="proteses" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="180">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/proteses.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Próteses</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="implantes" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/implantes.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Implantes</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="clareamento" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="90">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/clareamento-dental.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Clareamento Dental</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="restauracoes" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="180">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/restauracoes.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Restaurações</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="endodontia" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/endodontia.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Endodontia</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="profilaxia" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="90">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/profilaxia.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Profilaxia</span>
+            </button>
+            <button type="button" class="tratamento" data-treatment="ortodontia" aria-haspopup="dialog" aria-controls="tratamento-modal" data-fx="subir" data-fx-atraso="180">
+                <img loading="lazy" decoding="async" src="imagens/9_botoes_sem_borda_azul/ortodontia.webp" alt="" width="494" height="304">
+                <span class="tratamento-nome">Ortodontia</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================== 4. PROFISSIONAIS ===================== -->
+    <section class="profissionais escuro" id="profissionais" aria-labelledby="profissionais-titulo" data-fx-fundo="#0B1D30" data-fx-tinta="#F5F0E6">
+        <div class="cabeca-secao">
+            <p class="rotulo" data-fx="surgir">Quem cuida de você</p>
+            <h2 id="profissionais-titulo" class="titulo-secao" data-fx="subir">Conheça Nossos Profissionais</h2>
+            <p class="cabeca-apoio" data-fx="surgir" data-fx-atraso="150">Dedicação, experiência e cuidado em cada atendimento.</p>
+        </div>
+
+        <article class="perfil">
+            <div class="perfil-retrato" data-fx="esquerda">
+                <div class="perfil-foto" data-fx-mouse="8">
+                    <img loading="lazy" decoding="async" src="imagens/Sandra.webp" alt="Dra. Sandra Cristina Salustiano Carvalho Ferreira">
+                </div>
+                <a class="perfil-instagram" href="https://www.instagram.com/sandracristinasalustiano/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Dra. Sandra Cristina Salustiano Carvalho Ferreira">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
+                </a>
+            </div>
+            <div class="perfil-texto" data-fx="direita" data-fx-atraso="120">
+                <p class="perfil-cro">CRO-SP 49856 · Cirurgiã-dentista</p>
+                <h3>Dra. Sandra Cristina Salustiano Carvalho Ferreira</h3>
+                <p class="perfil-areas">Endodontia · Ortodontia · Restaurações</p>
+
+                <ol class="linha-formacao" aria-label="Formação Acadêmica e Especializações">
+                    <li><span class="ano">1993</span><span><strong>Graduação em Odontologia</strong> — Faculdade de Odontologia de Lins.</span></li>
+                    <li><span class="ano">1998</span><span><strong>Especialização em Endodontia</strong> — Faculdade de Odontologia de Lins.</span></li>
+                    <li><span class="ano">2003</span><span><strong>Aperfeiçoamento em Ortodontia Corretiva, Ortopedia Facial, Ortodontia Preventiva e Interceptora.</strong></span></li>
+                </ol>
+
+                <button type="button" class="perfil-bio-botao" aria-expanded="false" aria-controls="biografia-sandra">Ver biografia</button>
+                <div id="biografia-sandra" class="perfil-bio" hidden>
+                    <p>A Dra. Sandra Cristina Salustiano Carvalho Ferreira construiu sua trajetória profissional com sólida formação acadêmica e compromisso com a saúde bucal. Graduada em 1993 pela Faculdade de Odontologia de Lins, iniciou a carreira desenvolvendo conhecimentos fundamentais para a prática odontológica e atenção individualizada às necessidades de cada pessoa.</p>
+                    <p>Com o propósito de aprofundar seus conhecimentos, concluiu, em 1998, a Especialização em Endodontia na Faculdade de Odontologia de Lins. A Endodontia dedica-se ao diagnóstico, à prevenção e ao tratamento de alterações na parte interna dos dentes, contribuindo para preservar a saúde e a estrutura dentária.</p>
+                    <h4>Áreas de Atuação</h4>
+                    <p>Na Ortodontia, as abordagens corretivas, preventivas e interceptadoras, junto à Ortopedia Facial, consideram o desenvolvimento, o posicionamento e o alinhamento dos dentes e as estruturas relacionadas ao equilíbrio do sorriso.</p>
+                    <p>Sua formação reúne conhecimentos voltados à preservação dos dentes naturais e à compreensão das necessidades funcionais e estéticas de cada paciente. As restaurações integram os cuidados destinados à recuperação da estrutura dentária.</p>
+                    <h4>Atuação no Centro Odontológico Imperial</h4>
+                    <p>No Centro Odontológico Imperial, atua em Endodontia, Ortodontia e Restaurações, contribuindo para um atendimento que valoriza a saúde bucal, o acolhimento e a atenção às particularidades de cada caso, princípios que fazem parte da história e da identidade da clínica.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="perfil perfil-invertido">
+            <div class="perfil-retrato" data-fx="direita">
+                <div class="perfil-foto" data-fx-mouse="8">
+                    <img loading="lazy" decoding="async" src="imagens/luciano.webp" alt="Dr. Luciano Pedrin Carvalho Ferreira">
+                </div>
+                <a class="perfil-instagram" href="https://www.instagram.com/drlupedrin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Dr. Luciano Pedrin Carvalho Ferreira">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
+                </a>
+            </div>
+            <div class="perfil-texto" data-fx="esquerda" data-fx-atraso="120">
+                <p class="perfil-cro">CRO-SP 53216</p>
+                <h3>Dr. Luciano Pedrin Carvalho Ferreira</h3>
+                <p class="perfil-areas">Especialista em Prótese Dentária e Odontogeriatria | Mestre e Doutor em Reabilitação Oral</p>
+
+                <ol class="linha-formacao" aria-label="Formação Acadêmica e Especializações">
+                    <li><span class="ano">—</span><span><strong>Graduação em Odontologia</strong> — Faculdade de Odontologia de Lins.</span></li>
+                    <li><span class="ano">2001</span><span><strong>Especialização em Prótese Dentária</strong> — Universidade Estadual Paulista (UNESP), Araraquara.</span></li>
+                    <li><span class="ano">2007</span><span><strong>Mestrado em Reabilitação Oral</strong> — Universidade Estadual Paulista (UNESP), Araraquara.</span></li>
+                    <li><span class="ano">2011</span><span><strong>Doutorado em Reabilitação Oral</strong> — Universidade Estadual Paulista (UNESP), Araraquara.</span></li>
+                    <li><span class="ano">2025</span><span><strong>Especialização em Odontogeriatria</strong> — Faculdade Unileia.</span></li>
+                </ol>
+
+                <button type="button" class="perfil-bio-botao" aria-expanded="false" aria-controls="biografia-luciano">Ver biografia</button>
+                <div id="biografia-luciano" class="perfil-bio" hidden>
+                    <p>O Dr. Luciano Pedrin Carvalho Ferreira possui uma sólida trajetória acadêmica e profissional na Odontologia, marcada pela dedicação ao aperfeiçoamento contínuo, à prática clínica e à formação de novos profissionais.</p>
+                    <p>Graduado pela Faculdade de Odontologia de Lins, aprofundou seus conhecimentos na área de reabilitação e saúde bucal por meio de especializações, mestrado e doutorado em instituições de ensino superior.</p>
+                    <p>A Prótese Dentária abrange abordagens para repor dentes ausentes e favorecer aspectos funcionais e estéticos, enquanto a Reabilitação Oral integra diferentes áreas de conhecimento no planejamento do cuidado.</p>
+                    <h4>Atuação acadêmica</h4>
+                    <p>Além de sua atuação como cirurgião-dentista, o Dr. Luciano Pedrin Carvalho Ferreira é professor do Departamento de Prótese Dentária da Faculdade de Odontologia de Santa Fé do Sul, contribuindo para a formação acadêmica e profissional de futuros cirurgiões-dentistas.</p>
+                    <h4>Compromisso com a Odontologia</h4>
+                    <p>No Centro Odontológico Imperial, sua formação em Prótese Dentária, Reabilitação Oral e Odontogeriatria contribui para uma abordagem clínica baseada no conhecimento científico, no planejamento individualizado e na atenção às necessidades de cada paciente.</p>
+                    <p>A Odontogeriatria considera as particularidades da saúde bucal no envelhecimento e a atenção odontológica a pessoas idosas.</p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- ===================== 5. PICO: ANTES E DEPOIS ===================== -->
+    <section class="pico escuro" id="resultados" aria-labelledby="pico-titulo" data-fx-fixa data-fx-altura="6" data-fx-fundo="#07131F" data-fx-tinta="#F5F0E6">
+        <div class="fx-palco">
+            <div class="pico-grade">
+                <div class="pico-texto">
+                    <p class="rotulo">Transformações Reais</p>
+                    <h2 id="pico-titulo" class="pico-titulo">Antes <em>e</em> depois</h2>
+                    <p class="pico-apoio">Conheça alguns resultados dos tratamentos realizados por nossos profissionais.</p>
+
+                    <div class="pico-indice" aria-hidden="true">
+                        <span class="pico-contador"><span id="pico-atual">01</span> / 03</span>
+                        <span class="pico-barras"><i></i><i></i><i></i></span>
+                    </div>
+                    <p class="pico-autor" aria-live="polite"><span id="pico-autor">Dr. Luciano Pedrin</span></p>
+                </div>
+
+                <div class="pico-casos">
+                    <figure class="caso ativo" data-autor="Dr. Luciano Pedrin" style="--foco: 50% 56%">
+                        <div class="caso-moldura">
+                            <img class="caso-antes" src="imagens/dente3e4luciano.webp" alt="Antes: sorriso com espaços entre os dentes da frente" width="1122" height="1402">
+                            <span class="caso-anel" aria-hidden="true"></span>
+                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente3e4luciano.webp" alt="Depois: sorriso com os dentes da frente alinhados e sem espaços" width="1122" height="1402"></span>
+                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
+                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
+                        </div>
+                        <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
+                    </figure>
+
+                    <figure class="caso" data-autor="Dra. Sandra Cristina" style="--foco: 50% 44%">
+                        <div class="caso-moldura">
+                            <img class="caso-antes" src="imagens/dente3.jpeg" alt="Antes: dente da frente fraturado" width="1448" height="1448" loading="lazy">
+                            <span class="caso-anel" aria-hidden="true"></span>
+                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente3.jpeg" alt="Depois: dente da frente restaurado" width="1448" height="1448" loading="lazy"></span>
+                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
+                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
+                        </div>
+                        <figcaption>Caso da Dra. Sandra Cristina</figcaption>
+                    </figure>
+
+                    <figure class="caso" data-autor="Dr. Luciano Pedrin" style="--foco: 50% 62%">
+                        <div class="caso-moldura">
+                            <img class="caso-antes" src="imagens/dente5e6luciano.webp" alt="Antes: sorriso com dentes desgastados e amarelados" width="1024" height="1536" loading="lazy">
+                            <span class="caso-anel" aria-hidden="true"></span>
+                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente5e6luciano.webp" alt="Depois: sorriso com dentes claros e uniformes" width="1024" height="1536" loading="lazy"></span>
+                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
+                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
+                        </div>
+                        <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 6. GALERIA DE RESULTADOS ===================== -->
+    <section class="galeria claro" id="galeria" aria-labelledby="galeria-titulo" data-fx-fundo="#F5F0E6" data-fx-tinta="#15202B">
+        <div class="cabeca-secao cabeca-centro">
+            <p class="rotulo" data-fx="surgir">Mais casos</p>
+            <h2 id="galeria-titulo" class="titulo-secao" data-fx="subir">Todos os resultados</h2>
+            <p class="cabeca-apoio" data-fx="surgir" data-fx-atraso="150">Selecione uma foto para ampliar e conferir os detalhes da transformação.</p>
+        </div>
+
+        <div class="galeria-grupo" role="group" aria-labelledby="resultados-sandra">
+            <h3 class="galeria-grupo-titulo" id="resultados-sandra">Dra. Sandra Cristina</h3>
+            <div class="galeria-fotos" id="resultados-fotos-sandra">
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" aria-label="Ampliar imagens do caso 3"><img src="imagens/dente3.jpeg" alt="Montagem odontológica do caso 3" loading="lazy" width="1448" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="80" aria-label="Ampliar imagens do caso 1"><img src="imagens/dente1.jpeg" alt="Montagem odontológica do caso 1" loading="lazy" width="1440" height="1440"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="160" aria-label="Ampliar imagens do caso 2"><img src="imagens/dente2.jpeg" alt="Montagem odontológica do caso 2" loading="lazy" width="1448" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="240" aria-label="Ampliar imagens do caso 4"><img src="imagens/dente4.jpeg" alt="Montagem odontológica do caso 4" loading="lazy" width="1448" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagens do caso 5"><img src="imagens/dente5.jpeg" alt="Montagem odontológica do caso 5" loading="lazy" width="1440" height="1440"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagens do caso 6"><img src="imagens/dente6.jpeg" alt="Montagem odontológica do caso 6" loading="lazy" width="1448" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagens do caso 7"><img src="imagens/dente7.jpeg" alt="Montagem odontológica do caso 7" loading="lazy" width="1448" height="1448"></button>
+            </div>
+            <button type="button" class="ver-mais" aria-expanded="false" aria-controls="resultados-fotos-sandra">Ver mais</button>
+        </div>
+
+        <div class="galeria-grupo" role="group" aria-labelledby="resultados-luciano">
+            <h3 class="galeria-grupo-titulo" id="resultados-luciano">Dr. Luciano Pedrin</h3>
+            <div class="galeria-fotos" id="resultados-fotos-luciano">
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" aria-label="Ampliar imagens do caso do Dr. Luciano"><img src="imagens/dente1e2luciano.webp" alt="Montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1086" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="80" aria-label="Ampliar imagens do segundo caso do Dr. Luciano"><img src="imagens/dente3e4luciano.webp" alt="Segunda montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1122" height="1402"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="160" aria-label="Ampliar imagens do terceiro caso do Dr. Luciano"><img src="imagens/dente5e6luciano.webp" alt="Terceira montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1024" height="1536"></button>
+                <button type="button" class="galeria-foto abre-foto" data-fx="crescer" data-fx-atraso="240" aria-label="Ampliar imagens do quarto caso do Dr. Luciano"><img src="imagens/dente7e8luciano.jpeg" alt="Quarta montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1280" height="1280"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagens do quinto caso do Dr. Luciano"><img src="imagens/dente9e10luciano.webp" alt="Quinta montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1086" height="1448"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagem do sexto caso do Dr. Luciano"><img src="imagens/dente11luciano.jpeg" alt="Fotografia odontológica do sexto caso do Dr. Luciano Pedrin" loading="lazy" width="1280" height="960"></button>
+                <button type="button" class="galeria-foto abre-foto" data-resultado-extra hidden aria-label="Ampliar imagem do sétimo caso do Dr. Luciano"><img src="imagens/dente12luciano.jpeg" alt="Fotografia odontológica do sétimo caso do Dr. Luciano Pedrin" loading="lazy" width="1600" height="1064"></button>
+            </div>
+            <button type="button" class="ver-mais" aria-expanded="false" aria-controls="resultados-fotos-luciano">Ver mais</button>
+        </div>
+
+        <p class="galeria-aviso">Imagens de casos clínicos divulgadas mediante autorização dos pacientes. Os resultados variam conforme as características e necessidades individuais.</p>
+    </section>
+
+    <!-- ===================== 7. AMBIENTES (trilho) ===================== -->
+    <section class="ambientes escuro" id="ambientes" aria-labelledby="ambientes-titulo" data-fx-fixa data-fx-altura="3.2" data-fx-fundo="#0B1D30" data-fx-tinta="#F5F0E6">
+        <div class="fx-palco">
+            <div class="ambientes-cabeca">
+                <p class="rotulo">Nosso espaço</p>
+                <h2 id="ambientes-titulo" class="titulo-secao">Os ambientes da Imperial</h2>
+            </div>
+            <div class="ambientes-trilho" data-fx="trilho">
+                <a class="ambiente abre-foto" href="imagens/ambientes/fachada.jpeg" style="--prop: 738/694"><img src="imagens/ambientes/fachada.jpeg" data-altura-foto="694" alt="Fachada da clínica" loading="lazy" decoding="async"><span>Fachada</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/recepcao.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/recepcao.jpeg" data-altura-foto="738" alt="Recepção da clínica" loading="lazy" decoding="async"><span>Recepção</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/entrada.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/entrada.jpeg" data-altura-foto="738" alt="Entrada interna da clínica" loading="lazy" decoding="async"><span>Entrada</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/lavabo.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/lavabo.jpeg" data-altura-foto="738" alt="Lavabo da clínica" loading="lazy" decoding="async"><span>Lavabo</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/porta-acessivel.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/porta-acessivel.jpeg" data-altura-foto="984" alt="Porta com sinalização de acessibilidade" loading="lazy" decoding="async"><span>Acessibilidade</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/jardim.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/jardim.jpeg" data-altura-foto="738" alt="Jardim da clínica" loading="lazy" decoding="async"><span>Jardim</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/corredor-2.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/corredor-2.jpeg" data-altura-foto="984" alt="Outra vista do corredor" loading="lazy" decoding="async"><span>Corredor</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/escritorio-3.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/escritorio-3.jpeg" data-altura-foto="738" alt="Entrada e mesa do escritório" loading="lazy" decoding="async"><span>Escritório</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/escritorio-1.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/escritorio-1.jpeg" data-altura-foto="984" alt="Mesa e poltronas do escritório" loading="lazy" decoding="async"><span>Escritório</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/escritorio-2.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/escritorio-2.jpeg" data-altura-foto="984" alt="Parede de diplomas do escritório" loading="lazy" decoding="async"><span>Escritório</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/sandra-1.jpeg" style="--prop: 738/738"><img src="imagens/ambientes/sandra-1.jpeg" data-altura-foto="738" alt="Entrada do consultório da Dra. Sandra" loading="lazy" decoding="async"><span>Consultório da Dra. Sandra</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/sandra-2.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/sandra-2.jpeg" data-altura-foto="984" alt="Bancada do consultório da Dra. Sandra" loading="lazy" decoding="async"><span>Consultório da Dra. Sandra</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/sandra-3.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/sandra-3.jpeg" data-altura-foto="984" alt="Mesa e prateleiras do consultório da Dra. Sandra" loading="lazy" decoding="async"><span>Consultório da Dra. Sandra</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/luciano-1.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/luciano-1.jpeg" data-altura-foto="984" alt="Entrada do consultório do Dr. Luciano" loading="lazy" decoding="async"><span>Consultório do Dr. Luciano</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/luciano-2.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/luciano-2.jpeg" data-altura-foto="984" alt="Bancada do consultório do Dr. Luciano" loading="lazy" decoding="async"><span>Consultório do Dr. Luciano</span></a>
+                <a class="ambiente abre-foto" href="imagens/ambientes/luciano-3.jpeg" style="--prop: 738/984"><img src="imagens/ambientes/luciano-3.jpeg" data-altura-foto="984" alt="Poltronas no consultório do Dr. Luciano" loading="lazy" decoding="async"><span>Consultório do Dr. Luciano</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 8. LOCALIZAÇÃO + FECHO ===================== -->
+    <section class="localizacao claro" id="localizacao" aria-labelledby="localizacao-titulo" data-fx-fundo="#F5F0E6" data-fx-tinta="#15202B">
+        <div class="localizacao-grade">
+            <div class="localizacao-texto">
+                <p class="rotulo" data-fx="surgir">São José do Rio Preto — SP</p>
+                <h2 id="localizacao-titulo" class="titulo-secao" data-fx="subir">Onde Estamos</h2>
+                <p class="cabeca-apoio" data-fx="surgir" data-fx-atraso="120">Venha conhecer o Centro Odontológico Imperial. Será um prazer receber você!</p>
+
+                <address class="endereco" data-fx="subir" data-fx-atraso="200">
+                    <strong>Centro Odontológico Imperial</strong>
+                    <span>Rua Imperial, 210</span>
+                    <span>Bairro Imperial</span>
+                    <span>São José do Rio Preto — SP, Brasil</span>
+                    <a href="tel:+551732343379" class="endereco-tel"><i class="fa-solid fa-phone" aria-hidden="true"></i> (17) 3234-3379</a>
+                </address>
+                <a id="localizacao-direcoes" class="link-seta" target="_blank" rel="noopener noreferrer" data-fx="surgir" data-fx-atraso="300">
+                    <i class="fa-solid fa-route" aria-hidden="true"></i> Como chegar
+                </a>
+            </div>
+            <div class="localizacao-mapa" data-fx="direita" data-fx-atraso="150">
+                <iframe id="localizacao-mapa-iframe" title="Mapa do Centro Odontológico Imperial" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="fecho" data-fx="crescer">
+            <img class="fecho-logo" src="imagens/logo-imperial.webp" alt="" aria-hidden="true">
+            <h2 class="fecho-titulo">O primeiro passo para cuidar do seu sorriso</h2>
             <p>Nossa equipe está pronta para entender suas necessidades e ajudar você a agendar uma avaliação odontológica.</p>
-            <a id="tratamentos-agendamento-link" class="tratamentos-agendamento-link" target="_blank" rel="noopener noreferrer">
+            <a id="agendar-link" class="botao botao-ouro botao-grande" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-                <span>Agendar uma avaliação</span>
+                Agendar uma avaliação
             </a>
         </div>
     </section>
 
-    <section id="profissionais" aria-labelledby="profissionais-titulo">
-        <div class="profissionais-conteudo">
-            <h2 id="profissionais-titulo">Conheça Nossos Profissionais</h2>
-            <p class="profissionais-subtitulo">Dedicação, experiência e cuidado em cada atendimento.</p>
+    </main>
 
-            <div class="profissionais-grade">
-                <article class="profissionais-card profissionais-card-sandra">
-                    <div class="profissionais-retrato">
-                        <img loading="lazy" decoding="async" class="profissionais-foto profissionais-foto-sandra" src="imagens/Sandra.webp" alt="Dra. Sandra Cristina Salustiano Carvalho Ferreira" />
-                        <a class="profissionais-instagram" href="https://www.instagram.com/sandracristinasalustiano/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Dra. Sandra Cristina Salustiano Carvalho Ferreira">
-                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                            Instagram
-                        </a>
-                    </div>
-                    <div class="profissionais-card-conteudo">
-                        <h3>Dra. Sandra Cristina Salustiano Carvalho Ferreira</h3>
-                        <p class="profissionais-cro">CRO-SP 49856</p>
-                        <p class="profissionais-identificacao">Cirurgiã-dentista</p>
-
-                        <button type="button" class="profissionais-biografia-botao" aria-expanded="false" aria-controls="biografia-sandra">Ver biografia</button>
-                        <div id="biografia-sandra" class="profissionais-biografia-conteudo">
-                            <div class="profissionais-sandra-biografia">
-                                <p>A Dra. Sandra Cristina Salustiano Carvalho Ferreira construiu sua trajetória profissional com sólida formação acadêmica e compromisso com a saúde bucal. Graduada em 1993 pela Faculdade de Odontologia de Lins, iniciou a carreira desenvolvendo conhecimentos fundamentais para a prática odontológica e atenção individualizada às necessidades de cada pessoa.</p>
-                                <p>Com o propósito de aprofundar seus conhecimentos, concluiu, em 1998, a Especialização em Endodontia na Faculdade de Odontologia de Lins. A Endodontia dedica-se ao diagnóstico, à prevenção e ao tratamento de alterações na parte interna dos dentes, contribuindo para preservar a saúde e a estrutura dentária.</p>
-                            </div>
-
-                            <div class="profissionais-sandra-secao">
-                                <h4>Formação Acadêmica e Especializações</h4>
-                                <ul class="profissionais-sandra-formacao">
-                                    <li><strong>1993 — Graduação em Odontologia</strong> — Faculdade de Odontologia de Lins.</li>
-                                    <li><strong>1998 — Especialização em Endodontia</strong> — Faculdade de Odontologia de Lins.</li>
-                                    <li><strong>2003 — Aperfeiçoamento em Ortodontia Corretiva, Ortopedia Facial, Ortodontia Preventiva e Interceptora.</strong></li>
-                                </ul>
-                            </div>
-
-                            <div class="profissionais-sandra-secao">
-                                <h4>Áreas de Atuação</h4>
-                                <p>Na Ortodontia, as abordagens corretivas, preventivas e interceptadoras, junto à Ortopedia Facial, consideram o desenvolvimento, o posicionamento e o alinhamento dos dentes e as estruturas relacionadas ao equilíbrio do sorriso.</p>
-                                <p>Sua formação reúne conhecimentos voltados à preservação dos dentes naturais e à compreensão das necessidades funcionais e estéticas de cada paciente. As restaurações integram os cuidados destinados à recuperação da estrutura dentária.</p>
-                            </div>
-
-                            <div class="profissionais-sandra-secao">
-                                <h4>Atuação no Centro Odontológico Imperial</h4>
-                                <p>No Centro Odontológico Imperial, atua em Endodontia, Ortodontia e Restaurações, contribuindo para um atendimento que valoriza a saúde bucal, o acolhimento e a atenção às particularidades de cada caso, princípios que fazem parte da história e da identidade da clínica.</p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="profissionais-card profissionais-card-luciano">
-                    <div class="profissionais-retrato">
-                        <img loading="lazy" decoding="async" class="profissionais-foto profissionais-foto-luciano" src="imagens/luciano.webp" alt="Dr. Luciano Pedrin Carvalho Ferreira" />
-                        <a class="profissionais-instagram" href="https://www.instagram.com/drlupedrin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Dr. Luciano Pedrin Carvalho Ferreira">
-                            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                            Instagram
-                        </a>
-                    </div>
-                    <div class="profissionais-card-conteudo">
-                        <h3>Dr. Luciano Pedrin Carvalho Ferreira</h3>
-                        <p class="profissionais-cro">CRO-SP 53216</p>
-                        <p class="profissionais-identificacao">Especialista em Prótese Dentária e Odontogeriatria | Mestre e Doutor em Reabilitação Oral</p>
-
-                        <button type="button" class="profissionais-biografia-botao" aria-expanded="false" aria-controls="biografia-luciano">Ver biografia</button>
-                        <div id="biografia-luciano" class="profissionais-biografia-conteudo">
-                            <div class="profissionais-luciano-biografia">
-                                <p>O Dr. Luciano Pedrin Carvalho Ferreira possui uma sólida trajetória acadêmica e profissional na Odontologia, marcada pela dedicação ao aperfeiçoamento contínuo, à prática clínica e à formação de novos profissionais.</p>
-                                <p>Graduado pela Faculdade de Odontologia de Lins, aprofundou seus conhecimentos na área de reabilitação e saúde bucal por meio de especializações, mestrado e doutorado em instituições de ensino superior.</p>
-                                <p>A Prótese Dentária abrange abordagens para repor dentes ausentes e favorecer aspectos funcionais e estéticos, enquanto a Reabilitação Oral integra diferentes áreas de conhecimento no planejamento do cuidado.</p>
-                            </div>
-
-                            <div class="profissionais-luciano-secao">
-                                <h4>Formação Acadêmica e Especializações</h4>
-                                <ul class="profissionais-luciano-formacao">
-                                    <li><strong>Graduação em Odontologia</strong> — Faculdade de Odontologia de Lins.</li>
-                                    <li><strong>Especialização em Prótese Dentária</strong> — Universidade Estadual Paulista (UNESP), Araraquara, 2001.</li>
-                                    <li><strong>Mestrado em Reabilitação Oral</strong> — Universidade Estadual Paulista (UNESP), Araraquara, 2007.</li>
-                                    <li><strong>Doutorado em Reabilitação Oral</strong> — Universidade Estadual Paulista (UNESP), Araraquara, 2011.</li>
-                                    <li><strong>Especialização em Odontogeriatria</strong> — Faculdade Unileia, 2025.</li>
-                                </ul>
-                            </div>
-
-                            <div class="profissionais-luciano-secao">
-                                <h4>Atuação acadêmica</h4>
-                                <p>Além de sua atuação como cirurgião-dentista, o Dr. Luciano Pedrin Carvalho Ferreira é professor do Departamento de Prótese Dentária da Faculdade de Odontologia de Santa Fé do Sul, contribuindo para a formação acadêmica e profissional de futuros cirurgiões-dentistas.</p>
-                            </div>
-
-                            <div class="profissionais-luciano-secao">
-                                <h4>Compromisso com a Odontologia</h4>
-                                <p>No Centro Odontológico Imperial, sua formação em Prótese Dentária, Reabilitação Oral e Odontogeriatria contribui para uma abordagem clínica baseada no conhecimento científico, no planejamento individualizado e na atenção às necessidades de cada paciente.</p>
-                                <p>A Odontogeriatria considera as particularidades da saúde bucal no envelhecimento e a atenção odontológica a pessoas idosas.</p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+    <footer class="rodape" id="contato">
+        <div class="rodape-marca">
+            <img src="imagens/logo-imperial.webp" alt="" width="44" height="44">
+            <div>
+                <strong>Centro Odontológico Imperial</strong>
+                <span>São José do Rio Preto - SP</span>
             </div>
         </div>
-    </section>
-
-    <section id="resultados" aria-labelledby="resultados-titulo">
-        <div class="resultados-conteudo">
-            <h2 id="resultados-titulo">Transformações Reais</h2>
-            <p class="resultados-subtitulo">Conheça alguns resultados dos tratamentos realizados por nossos profissionais.</p>
-            <p class="resultados-introducao">Selecione uma foto para ampliar e conferir os detalhes da transformação.</p>
-
-            <div class="resultados-equipe">
-                <div class="resultados-grupo" role="group" aria-labelledby="resultados-sandra">
-                    <h3 class="resultados-grupo-titulo" id="resultados-sandra">Dra. Sandra Cristina</h3>
-                    <div class="resultados-galeria" id="resultados-fotos-sandra">
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 3">
-                                <img src="imagens/dente3.jpeg" alt="Montagem odontológica do caso 3" loading="lazy" width="1448" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 1">
-                                <img src="imagens/dente1.jpeg" alt="Montagem odontológica do caso 1" loading="lazy" width="1440" height="1440">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 2">
-                                <img src="imagens/dente2.jpeg" alt="Montagem odontológica do caso 2" loading="lazy" width="1448" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 4">
-                                <img src="imagens/dente4.jpeg" alt="Montagem odontológica do caso 4" loading="lazy" width="1448" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 5">
-                                <img src="imagens/dente5.jpeg" alt="Montagem odontológica do caso 5" loading="lazy" width="1440" height="1440">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 6">
-                                <img src="imagens/dente6.jpeg" alt="Montagem odontológica do caso 6" loading="lazy" width="1448" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso 7">
-                                <img src="imagens/dente7.jpeg" alt="Montagem odontológica do caso 7" loading="lazy" width="1448" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                    </div>
-                    <button type="button" class="resultados-ver-mais" aria-expanded="false" aria-controls="resultados-fotos-sandra">Ver mais</button>
-                </div>
-                <div class="resultados-grupo" role="group" aria-labelledby="resultados-luciano">
-                    <h3 class="resultados-grupo-titulo" id="resultados-luciano">Dr. Luciano Pedrin</h3>
-                    <div class="resultados-galeria" id="resultados-fotos-luciano">
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do caso do Dr. Luciano">
-                                <img src="imagens/dente1e2luciano.webp" alt="Montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1086" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do segundo caso do Dr. Luciano">
-                                <img src="imagens/dente3e4luciano.webp" alt="Segunda montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1122" height="1402">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do terceiro caso do Dr. Luciano">
-                                <img src="imagens/dente5e6luciano.webp" alt="Terceira montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1024" height="1536">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao">
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do quarto caso do Dr. Luciano">
-                                <img src="imagens/dente7e8luciano.jpeg" alt="Quarta montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1280" height="1280">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagens do quinto caso do Dr. Luciano">
-                                <img src="imagens/dente9e10luciano.webp" alt="Quinta montagem odontológica do Dr. Luciano Pedrin" loading="lazy" width="1086" height="1448">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagem do sexto caso do Dr. Luciano">
-                                <img src="imagens/dente11luciano.jpeg" data-ampliacao-quadrada alt="Fotografia odontológica do sexto caso do Dr. Luciano Pedrin" loading="lazy" width="1280" height="960">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                        <article class="resultados-cartao" data-resultado-extra hidden>
-                            <button type="button" class="resultados-foto" aria-label="Ampliar imagem do sétimo caso do Dr. Luciano">
-                                <img src="imagens/dente12luciano.jpeg" alt="Fotografia odontológica do sétimo caso do Dr. Luciano Pedrin" loading="lazy" width="1600" height="1064">
-                                <span class="resultados-lupa" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                            </button>
-                        </article>
-                    </div>
-                    <button type="button" class="resultados-ver-mais" aria-expanded="false" aria-controls="resultados-fotos-luciano">Ver mais</button>
-                </div>
-            </div>
-
-            <p class="resultados-aviso">Imagens de casos clínicos divulgadas mediante autorização dos pacientes. Os resultados variam conforme as características e necessidades individuais.</p>
+        <div class="rodape-contato">
+            <a href="tel:+551732343379">Telefone: (17) 3234-3379</a>
+            <a href="https://www.instagram.com/sandracristinasalustiano/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Dra. Sandra Cristina</a>
+            <a href="https://www.instagram.com/drlupedrin/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Dr. Luciano Pedrin</a>
         </div>
-    </section>
+    </footer>
 
-    <div id="resultados-modal" role="dialog" aria-modal="true" aria-label="Ampliação da fotografia" hidden>
-        <div class="resultados-modal-painel">
-            <button type="button" class="resultados-modal-fechar" aria-label="Fechar imagem">&times;</button>
-            <img src="" alt="">
-        </div>
-    </div>
+    <a class="whats-flutuante" id="whats-flutuante" href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20tratamentos%20da%20Imperial." target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
 
-    <section class="sobre" id="sobre">
-        <div class="sobre-conteudo">
-            <div class="sobre-texto">
-                <h2>Sobre a Imperial</h2>
-                <p class="sobre-destaque">Uma história de tradição, dedicação e cuidado com cada sorriso.</p>
-                <p class="sobre-apresentacao">
-                    Há 38 anos, o Centro Odontológico Imperial nasceu da dedicação do Dr. Ney Carvalho Ferreira, que deu início a uma trajetória construída sobre o compromisso com a Odontologia e o cuidado com as pessoas.<br><br>
-                    Ao longo dessas décadas, a clínica tornou-se parte da história da família Carvalho Ferreira, preservando valores como acolhimento, confiança, respeito e atenção individualizada a cada paciente.<br><br>
-                    Essa tradição continua presente no trabalho dos profissionais que fazem parte da Imperial.<br><br>
-                    A <strong>Dra. Sandra Cristina Salustiano Carvalho Ferreira</strong> atua nas áreas de Endodontia, Ortodontia e Restaurações, contribuindo para a saúde bucal e o bem-estar dos pacientes.<br><br>
-                    O <strong>Dr. Luciano Pedrin Carvalho Ferreira</strong> atua nas áreas de Reabilitação Oral, Próteses Dentárias, Implantes, Lentes Dentais, Clareamento Dental, Restaurações e Profilaxia, oferecendo diferentes possibilidades de cuidado conforme as necessidades de cada paciente.<br><br>
-                    Mais do que oferecer tratamentos odontológicos, o Centro Odontológico Imperial busca construir relações de confiança, compreendendo que cada paciente possui uma história, necessidades e expectativas próprias.<br><br>
-                    <strong>Centro Odontológico Imperial: há 38 anos, tradição e dedicação ao cuidado com o seu sorriso.</strong>
-                </p>
-
-                <div class="sobre-valores">
-                    <div class="sobre-valor">
-                        <i class="fa-solid fa-heart" aria-hidden="true"></i>
-                        <strong>Acolhimento</strong>
-                    </div>
-                    <div class="sobre-valor">
-                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                        <strong>Confiança</strong>
-                    </div>
-                    <div class="sobre-valor">
-                        <i class="fa-solid fa-award" aria-hidden="true"></i>
-                        <strong>Excelência</strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sobre-foto" role="group" aria-label="Galeria de fotografias da clínica">
-                <div class="sobre-foto-ambiente">
-                    <h3>Demais ambientes</h3>
-                    <div class="sobre-foto-miniaturas">
-                        <a class="sobre-foto-item" href="imagens/ambientes/fachada.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/fachada.jpeg" data-altura-foto="694" alt="Fachada da clínica" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/recepcao.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/recepcao.jpeg" data-altura-foto="738" alt="Recepção da clínica" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/entrada.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/entrada.jpeg" data-altura-foto="738" alt="Entrada interna da clínica" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/lavabo.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/lavabo.jpeg" data-altura-foto="738" alt="Lavabo da clínica" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/porta-acessivel.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/porta-acessivel.jpeg" data-altura-foto="984" alt="Porta com sinalização de acessibilidade" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/jardim.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/jardim.jpeg" data-altura-foto="738" alt="Jardim da clínica" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/corredor-2.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/corredor-2.jpeg" data-altura-foto="984" alt="Outra vista do corredor" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                </div>
-                <div class="sobre-foto-ambiente">
-                    <h3>Escritório</h3>
-                    <div class="sobre-foto-miniaturas">
-                        <a class="sobre-foto-item" href="imagens/ambientes/escritorio-3.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/escritorio-3.jpeg" data-altura-foto="738" alt="Entrada e mesa do escritório" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/escritorio-1.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/escritorio-1.jpeg" data-altura-foto="984" alt="Mesa e poltronas do escritório" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/escritorio-2.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/escritorio-2.jpeg" data-altura-foto="984" alt="Parede de diplomas do escritório" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                </div>
-                <div class="sobre-foto-ambiente">
-                    <h3>Consultório da Dra. Sandra</h3>
-                    <div class="sobre-foto-miniaturas">
-                        <a class="sobre-foto-item" href="imagens/ambientes/sandra-1.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/sandra-1.jpeg" data-altura-foto="738" alt="Entrada do consultório da Dra. Sandra" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/sandra-2.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/sandra-2.jpeg" data-altura-foto="984" alt="Bancada do consultório da Dra. Sandra" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/sandra-3.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/sandra-3.jpeg" data-altura-foto="984" alt="Mesa e prateleiras do consultório da Dra. Sandra" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                </div>
-                <div class="sobre-foto-ambiente">
-                    <h3>Consultório do Dr. Luciano</h3>
-                    <div class="sobre-foto-miniaturas">
-                        <a class="sobre-foto-item" href="imagens/ambientes/luciano-1.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/luciano-1.jpeg" data-altura-foto="984" alt="Entrada do consultório do Dr. Luciano" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/luciano-2.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/luciano-2.jpeg" data-altura-foto="984" alt="Bancada do consultório do Dr. Luciano" loading="lazy" decoding="async">
-                        </a>
-                        <a class="sobre-foto-item" href="imagens/ambientes/luciano-3.jpeg" target="_blank" rel="noopener">
-                            <img src="imagens/ambientes/luciano-3.jpeg" data-altura-foto="984" alt="Poltronas no consultório do Dr. Luciano" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div id="tratamento-modal" role="dialog" aria-modal="true" aria-labelledby="tratamento-modal-titulo" aria-describedby="tratamento-modal-descricao tratamento-modal-aviso" aria-hidden="true" tabindex="-1" hidden>
-        <div class="tratamento-modal-painel">
-            <button type="button" class="tratamento-modal-fechar" aria-label="Fechar janela">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <span class="tratamento-modal-icone" aria-hidden="true">
-                <i id="tratamento-modal-icone" class="fa-solid fa-tooth"></i>
-            </span>
-            <h3 id="tratamento-modal-titulo" class="tratamento-modal-titulo"></h3>
-            <p id="tratamento-modal-descricao" class="tratamento-modal-descricao"></p>
+    <!-- ===================== JANELAS ===================== -->
+    <div id="tratamento-modal" class="janela" role="dialog" aria-modal="true" aria-labelledby="tratamento-modal-titulo" aria-describedby="tratamento-modal-descricao tratamento-modal-aviso" tabindex="-1" hidden>
+        <div class="janela-painel tratamento-painel">
+            <button type="button" class="janela-fechar" aria-label="Fechar janela"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <span class="tratamento-modal-icone" aria-hidden="true"><i id="tratamento-modal-icone" class="fa-solid fa-tooth"></i></span>
+            <h3 id="tratamento-modal-titulo"></h3>
+            <p id="tratamento-modal-descricao"></p>
             <div class="tratamento-modal-profissionais" role="group" aria-labelledby="tratamento-modal-profissionais-titulo">
                 <h4 id="tratamento-modal-profissionais-titulo">Profissional responsável</h4>
-                <div id="tratamento-modal-profissionais-lista" class="tratamento-modal-profissionais-lista"></div>
+                <div id="tratamento-modal-profissionais-lista"></div>
             </div>
             <p id="tratamento-modal-aviso" class="tratamento-modal-aviso">A realização do procedimento depende de avaliação odontológica e confirmação de sua indicação pelo profissional.</p>
         </div>
     </div>
 
-    <section id="localizacao" aria-labelledby="localizacao-titulo">
-        <div class="localizacao-conteudo">
-            <h2 id="localizacao-titulo">Onde Estamos</h2>
-            <p class="localizacao-apresentacao">Venha conhecer o Centro Odontológico Imperial. Será um prazer receber você!</p>
+    <div id="foto-modal" class="janela janela-foto" role="dialog" aria-modal="true" aria-label="Ampliação da fotografia" tabindex="-1" hidden>
+        <button type="button" class="janela-fechar" aria-label="Fechar imagem"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="foto-quadro"><img src="" alt=""></div>
+    </div>
 
-            <div class="localizacao-layout">
-                <div class="localizacao-endereco">
-                    <div class="localizacao-identidade">
-                        <i class="fa-solid fa-location-dot localizacao-icone" aria-hidden="true"></i>
-                        <strong>Centro Odontológico Imperial</strong>
-                    </div>
-                    <address>
-                        <span>Rua Imperial, 210</span>
-                        <span>Bairro Imperial</span>
-                        <span>São José do Rio Preto — SP, Brasil</span>
-                    </address>
-                    <a id="localizacao-direcoes" class="localizacao-direcoes" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-route" aria-hidden="true"></i>
-                        <span>Como chegar</span>
-                    </a>
-                </div>
-                <div class="localizacao-mapa">
-                    <iframe id="localizacao-mapa-iframe" title="Mapa do Centro Odontológico Imperial" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contato">
-
-        <p>Centro Odontológico Imperial</p>
-        <p>São José do Rio Preto - SP</p>
-        <p>Telefone: (17) 3234-3379
-
-    </footer>
-
-    <script>
-            document.querySelectorAll(".profissionais-biografia-botao").forEach((botao) => {
-                botao.addEventListener("click", () => {
-                    const aberto = botao.getAttribute("aria-expanded") === "true";
-                    botao.setAttribute("aria-expanded", String(!aberto));
-                    botao.textContent = aberto ? "Ver biografia" : "Fechar biografia";
-                });
-            });
-
-        (() => {
-            const tratamentos = {
-                reabilitacao: {
-                    nome: "Reabilitação Oral",
-                    icone: "fa-solid fa-tooth",
-                    descricao: "Reúne procedimentos que podem recuperar a função e a aparência do sorriso. As opções são definidas após avaliação odontológica.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                lentes: {
-                    nome: "Lentes Dentais",
-                    icone: "fa-solid fa-glasses",
-                    descricao: "Lâminas finas aplicadas à superfície dos dentes para modificar aspectos como forma, cor ou proporção, quando indicadas após avaliação.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                proteses: {
-                    nome: "Próteses",
-                    icone: "fa-solid fa-teeth-open",
-                    descricao: "Dispositivos utilizados para substituir dentes ausentes ou restaurar estruturas dentárias comprometidas. A indicação depende de avaliação profissional.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                implantes: {
-                    nome: "Implantes",
-                    icone: "fa-solid fa-screwdriver-wrench",
-                    descricao: "Estruturas inseridas no osso para apoiar uma prótese dentária. A indicação depende das condições de saúde bucal e de avaliação profissional.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                clareamento: {
-                    nome: "Clareamento Dental",
-                    icone: "fa-solid fa-wand-magic-sparkles",
-                    descricao: "Procedimento odontológico que busca clarear a tonalidade dos dentes. A técnica e a indicação são definidas após avaliação.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                restauracoes: {
-                    nome: "Restaurações",
-                    icone: "fa-solid fa-fill-drip",
-                    descricao: "Tratamentos que reconstituem partes do dente afetadas por cáries, fraturas ou desgaste, conforme diagnóstico odontológico.",
-                    profissionais: ["Dr. Luciano Pedrin", "Dra. Sandra Cristina"]
-                },
-                endodontia: {
-                    nome: "Endodontia",
-                    icone: "fa-solid fa-heart-pulse",
-                    descricao: "Área da odontologia que trata a parte interna do dente, incluindo a polpa e os canais radiculares.",
-                    profissionais: ["Dra. Sandra Cristina"]
-                },
-                profilaxia: {
-                    nome: "Profilaxia",
-                    icone: "fa-solid fa-shield-halved",
-                    descricao: "Limpeza profissional para remover placa bacteriana, tártaro e manchas superficiais, como parte dos cuidados preventivos.",
-                    profissionais: ["Dr. Luciano Pedrin"]
-                },
-                ortodontia: {
-                    nome: "Ortodontia",
-                    icone: "fa-solid fa-tooth",
-                    descricao: "A ortodontia é a área da odontologia dedicada ao diagnóstico, à prevenção e ao tratamento de alterações no posicionamento dos dentes e na relação entre as arcadas dentárias, contribuindo para a função e a estética do sorriso.",
-                    profissionais: ["Dra. Sandra Cristina"]
-                }
-            };
-
-            const fotosProfissionais = {
-                "Dr. Luciano Pedrin": "imagens/luciano.webp",
-                "Dra. Sandra Cristina": "imagens/Sandra.webp"
-            };
-
-            const lista = document.querySelector("#tratamentos .tratamentos-lista");
-            const modal = document.getElementById("tratamento-modal");
-            const fechar = modal.querySelector(".tratamento-modal-fechar");
-            const titulo = document.getElementById("tratamento-modal-titulo");
-            const descricao = document.getElementById("tratamento-modal-descricao");
-            const icone = document.getElementById("tratamento-modal-icone");
-            const profissionaisLista = document.getElementById("tratamento-modal-profissionais-lista");
-            const profissionaisTitulo = document.getElementById("tratamento-modal-profissionais-titulo");
-            const agendamentoPrincipal = document.getElementById("tratamentos-agendamento-link");
-            const linkProfissionais = document.querySelector('nav a[href="#profissionais"]');
-            const secaoProfissionais = document.getElementById("profissionais");
-            const linkResultados = document.querySelector('nav a[href="#resultados"]');
-            const secaoResultados = document.getElementById("resultados");
-            const linkLocalizacao = document.querySelector('nav a[href="#localizacao"]');
-            const secaoLocalizacao = document.getElementById("localizacao");
-            const enderecoClinica = "Centro Odontológico Imperial, Rua Imperial, 210, Bairro Imperial, São José do Rio Preto, SP, Brasil";
-            const enderecoCodificado = encodeURIComponent(enderecoClinica);
-            let acionadorAtivo = null;
-            let overflowAnterior = "";
-            let temporizadorFechamento;
-
-            const mensagemAgendamento = "Olá! Vim pelo site do Centro Odontológico Imperial e gostaria de agendar uma avaliação odontológica. Poderiam me informar como funciona o atendimento e quais horários estão disponíveis?";
-            agendamentoPrincipal.href = `https://wa.me/5517997663379?text=${encodeURIComponent(mensagemAgendamento)}`;
-            document.getElementById("localizacao-mapa-iframe").src = `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`;
-            document.getElementById("localizacao-direcoes").href = `https://www.google.com/maps/dir/?api=1&destination=${enderecoCodificado}`;
-
-            function configurarRolagemSuave(link, secao) {
-                link.addEventListener("click", (evento) => {
-                    evento.preventDefault();
-                    window.history.pushState(null, "", link.hash);
-                    secao.scrollIntoView({
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-                    });
-                });
-            }
-
-            configurarRolagemSuave(linkProfissionais, secaoProfissionais);
-            configurarRolagemSuave(linkResultados, secaoResultados);
-            configurarRolagemSuave(linkLocalizacao, secaoLocalizacao);
-
-            document.querySelectorAll(".resultados-ver-mais").forEach((botao) => {
-                const galeria = document.getElementById(botao.getAttribute("aria-controls"));
-                const fotosExtras = galeria.querySelectorAll("[data-resultado-extra]");
-
-                botao.addEventListener("click", () => {
-                    const expandir = botao.getAttribute("aria-expanded") === "false";
-                    fotosExtras.forEach((foto) => {
-                        foto.hidden = !expandir;
-                    });
-                    botao.setAttribute("aria-expanded", String(expandir));
-                    botao.textContent = expandir ? "Ver menos" : "Ver mais";
-                });
-            });
-
-            const resultadosModal = document.getElementById("resultados-modal");
-            const resultadosModalImagem = resultadosModal.querySelector("img");
-            const resultadosModalFechar = resultadosModal.querySelector(".resultados-modal-fechar");
-            let resultadosModalAnterior = null;
-
-            document.querySelectorAll(".resultados-foto, a.sobre-foto-item").forEach((acionador) => {
-                acionador.addEventListener("click", (evento) => {
-                    if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
-                    evento.preventDefault();
-                    const foto = acionador.querySelector("img");
-                    resultadosModalAnterior = acionador;
-                    resultadosModalImagem.src = foto.src;
-                    resultadosModalImagem.alt = foto.alt;
-                    const larguraResultado = Number(foto.getAttribute("width"));
-                    const alturaResultado = Number(foto.getAttribute("height"));
-                    if (larguraResultado > 0 && alturaResultado > 0) {
-                        resultadosModal.style.setProperty("--proporcao-resultado", foto.hasAttribute("data-ampliacao-quadrada") ? 1 : larguraResultado / alturaResultado);
-                    } else {
-                        resultadosModal.style.removeProperty("--proporcao-resultado");
-                    }
-                    const alturaFoto = Number(foto.dataset.alturaFoto);
-                    resultadosModal.toggleAttribute("data-foto-clinica", alturaFoto > 0);
-                    if (alturaFoto > 0) {
-                        resultadosModal.style.setProperty("--proporcao-foto-clinica", 738 / alturaFoto);
-                    }
-                    resultadosModal.hidden = false;
-                    document.body.style.overflow = "hidden";
-                    resultadosModalFechar.focus();
-                });
-            });
-
-            function fecharResultadosModal() {
-                resultadosModal.hidden = true;
-                document.body.style.overflow = "";
-                resultadosModalImagem.src = "";
-                if (resultadosModalAnterior) {
-                    resultadosModalAnterior.focus();
-                }
-            }
-
-            resultadosModalFechar.addEventListener("click", fecharResultadosModal);
-            resultadosModal.addEventListener("click", (evento) => {
-                if (evento.target === resultadosModal) {
-                    fecharResultadosModal();
-                }
-            });
-            document.addEventListener("keydown", (evento) => {
-                if (evento.key === "Escape" && !resultadosModal.hidden) {
-                    fecharResultadosModal();
-                }
-            });
-
-            function renderizarProfissionais(nomes) {
-                profissionaisLista.replaceChildren();
-                profissionaisTitulo.textContent = nomes.length > 1
-                    ? "Profissionais responsáveis"
-                    : "Profissional responsável";
-
-                nomes.forEach((nome) => {
-                    const fotoSrc = fotosProfissionais[nome];
-                    if (!fotoSrc) {
-                        throw new Error(`Fotografia do profissional não configurada: ${nome}.`);
-                    }
-
-                    const cartao = document.createElement("article");
-                    cartao.className = "tratamento-modal-profissional";
-
-                    const foto = document.createElement("img");
-                    foto.className = "tratamento-modal-profissional-foto";
-                    foto.src = fotoSrc;
-                    foto.alt = `Fotografia de ${nome}`;
-
-                    const informacoes = document.createElement("div");
-                    const nomeProfissional = document.createElement("strong");
-                    nomeProfissional.className = "tratamento-modal-profissional-nome";
-                    nomeProfissional.textContent = nome;
-                    informacoes.append(nomeProfissional);
-                    cartao.append(foto, informacoes);
-                    profissionaisLista.append(cartao);
-                });
-
-                profissionaisLista.classList.toggle("is-single", nomes.length === 1);
-            }
-
-            function abrirModal(acionador, tratamento) {
-                window.clearTimeout(temporizadorFechamento);
-                acionadorAtivo = acionador;
-                acionadorAtivo.setAttribute("aria-expanded", "true");
-                titulo.textContent = tratamento.nome;
-                descricao.textContent = tratamento.descricao;
-                icone.className = tratamento.icone;
-                renderizarProfissionais(tratamento.profissionais);
-
-                overflowAnterior = document.body.style.overflow;
-                document.body.style.overflow = "hidden";
-                modal.hidden = false;
-                modal.setAttribute("aria-hidden", "false");
-                window.requestAnimationFrame(() => {
-                    modal.classList.add("is-open");
-                    modal.focus();
-                });
-            }
-
-            function fecharModal() {
-                if (modal.hidden) return;
-
-                modal.classList.remove("is-open");
-                modal.setAttribute("aria-hidden", "true");
-                document.body.style.overflow = overflowAnterior;
-
-                const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                temporizadorFechamento = window.setTimeout(() => {
-                    modal.hidden = true;
-                    if (acionadorAtivo) {
-                        acionadorAtivo.removeAttribute("aria-expanded");
-                        acionadorAtivo.focus();
-                        acionadorAtivo = null;
-                    }
-                }, movimentoReduzido ? 0 : 200);
-            }
-
-            lista.addEventListener("click", (evento) => {
-                if (!(evento.target instanceof Element)) return;
-                const acionador = evento.target.closest("button.tratamento-item");
-                if (!acionador) return;
-
-                const tratamento = tratamentos[acionador.dataset.treatment];
-                if (tratamento) abrirModal(acionador, tratamento);
-            });
-
-            fechar.addEventListener("click", fecharModal);
-            modal.addEventListener("click", (evento) => {
-                if (evento.target === modal) fecharModal();
-            });
-
-            document.addEventListener("keydown", (evento) => {
-                if (modal.hidden) return;
-                if (evento.key === "Escape") {
-                    fecharModal();
-                    return;
-                }
-
-                if (evento.key !== "Tab") return;
-                const elementosFocaveis = modal.querySelectorAll("button:not([disabled]), a[href]");
-                const primeiro = elementosFocaveis[0];
-                const ultimo = elementosFocaveis[elementosFocaveis.length - 1];
-
-                if (evento.shiftKey && (document.activeElement === primeiro || document.activeElement === modal)) {
-                    evento.preventDefault();
-                    ultimo.focus();
-                } else if (!evento.shiftKey && document.activeElement === ultimo) {
-                    evento.preventDefault();
-                    primeiro.focus();
-                }
-            });
-        })();
-
-    </script>
 </body>
 </html>

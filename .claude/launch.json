@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-imperial",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\mucar\\OneDrive\\Área de Trabalho\\Site Clínica Oficial\\.claude\\servir.ps1", "-Pasta", "C:\\Users\\mucar\\OneDrive\\Área de Trabalho\\Site Clínica Oficial", "-Porta", "4600"],
+      "port": 4600
+    }
+  ]
+}
