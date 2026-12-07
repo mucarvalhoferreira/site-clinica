@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://centroodontologicoimperial.com.br/sitemap.xml
