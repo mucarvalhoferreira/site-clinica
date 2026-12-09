@@ -865,7 +865,9 @@ section { position: relative; padding: var(--s6) var(--margem); }
     overflow: visible; pointer-events: none;
     filter: drop-shadow(0 0 10px rgba(244, 210, 122, 0.55)) drop-shadow(0 0 34px rgba(224, 179, 65, 0.35));
     opacity: 0.5;
+    will-change: transform, opacity;
 }
+.abertura-conteudo > .dente-luz { filter: drop-shadow(0 0 8px rgba(255, 240, 200, 0.7)); }
 .dt-linha, .dt-luz { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .dt-linha { stroke: url(#dt-ouro); stroke-width: 1.6; }
 .dt-luz { stroke: #fff6d8; stroke-width: 2.4; stroke-dasharray: 0.08 0.92; stroke-dashoffset: 1; opacity: 0; }
@@ -900,6 +902,7 @@ section { position: relative; padding: var(--s6) var(--margem); }
 @keyframes ondaVai { from { transform: translate(-40px, 0) scaleY(1); } to { transform: translate(40px, 14px) scaleY(1.08); } }
 @keyframes ondaVem { from { transform: translate(40px, 8px) scaleY(1.06); } to { transform: translate(-40px, -8px) scaleY(0.96); } }
 
+.fv-ouros, .fv-camada { position: absolute; inset: 0; will-change: transform; }
 .site-aberto .fv-ouros { animation: ouroFlutua 14s ease-in-out 3.5s infinite alternate; }
 @keyframes ouroFlutua { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 
@@ -1028,7 +1031,7 @@ section { position: relative; padding: var(--s6) var(--margem); }
 .tratamento-agendar { border: 0; cursor: pointer; font-family: var(--texto); margin-top: var(--s3); width: 100%; justify-content: center; }
 
 .janela-agenda .agenda-painel {
-    width: min(760px, 100%); max-height: min(92vh, 900px); padding: 0;
+    width: min(1120px, 100%); height: min(92vh, 960px); max-height: none; padding: 0;
     display: flex; flex-direction: column; overflow: hidden;
 }
 .agenda-topo {
@@ -1162,7 +1165,7 @@ section { position: relative; padding: var(--s6) var(--margem); }
 
 @media (max-width: 640px) {
     .janela-agenda { padding: 0; align-items: end; }
-    .janela-agenda .agenda-painel { max-height: 94vh; max-height: 94dvh; border-radius: 22px 22px 0 0; }
+    .janela-agenda .agenda-painel { height: 94vh; height: 94dvh; border-radius: 22px 22px 0 0; }
     .agenda-topo { padding: 20px 20px 18px; }
     .agenda-voltar { top: 14px; left: 14px; width: 42px; height: 42px; padding: 0; justify-content: center; font-size: 0; }
     .agenda-voltar i { font-size: 16px; }
@@ -1176,3 +1179,40 @@ section { position: relative; padding: var(--s6) var(--margem); }
     .agenda-pergunta { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .agenda-carregando::before { animation-duration: 3s; } }
+
+/* =========================================================
+   DESEMPENHO: menos travadas ao rolar, passar o mouse e clicar
+   ========================================================= */
+/* o fundo da abertura vira uma camada própria: a paralaxe da rolagem só desloca, sem redesenhar */
+.abertura-fundo { will-change: transform; contain: paint; }
+/* animações da abertura pausam quando ela sai da tela ou quando uma janela está aberta por cima */
+.abertura.pausada *, .abertura.pausada *::before, .abertura.pausada *::after,
+body:has(.janela.aberta) .abertura *, body:has(.janela.aberta) .abertura *::before, body:has(.janela.aberta) .abertura *::after {
+    animation-play-state: paused !important;
+}
+/* desfoque por trás do topo e das janelas é caro a cada quadro: troca por fundo quase opaco */
+.topo.solido { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10, 42, 94, 0.96); }
+.janela { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(4, 20, 50, 0.86); }
+.abertura-acoes .botao-linha { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(6, 27, 64, 0.55); }
+/* pulso do botão Agendar: anima só transformação e opacidade (sem redesenhar sombra) */
+.abertura-acoes .botao-agendar::before {
+    animation: agendarPulso2 2.8s ease-out 3.5s infinite;
+    box-shadow: 0 0 0 2px rgba(244, 210, 122, 0.6); opacity: 0; will-change: transform, opacity;
+}
+@keyframes agendarPulso2 { 0% { opacity: 0.9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12, 1.45); } }
+@media (prefers-reduced-motion: reduce) { .abertura-acoes .botao-agendar::before { animation: none; } }
+
+/* agenda maior: aproveita a largura para mostrar mais opções lado a lado */
+@media (min-width: 900px) {
+    .agenda-corpo { padding: var(--s4) var(--s5); }
+    .agenda-opcoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .agenda-dentistas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .agenda-dentista { flex-direction: column; text-align: center; padding: 22px 18px; }
+    .agenda-dentista img, .agenda-dentista-qualquer { width: 96px; height: 96px; }
+    .agenda-dias { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+    .agenda-grade-horas { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    .agenda-form { max-width: 620px; }
+}
+
+/* no celular, Profissionais e Localização passavam ~28px da largura e a página escorregava para o lado */
+main { overflow-x: clip; }

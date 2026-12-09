@@ -124,17 +124,6 @@
                         <stop offset="0" stop-color="#0c3170" stop-opacity="0.9"/>
                         <stop offset="1" stop-color="#1650a8" stop-opacity="0.75"/>
                     </linearGradient>
-                    <linearGradient id="fv-ouro" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0" stop-color="#8a6a24"/>
-                        <stop offset="0.35" stop-color="#F4D27A"/>
-                        <stop offset="0.55" stop-color="#fff1c4"/>
-                        <stop offset="0.75" stop-color="#E0B341"/>
-                        <stop offset="1" stop-color="#8a6a24"/>
-                    </linearGradient>
-                    <filter id="fv-brilho" x="-20%" y="-50%" width="140%" height="200%">
-                        <feGaussianBlur stdDeviation="5" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
                 </defs>
                 <rect width="1600" height="900" fill="url(#fv-ceu)"/>
                 <g class="fv-ondas">
@@ -143,15 +132,35 @@
                     <g class="fv-entra fv-e3"><path class="fv-onda o3" d="M-100 720 C 360 630 780 760 1150 730 C 1390 710 1540 650 1700 610 L 1700 1000 L -100 1000 Z" fill="#0a2a5e" fill-opacity="0.85"/></g>
                     <g class="fv-entra fv-e4"><path class="fv-onda o4" d="M-100 470 C 320 400 700 470 1020 500 C 1280 525 1470 470 1700 400" fill="none" stroke="#3d8be0" stroke-opacity="0.28" stroke-width="2"/></g>
                 </g>
-                <g class="fv-ouros" filter="url(#fv-brilho)">
-                    <path class="fv-linha l1" pathLength="1" d="M-20 380 C 180 340 400 230 520 120 C 570 74 610 30 650 -12" stroke-width="3"/>
-                    <path class="fv-linha l2" pathLength="1" d="M-20 830 C 320 842 700 760 1000 680 C 1200 626 1400 598 1620 560" stroke-width="3"/>
-                    <path class="fv-linha l3" pathLength="1" d="M260 892 C 700 872 1100 806 1350 724 C 1480 682 1560 646 1620 616" stroke-width="8"/>
+            </svg>
+            <!-- linhas douradas em camadas próprias: o brilho (desfoque) é desenhado uma vez só e não a cada quadro -->
+            <div class="fv-ouros">
+                <svg class="fundo-vetor fv-camada" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="fv-ouro" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#8a6a24"/>
+                            <stop offset="0.35" stop-color="#F4D27A"/>
+                            <stop offset="0.55" stop-color="#fff1c4"/>
+                            <stop offset="0.75" stop-color="#E0B341"/>
+                            <stop offset="1" stop-color="#8a6a24"/>
+                        </linearGradient>
+                        <filter id="fv-brilho" x="-20%" y="-50%" width="140%" height="200%">
+                            <feGaussianBlur stdDeviation="5" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <g filter="url(#fv-brilho)">
+                        <path class="fv-linha l1" pathLength="1" d="M-20 380 C 180 340 400 230 520 120 C 570 74 610 30 650 -12" stroke-width="3"/>
+                        <path class="fv-linha l2" pathLength="1" d="M-20 830 C 320 842 700 760 1000 680 C 1200 626 1400 598 1620 560" stroke-width="3"/>
+                        <path class="fv-linha l3" pathLength="1" d="M260 892 C 700 872 1100 806 1350 724 C 1480 682 1560 646 1620 616" stroke-width="8"/>
+                    </g>
+                </svg>
+                <svg class="fundo-vetor fv-camada" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                     <path class="fv-corre c1" pathLength="1" d="M-20 380 C 180 340 400 230 520 120 C 570 74 610 30 650 -12"/>
                     <path class="fv-corre c2" pathLength="1" d="M-20 830 C 320 842 700 760 1000 680 C 1200 626 1400 598 1620 560"/>
                     <path class="fv-corre c3" pathLength="1" d="M260 892 C 700 872 1100 806 1350 724 C 1480 682 1560 646 1620 616"/>
-                </g>
-            </svg>
+                </svg>
+            </div>
         </div>
 
         <div class="abertura-info" aria-label="Endereço e horário">
@@ -175,6 +184,9 @@
                     </linearGradient>
                 </defs>
                 <path class="dt-linha" pathLength="1" d="M100 44 C 118 32 146 22 166 34 C 186 48 186 86 176 116 C 166 146 158 172 150 186 C 144 196 134 196 130 184 C 124 166 120 140 100 138 C 80 140 76 166 70 184 C 66 196 56 196 50 186 C 42 172 34 146 24 116 C 14 86 14 48 34 34 C 54 22 82 32 100 44 Z"/>
+            </svg>
+            <!-- a luz que corre pelo dente fica numa camada separada, para não redesenhar o brilho do dente a cada quadro -->
+            <svg class="dente dente-luz" viewBox="0 0 200 200" aria-hidden="true">
                 <path class="dt-luz" pathLength="1" d="M100 44 C 118 32 146 22 166 34 C 186 48 186 86 176 116 C 166 146 158 172 150 186 C 144 196 134 196 130 184 C 124 166 120 140 100 138 C 80 140 76 166 70 184 C 66 196 56 196 50 186 C 42 172 34 146 24 116 C 14 86 14 48 34 34 C 54 22 82 32 100 44 Z"/>
             </svg>
             <h1 id="abertura-titulo" class="abertura-titulo" aria-label="Clínica Imperial"><span class="tit-clinica">Clínica</span> <span class="tit-imperial">Imperial</span></h1>

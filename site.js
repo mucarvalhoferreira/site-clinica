@@ -231,11 +231,18 @@
 
     const suavizar = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+    const molduras = casos.map((caso) => caso.querySelector(".caso-moldura"));
+    let diagonais = null;      // medidas guardadas: só medem de novo quando a janela muda de tamanho
+    let progAnterior = -1;
+
     function atualizarPico() {
         const ret = pico.getBoundingClientRect();
         const percurso = pico.offsetHeight - window.innerHeight;
         if (percurso <= 0) return;
         const prog = limitar(-ret.top / percurso, 0, 1);
+        if (prog === progAnterior) return;   // fora da seção (ou parado): nada muda, nada a redesenhar
+        progAnterior = prog;
+        if (!diagonais) diagonais = molduras.map((m) => Math.hypot(m.clientWidth, m.clientHeight));
         const n = casos.length;
         const posicao = Math.min(prog * n, n - 0.0001);
         const indice = Math.floor(posicao);
@@ -243,8 +250,8 @@
         casos.forEach((caso, i) => {
             const local = limitar(prog * n - i, 0, 1);
             const luz = suavizar(limitar((local - 0.18) / 0.6, 0, 1));
-            const moldura = caso.querySelector(".caso-moldura");
-            const diagonal = Math.hypot(moldura.clientWidth, moldura.clientHeight);
+            const moldura = molduras[i];
+            const diagonal = diagonais[i];
             moldura.style.setProperty("--raio-luz", (luz * diagonal * 0.64).toFixed(1) + "px");
             moldura.style.setProperty("--anel", luz > 0.001 && luz < 0.999 ? "1" : "0");
             caso.classList.toggle("revelado", luz > 0.45);
@@ -271,7 +278,14 @@
         }
     }
     window.addEventListener("scroll", aoRolar, { passive: true });
-    window.addEventListener("resize", aoRolar);
+    window.addEventListener("resize", () => { diagonais = null; progAnterior = -1; aoRolar(); });
+
+    /* animações da abertura só rodam enquanto ela aparece na tela */
+    const secaoAbertura = document.querySelector(".abertura");
+    if (secaoAbertura && "IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => secaoAbertura.classList.toggle("pausada", !e.isIntersecting))
+            .observe(secaoAbertura);
+    }
     aoRolar();
     if (!reduzido) atualizarPico();
 
