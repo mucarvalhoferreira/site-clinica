@@ -8,8 +8,8 @@
 (() => {
     "use strict";
 
-    const SUPABASE_URL = "";   // ex.: "https://abcdefgh.supabase.co"
-    const SUPABASE_KEY = "";   // a chave "publishable" (sb_publishable_...)
+    const SUPABASE_URL = "https://rwoswmtnbtjvqjdtagbt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_PgW3hbQrTPzkc3fiMgyWFA_ahoUH7ZO";   // chave pública (pode ficar no site)
     const TELEFONE_WHATS = "5517997663379";
     const DIAS_A_FRENTE = 30;  // o banco aceita de hoje até 30 dias
 
