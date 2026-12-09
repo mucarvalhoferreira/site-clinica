@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="estilos.css">
     <script src="sites-incriveis.js" defer></script>
     <script src="site.js" defer></script>
+    <script src="agenda.js" defer></script>
 </head>
 
 <body>
@@ -179,7 +180,7 @@
             <h1 id="abertura-titulo" class="abertura-titulo" aria-label="Clínica Imperial"><span class="tit-clinica">Clínica</span> <span class="tit-imperial">Imperial</span></h1>
             <div class="abertura-acoes">
                 <!-- AGENDAMENTO: quando o sistema novo ficar pronto, troque o href abaixo pelo endereço da agenda -->
-                <a class="botao botao-ouro botao-agendar" id="botao-agendar" href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Imperial." target="_blank" rel="noopener noreferrer">
+                <a class="botao botao-ouro botao-agendar" id="botao-agendar" data-abre-agenda href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Imperial." target="_blank" rel="noopener noreferrer">
                     <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
                     Agendar consulta
                 </a>
@@ -505,7 +506,7 @@
             <img class="fecho-logo" src="imagens/logo-imperial.webp" alt="" aria-hidden="true">
             <h2 class="fecho-titulo">O primeiro passo para cuidar do seu sorriso</h2>
             <p>Nossa equipe está pronta para entender suas necessidades e ajudar você a agendar uma avaliação odontológica.</p>
-            <a id="agendar-link" class="botao botao-ouro botao-grande" target="_blank" rel="noopener noreferrer">
+            <a id="agendar-link" data-abre-agenda="avaliacao" class="botao botao-ouro botao-grande" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
                 Agendar uma avaliação
             </a>
@@ -545,9 +546,28 @@
                 <div id="tratamento-modal-profissionais-lista"></div>
             </div>
             <p id="tratamento-modal-aviso" class="tratamento-modal-aviso">A realização do procedimento depende de avaliação odontológica e confirmação de sua indicação pelo profissional.</p>
+            <button type="button" id="tratamento-modal-agendar" class="botao botao-ouro tratamento-agendar"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Agendar este tratamento</button>
         </div>
     </div>
 
+    <div id="agenda-modal" class="janela janela-agenda" role="dialog" aria-modal="true" aria-labelledby="agenda-titulo" tabindex="-1" hidden>
+        <div class="janela-painel agenda-painel">
+            <button type="button" class="janela-fechar" aria-label="Fechar agendamento"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <header class="agenda-topo">
+                <button type="button" class="agenda-voltar" aria-label="Voltar" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</button>
+                <p class="agenda-rotulo">Centro Odontológico Imperial</p>
+                <h3 id="agenda-titulo">Agende sua consulta</h3>
+                <ol class="agenda-passos" aria-label="Etapas do agendamento">
+                    <li><span>Tratamento</span></li>
+                    <li><span>Dentista</span></li>
+                    <li><span>Dia</span></li>
+                    <li><span>Horário</span></li>
+                    <li><span>Seus dados</span></li>
+                </ol>
+            </header>
+            <div class="agenda-corpo" aria-live="polite"></div>
+        </div>
+    </div>
     <div id="foto-modal" class="janela janela-foto" role="dialog" aria-modal="true" aria-label="Ampliação da fotografia" tabindex="-1" hidden>
         <button type="button" class="janela-fechar" aria-label="Fechar imagem"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         <div class="foto-quadro"><img src="" alt=""></div>

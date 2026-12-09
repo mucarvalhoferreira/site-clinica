@@ -106,6 +106,8 @@
         }
     }
 
+    window.imperialJanela = { abrir: abrirJanela, fechar: fecharJanela };
+
     document.querySelectorAll(".janela").forEach((janela) => {
         janela.querySelector(".janela-fechar").addEventListener("click", fecharJanela);
         janela.addEventListener("click", (e) => { if (e.target === janela) fecharJanela(); });
@@ -118,7 +120,7 @@
         }
         if (e.key === "Escape") { fecharJanela(); return; }
         if (e.key !== "Tab") return;
-        const focaveis = janelaAtual.querySelectorAll("button:not([disabled]), a[href]");
+        const focaveis = [...janelaAtual.querySelectorAll("button:not([disabled]), a[href], input:not([disabled])")].filter((x) => !x.closest("[hidden]"));
         const primeiro = focaveis[0];
         const ultimo = focaveis[focaveis.length - 1];
         if (e.shiftKey && (document.activeElement === primeiro || document.activeElement === janelaAtual)) {
@@ -173,8 +175,18 @@
                 return cartao;
             }));
             botao.setAttribute("aria-expanded", "true");
+            tratamentoAberto = botao.dataset.treatment;
             abrirJanela(modalTratamento, botao);
         });
+    });
+
+    let tratamentoAberto = null;
+    document.getElementById("tratamento-modal-agendar").addEventListener("click", () => {
+        const origem = acionadorAnterior;
+        fecharJanela();
+        clearTimeout(fechamento);
+        modalTratamento.hidden = true;
+        if (window.imperialAgenda) window.imperialAgenda.abrir(origem, tratamentoAberto);
     });
 
     /* ---------- ampliar fotos (resultados e ambientes) ---------- */
