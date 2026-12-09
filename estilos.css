@@ -1216,3 +1216,30 @@ body:has(.janela.aberta) .abertura *, body:has(.janela.aberta) .abertura *::befo
 
 /* no celular, Profissionais e Localização passavam ~28px da largura e a página escorregava para o lado */
 main { overflow-x: clip; }
+
+/* agenda: transição suave entre os passos */
+.janela-agenda .agenda-painel { transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s var(--suave); }
+.agenda-corpo { transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.agenda-corpo.saindo { opacity: 0; transform: translateX(-18px); pointer-events: none; transition-duration: 0.2s, 0.2s; transition-timing-function: ease-in, ease-in; }
+.agenda-corpo.saindo.voltando { transform: translateX(18px); }
+.agenda-corpo.entrando { opacity: 0; transform: translateX(22px); transition: none; }
+.agenda-corpo.entrando.voltando { transform: translateX(-22px); }
+/* a escolha clicada acende antes de seguir */
+.agenda-opcao.marcado, .agenda-dentista.marcado { transform: scale(0.985); }
+/* opções do novo passo chegam em cascata leve */
+.agenda-opcoes > *, .agenda-dias > .agenda-dia, .agenda-horarios.chegou > * { animation: agendaChega 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.agenda-opcoes > :nth-child(2), .agenda-dias > :nth-child(3) { animation-delay: 0.03s; }
+.agenda-opcoes > :nth-child(3), .agenda-dias > :nth-child(4) { animation-delay: 0.06s; }
+.agenda-opcoes > :nth-child(4), .agenda-dias > :nth-child(5) { animation-delay: 0.09s; }
+.agenda-opcoes > :nth-child(5), .agenda-dias > :nth-child(6) { animation-delay: 0.12s; }
+.agenda-opcoes > :nth-child(6), .agenda-dias > :nth-child(7) { animation-delay: 0.15s; }
+.agenda-opcoes > :nth-child(n+7), .agenda-dias > :nth-child(n+8) { animation-delay: 0.18s; }
+.agenda-horarios.chegou > :nth-child(2) { animation-delay: 0.04s; }
+.agenda-horarios.chegou > :nth-child(n+3) { animation-delay: 0.08s; }
+@keyframes agendaChega { from { opacity: 0; transform: translateY(8px); } }
+/* as barrinhas de progresso enchem da esquerda para a direita */
+.agenda-passos li::before { transform-origin: left; transition: background-color 0.5s ease; }
+@media (prefers-reduced-motion: reduce) {
+    .janela-agenda .agenda-painel, .agenda-corpo { transition: none; }
+    .agenda-opcoes > *, .agenda-dias > .agenda-dia, .agenda-horarios.chegou > * { animation: none; }
+}

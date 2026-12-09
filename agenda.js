@@ -130,20 +130,74 @@
     let passo = 1;
     let pedido = 0;            // ignora respostas atrasadas do banco
 
-    function irPara(n) {
+    /* ---------- transição suave entre os passos ----------
+       1. a opção clicada acende; 2. o conteúdo atual desliza e some;
+       3. a janela muda de altura aos poucos; 4. o próximo passo entra deslizando. */
+    const painel = janela.querySelector(".agenda-painel");
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SAIDA_MS = 200;
+    let trocando = null;
+    let ultimoClique = null;
+
+    corpo.addEventListener("click", (e) => {
+        ultimoClique = e.target.closest(".agenda-opcao, .agenda-dentista, .agenda-dia, .agenda-hora");
+    }, true);
+
+    // muda o conteúdo e faz a altura da janela acompanhar sem pular
+    function animarAltura(mudar) {
+        if (!suave || janela.hidden) { mudar(); return; }
+        const antes = painel.offsetHeight;
+        painel.style.height = "";
+        mudar();
+        const depois = painel.offsetHeight;
+        if (Math.abs(depois - antes) < 2) return;
+        painel.style.height = antes + "px";
+        void painel.offsetHeight;
+        painel.style.height = depois + "px";
+        clearTimeout(painel.fimAltura);
+        painel.fimAltura = setTimeout(() => { painel.style.height = ""; }, 480);
+    }
+
+    function irPara(n, imediato) {
+        const voltando = n < passo;
         passo = n;
         passosLista.forEach((li, i) => {
             li.classList.toggle("feito", i + 1 < n);
             li.classList.toggle("atual", i + 1 === n);
             if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
         });
-        janela.classList.toggle("agenda-fim", n === 6);
         btVoltar.hidden = n === 1 || n === 6;
-        corpo.replaceChildren();
-        [null, passoTratamento, passoDentista, passoDia, passoHorario, passoDados, passoPronto][n]();
-        corpo.scrollTop = 0;
-        const foco = corpo.querySelector("h4");
-        if (foco) { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+
+        const desenhar = () => {
+            animarAltura(() => {
+                janela.classList.toggle("agenda-fim", n === 6);
+                corpo.replaceChildren();
+                [null, passoTratamento, passoDentista, passoDia, passoHorario, passoDados, passoPronto][n]();
+                corpo.scrollTop = 0;
+            });
+            const foco = corpo.querySelector("h4");
+            if (foco) { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+        };
+
+        clearTimeout(trocando);
+        if (imediato || !suave) {
+            corpo.classList.remove("saindo", "entrando", "voltando");
+            painel.style.height = "";
+            desenhar();
+            return;
+        }
+        if (ultimoClique && corpo.contains(ultimoClique)) ultimoClique.classList.add("marcado");
+        ultimoClique = null;
+        corpo.classList.toggle("voltando", voltando);
+        corpo.classList.remove("entrando");
+        corpo.classList.add("saindo");
+        trocando = setTimeout(() => {
+            corpo.classList.remove("saindo");
+            corpo.classList.add("entrando");
+            desenhar();
+            void corpo.offsetHeight;
+            corpo.classList.remove("entrando");
+        }, SAIDA_MS);
     }
 
     function cabecalho(texto, apoio) {
@@ -286,7 +340,9 @@
             grupos[m < 720 ? "Manhã" : m < 1080 ? "Tarde" : "Noite"].push(h);
         }
 
+        animarAltura(() => {
         area.replaceChildren();
+        area.classList.add("chegou");
         let algum = false;
         Object.entries(grupos).forEach(([nome, horas]) => {
             if (!horas.length) return;
@@ -309,6 +365,7 @@
             outro.addEventListener("click", () => irPara(3));
             area.append(outro);
         }
+        });
     }
 
     /* 5. dados do paciente */
@@ -449,7 +506,7 @@
         if (t) escolha = { tratamento: t };
         titulo.textContent = "Agende sua consulta";
         window.imperialJanela.abrir(janela, acionador);
-        irPara(escolha.tratamento ? (escolha.horario ? 5 : escolha.dia ? 4 : escolha.dentista !== undefined ? 3 : 2) : 1);
+        irPara(escolha.tratamento ? (escolha.horario ? 5 : escolha.dia ? 4 : escolha.dentista !== undefined ? 3 : 2) : 1, true);
     }
     window.imperialAgenda = { abrir: abrirAgenda };
 
