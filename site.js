@@ -302,7 +302,6 @@
 
     const raiz = document.documentElement;
     separar(document.getElementById("abertura-titulo"), "l", true);
-    separar(abertura.querySelector(".abertura-frase"), "p", false);
 
     if (raiz.classList.contains("js-intro")) {
         const intro = document.getElementById("intro");

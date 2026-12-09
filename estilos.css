@@ -974,3 +974,29 @@ section { position: relative; padding: var(--s6) var(--margem); }
 }
 @media (max-width: 900px) { .tit-imperial { letter-spacing: 0.05em; margin-right: -0.05em; } }
 @media (prefers-reduced-motion: reduce) { .tit-imperial .l { animation: none !important; } }
+
+/* endereço e horário nas laterais da abertura: discreto e minimalista */
+.abertura { position: relative; }
+.abertura-info { color: var(--marfim); font-family: var(--texto); }
+.ai-bloco p { margin: 0; font-size: 14px; line-height: 1.75; letter-spacing: 0.02em; opacity: 0.72; }
+.ai-bloco .ai-rotulo {
+    margin-bottom: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ouro-claro); opacity: 0.9; line-height: 1;
+}
+@media (min-width: 1360px) {
+    .abertura-info { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .ai-bloco { position: absolute; top: 50%; transform: translateY(-50%); padding: 4px 0; }
+    .ai-esq { left: clamp(32px, 4.5vw, 80px); padding-left: 18px; border-left: 1px solid rgba(224, 179, 65, 0.45); text-align: left; }
+    .ai-dir { right: clamp(32px, 4.5vw, 80px); padding-right: 18px; border-right: 1px solid rgba(224, 179, 65, 0.45); text-align: right; }
+}
+@media (max-width: 1359px) {
+    .abertura-info {
+        order: 2; display: flex; justify-content: center; gap: clamp(24px, 6vw, 56px);
+        width: min(100%, 560px); margin: var(--s4) auto 0; padding: var(--s3) var(--s2) 0;
+        border-top: 1px solid rgba(224, 179, 65, 0.3); text-align: center; position: relative; z-index: 1;
+    }
+    .ai-bloco p { font-size: 13px; }
+    .ai-bloco .ai-rotulo { font-size: 10px; margin-bottom: 8px; }
+}
+.js-intro .abertura-info { opacity: 0; }
+.js-intro.site-aberto .abertura-info { opacity: 1; transition: opacity 1.2s 2.1s; }
