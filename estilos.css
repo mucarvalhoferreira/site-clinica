@@ -1378,3 +1378,14 @@ main { overflow-x: clip; }
     .ad-lista { grid-template-columns: 1fr; max-width: 620px; gap: var(--s4); }
 }
 @media (prefers-reduced-motion: reduce) { .ad-dica { animation: none; } .ad-puxador { transition: none; } }
+/* caso com as duas fotos tiradas de distâncias diferentes: zoom e posição próprios para a boca coincidir */
+.ad-alinhado .ad-antes img {
+    width: calc(var(--sa) * 100%); height: calc(var(--sa) * 200%);
+    left: calc(var(--tx) * 100% - var(--mxa) * var(--sa) * 100%);
+    top: calc(var(--ty) * 100% - var(--mya) * var(--sa) * 100%);
+}
+.ad-alinhado .ad-depois img {
+    width: calc(var(--sd) * 100%); height: calc(var(--sd) * 200%);
+    left: calc(var(--tx) * 100% - var(--mxd) * var(--sd) * 100%);
+    top: calc(var(--ty) * 100% - (1 + var(--myd)) * var(--sd) * 100%);
+}
