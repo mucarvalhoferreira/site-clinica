@@ -1306,3 +1306,17 @@ main { overflow-x: clip; }
 /* foco visível sobre o azul */
 .janela-agenda :focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 2px; }
 .janela-agenda .agenda-pergunta:focus, .janela-agenda .agenda-pergunta:focus-visible { outline: none; }
+
+/* agenda: faixa de cima (título, etapas, Voltar e fechar) em azul mais claro que o corpo */
+.janela-agenda .agenda-topo {
+    background: linear-gradient(160deg, #2466C4 0%, #1A55AE 50%, #164A9A 100%);
+    border-bottom: 1px solid rgba(244, 210, 122, 0.55);
+}
+.janela-agenda .agenda-passos li { color: rgba(245, 240, 230, 0.75); }
+.janela-agenda .agenda-passos li::before { background: rgba(245, 240, 230, 0.28); }
+.janela-agenda .agenda-passos li.feito::before, .janela-agenda .agenda-passos li.atual::before { background: var(--ouro-claro); }
+.janela-agenda .agenda-passos li.atual { color: var(--ouro-claro); }
+.janela-agenda .agenda-passos li.feito { color: var(--marfim); }
+.janela-agenda .janela-fechar, .janela-agenda .agenda-voltar { background: rgba(6, 27, 64, 0.28); }
+.janela-agenda .janela-fechar:hover { background: var(--ouro); color: var(--marinho); }
+.janela-agenda .agenda-voltar:hover { background: rgba(6, 27, 64, 0.45); }
