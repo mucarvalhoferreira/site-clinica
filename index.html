@@ -369,60 +369,50 @@
         </div>
     </section>
 
-    <!-- ===================== 5. PICO: ANTES E DEPOIS ===================== -->
-    <section class="pico escuro" id="resultados" aria-labelledby="pico-titulo" data-fx-fixa data-fx-altura="6" data-fx-fundo="#061B40" data-fx-tinta="#F5F0E6">
-        <div class="fx-palco">
-            <div class="pico-grade">
-                <div class="pico-texto">
-                    <p class="rotulo">Transformações Reais</p>
-                    <h2 id="pico-titulo" class="pico-titulo">Antes <em>e</em> depois</h2>
-                    <p class="pico-apoio">Conheça alguns resultados dos tratamentos realizados por nossos profissionais.</p>
+    <!-- ===================== 5. ANTES E DEPOIS (rola normalmente; cada caso tem uma barra para comparar) ===================== -->
+    <section class="antes-depois escuro" id="resultados" aria-labelledby="ad-titulo" data-fx-fundo="#061B40" data-fx-tinta="#F5F0E6">
+        <div class="cabeca-secao">
+            <p class="rotulo" data-fx="surgir">Transformações Reais</p>
+            <h2 id="ad-titulo" class="titulo-secao" data-fx="subir">Antes e Depois</h2>
+            <p class="cabeca-apoio" data-fx="surgir" data-fx-atraso="150">Arraste a barra sobre cada foto para comparar o antes e o depois.</p>
+        </div>
 
-                    <div class="pico-indice" aria-hidden="true">
-                        <span class="pico-contador"><span id="pico-atual">01</span> / 03</span>
-                        <span class="pico-barras"><i></i><i></i><i></i></span>
-                    </div>
-                    <p class="pico-autor" aria-live="polite"><span id="pico-autor">Dr. Luciano Pedrin</span></p>
+        <div class="ad-lista">
+            <figure class="ad-caso" data-fx="subir">
+                <div class="ad-comparar" style="--pos: 50%">
+                    <div class="ad-camada ad-antes"><img src="imagens/dente3e4luciano.webp" alt="Antes: sorriso com espaços entre os dentes da frente" width="1122" height="1402" decoding="async"></div>
+                    <div class="ad-camada ad-depois"><img src="imagens/dente3e4luciano.webp" alt="Depois: sorriso com os dentes da frente alinhados e sem espaços" width="1122" height="1402" decoding="async"></div>
+                    <span class="ad-rotulo ad-rotulo-antes" aria-hidden="true">Antes</span>
+                    <span class="ad-rotulo ad-rotulo-depois" aria-hidden="true">Depois</span>
+                    <span class="ad-linha" aria-hidden="true"><span class="ad-puxador"><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-right"></i></span></span>
+                    <input class="ad-controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes e depois, caso do Dr. Luciano Pedrin">
                 </div>
-
-                <div class="pico-casos">
-                    <figure class="caso ativo" data-autor="Dr. Luciano Pedrin" style="--foco: 50% 56%">
-                        <div class="caso-moldura">
-                            <img class="caso-antes" src="imagens/dente3e4luciano.webp" alt="Antes: sorriso com espaços entre os dentes da frente" width="1122" height="1402">
-                            <span class="caso-anel" aria-hidden="true"></span>
-                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente3e4luciano.webp" alt="Depois: sorriso com os dentes da frente alinhados e sem espaços" width="1122" height="1402"></span>
-                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
-                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
-                        </div>
-                        <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
-                    </figure>
-
-                    <figure class="caso" data-autor="Dra. Sandra Cristina" style="--foco: 50% 44%">
-                        <div class="caso-moldura">
-                            <img class="caso-antes" src="imagens/dente3.jpeg" alt="Antes: dente da frente fraturado" width="1448" height="1448" loading="lazy">
-                            <span class="caso-anel" aria-hidden="true"></span>
-                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente3.jpeg" alt="Depois: dente da frente restaurado" width="1448" height="1448" loading="lazy"></span>
-                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
-                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
-                        </div>
-                        <figcaption>Caso da Dra. Sandra Cristina</figcaption>
-                    </figure>
-
-                    <figure class="caso" data-autor="Dr. Luciano Pedrin" style="--foco: 50% 62%">
-                        <div class="caso-moldura">
-                            <img class="caso-antes" src="imagens/dente5e6luciano.webp" alt="Antes: sorriso com dentes desgastados e amarelados" width="1024" height="1536" loading="lazy">
-                            <span class="caso-anel" aria-hidden="true"></span>
-                            <span class="caso-capa"><img class="caso-depois" src="imagens/dente5e6luciano.webp" alt="Depois: sorriso com dentes claros e uniformes" width="1024" height="1536" loading="lazy"></span>
-                            <span class="caso-rotulo caso-rotulo-antes">Antes</span>
-                            <span class="caso-rotulo caso-rotulo-depois">Depois</span>
-                        </div>
-                        <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
-                    </figure>
+                <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
+            </figure>
+            <figure class="ad-caso" data-fx="subir">
+                <div class="ad-comparar" style="--pos: 50%">
+                    <div class="ad-camada ad-antes"><img src="imagens/dente3.jpeg" alt="Antes: dente da frente fraturado" width="1448" height="1448" decoding="async" loading="lazy"></div>
+                    <div class="ad-camada ad-depois"><img src="imagens/dente3.jpeg" alt="Depois: dente da frente restaurado" width="1448" height="1448" decoding="async" loading="lazy"></div>
+                    <span class="ad-rotulo ad-rotulo-antes" aria-hidden="true">Antes</span>
+                    <span class="ad-rotulo ad-rotulo-depois" aria-hidden="true">Depois</span>
+                    <span class="ad-linha" aria-hidden="true"><span class="ad-puxador"><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-right"></i></span></span>
+                    <input class="ad-controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes e depois, caso da Dra. Sandra Cristina">
                 </div>
-            </div>
+                <figcaption>Caso da Dra. Sandra Cristina</figcaption>
+            </figure>
+            <figure class="ad-caso" data-fx="subir">
+                <div class="ad-comparar" style="--pos: 50%">
+                    <div class="ad-camada ad-antes"><img src="imagens/dente5e6luciano.webp" alt="Antes: sorriso com dentes desgastados e amarelados" width="1024" height="1536" decoding="async" loading="lazy"></div>
+                    <div class="ad-camada ad-depois"><img src="imagens/dente5e6luciano.webp" alt="Depois: sorriso com dentes claros e uniformes" width="1024" height="1536" decoding="async" loading="lazy"></div>
+                    <span class="ad-rotulo ad-rotulo-antes" aria-hidden="true">Antes</span>
+                    <span class="ad-rotulo ad-rotulo-depois" aria-hidden="true">Depois</span>
+                    <span class="ad-linha" aria-hidden="true"><span class="ad-puxador"><i class="fa-solid fa-chevron-left"></i><i class="fa-solid fa-chevron-right"></i></span></span>
+                    <input class="ad-controle" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes e depois, caso do Dr. Luciano Pedrin">
+                </div>
+                <figcaption>Caso do Dr. Luciano Pedrin</figcaption>
+            </figure>
         </div>
     </section>
-
     <!-- ===================== 6. GALERIA DE RESULTADOS ===================== -->
     <section class="galeria claro" id="galeria" aria-labelledby="galeria-titulo" data-fx-fundo="#F5F0E6" data-fx-tinta="#15202B">
         <div class="cabeca-secao cabeca-centro">

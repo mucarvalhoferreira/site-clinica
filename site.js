@@ -216,69 +216,77 @@
         whats.classList.toggle("visivel", !e.isIntersecting);
     }, { threshold: 0.15 }).observe(abertura);
 
-    /* ---------- MOVIMENTO-ASSINATURA: a luz do refletor ----------
-       Na cena fixa do antes e depois, o "depois" acende dentro de um círculo
-       de luz que cresce a partir do sorriso, como o refletor da cadeira.
-       Cada caso ocupa 1/3 da rolagem da cena:
-       0–18% mostra o antes · 18–78% a luz cresce · 78–100% o depois respira. */
+    /* ---------- ANTES E DEPOIS: barra para comparar ----------
+       A página rola normalmente. Em cada caso, a pessoa arrasta a barra
+       (mouse, dedo ou setas do teclado) ou clica/toca num ponto da foto.
+       Na vertical, o dedo continua rolando a página. */
 
-    const pico = document.getElementById("resultados");
-    const casos = [...pico.querySelectorAll(".caso")];
-    const barras = [...pico.querySelectorAll(".pico-barras i")];
-    const contador = document.getElementById("pico-atual");
-    const autor = document.getElementById("pico-autor");
-    let indiceAtual = -1;
+    document.querySelectorAll(".ad-comparar").forEach((caixa) => {
+        const controle = caixa.querySelector(".ad-controle");
+        const mover = (pct) => {
+            const v = limitar(pct, 0, 100);
+            caixa.style.setProperty("--pos", v.toFixed(2) + "%");
+            controle.value = Math.round(v);
+            caixa.classList.toggle("ad-so-antes", v > 97);
+            caixa.classList.toggle("ad-so-depois", v < 3);
+        };
+        const pelaPosicao = (x) => {
+            const r = caixa.getBoundingClientRect();
+            mover(((x - r.left) / r.width) * 100);
+        };
+        controle.addEventListener("input", () => mover(Number(controle.value)));
 
-    const suavizar = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-    const molduras = casos.map((caso) => caso.querySelector(".caso-moldura"));
-    let diagonais = null;      // medidas guardadas: só medem de novo quando a janela muda de tamanho
-    let progAnterior = -1;
-
-    function atualizarPico() {
-        const ret = pico.getBoundingClientRect();
-        const percurso = pico.offsetHeight - window.innerHeight;
-        if (percurso <= 0) return;
-        const prog = limitar(-ret.top / percurso, 0, 1);
-        if (prog === progAnterior) return;   // fora da seção (ou parado): nada muda, nada a redesenhar
-        progAnterior = prog;
-        if (!diagonais) diagonais = molduras.map((m) => Math.hypot(m.clientWidth, m.clientHeight));
-        const n = casos.length;
-        const posicao = Math.min(prog * n, n - 0.0001);
-        const indice = Math.floor(posicao);
-
-        casos.forEach((caso, i) => {
-            const local = limitar(prog * n - i, 0, 1);
-            const luz = suavizar(limitar((local - 0.18) / 0.6, 0, 1));
-            const moldura = molduras[i];
-            const diagonal = diagonais[i];
-            moldura.style.setProperty("--raio-luz", (luz * diagonal * 0.64).toFixed(1) + "px");
-            moldura.style.setProperty("--anel", luz > 0.001 && luz < 0.999 ? "1" : "0");
-            caso.classList.toggle("revelado", luz > 0.45);
-            if (barras[i]) barras[i].style.setProperty("--enche", local.toFixed(3));
+        let arrastando = null;
+        caixa.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0) return;
+            arrastando = { id: e.pointerId, x: e.clientX, y: e.clientY, decidido: e.pointerType === "mouse" };
+            caixa.classList.add("ad-ativo");
+            if (arrastando.decidido) { e.preventDefault(); caixa.setPointerCapture(e.pointerId); pelaPosicao(e.clientX); }
         });
+        caixa.addEventListener("pointermove", (e) => {
+            if (!arrastando || e.pointerId !== arrastando.id) return;
+            if (!arrastando.decidido) {
+                const dx = Math.abs(e.clientX - arrastando.x), dy = Math.abs(e.clientY - arrastando.y);
+                if (dx < 6 && dy < 6) return;
+                if (dy > dx) { arrastando = null; caixa.classList.remove("ad-ativo"); return; }   // gesto vertical: é rolagem
+                arrastando.decidido = true;
+                caixa.setPointerCapture(e.pointerId);
+            }
+            pelaPosicao(e.clientX);
+        });
+        const soltar = (e) => {
+            if (!arrastando || e.pointerId !== arrastando.id) return;
+            if (!arrastando.decidido && e.type === "pointerup") pelaPosicao(e.clientX);   // toque rápido: pula para o ponto
+            arrastando = null;
+            caixa.classList.remove("ad-ativo");
+        };
+        caixa.addEventListener("pointerup", soltar);
+        caixa.addEventListener("pointercancel", soltar);
+    });
 
-        if (indice !== indiceAtual) {
-            indiceAtual = indice;
-            casos.forEach((caso, i) => caso.classList.toggle("ativo", i === indice));
-            contador.textContent = String(indice + 1).padStart(2, "0");
-            autor.textContent = casos[indice].dataset.autor;
-        }
-    }
-
-    /* ---------- laço de rolagem ---------- */
+    // dica: a barra balança uma vez quando o caso aparece (some ao tocar)
+    if (!reduzido && "IntersectionObserver" in window) {
+        const verDica = new IntersectionObserver((entradas) => {
+            entradas.forEach((e) => {
+                if (!e.isIntersecting) return;
+                verDica.unobserve(e.target);
+                const caixa = e.target;
+                caixa.classList.add("ad-dica");
+                const tirar = () => caixa.classList.remove("ad-dica");
+                caixa.addEventListener("animationend", tirar, { once: true });
+                caixa.addEventListener("pointerdown", tirar, { once: true });
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll(".ad-comparar").forEach((c) => verDica.observe(c));
+    }    /* ---------- laço de rolagem ---------- */
 
     let agendado = false;
     function aoRolar() {
-        topo.classList.toggle("solido", window.scrollY > 40);
-        if (reduzido) return;
-        if (!agendado) {
-            agendado = true;
-            requestAnimationFrame(() => { agendado = false; atualizarPico(); });
-        }
+        if (agendado) return;
+        agendado = true;
+        requestAnimationFrame(() => { agendado = false; topo.classList.toggle("solido", window.scrollY > 40); });
     }
     window.addEventListener("scroll", aoRolar, { passive: true });
-    window.addEventListener("resize", () => { diagonais = null; progAnterior = -1; aoRolar(); });
 
     /* animações da abertura só rodam enquanto ela aparece na tela */
     const secaoAbertura = document.querySelector(".abertura");
@@ -287,7 +295,6 @@
             .observe(secaoAbertura);
     }
     aoRolar();
-    if (!reduzido) atualizarPico();
 
     /* ---------- palavras: separa em letras/palavras para animar ---------- */
 

@@ -1332,3 +1332,49 @@ main { overflow-x: clip; }
 }
 /* a grade menor fica alinhada à esquerda, junto com o título "Nossos Tratamentos" */
 .tratamentos-lista { margin-left: max(0px, calc((100% - var(--largura)) / 2)); margin-right: auto; }
+
+/* =========================================================
+   ANTES E DEPOIS: rola normalmente; cada caso tem uma barra para comparar
+   ========================================================= */
+@property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.antes-depois { padding-top: var(--s6); padding-bottom: var(--s6); }
+.ad-lista { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.ad-caso { margin: 0; }
+.ad-comparar {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #000;
+    box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(224, 179, 65, 0.25);
+    cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.ad-camada { position: absolute; inset: 0; overflow: hidden; }
+/* cada montagem tem o antes em cima e o depois embaixo: a foto ocupa o dobro da altura e mostra uma metade */
+.ad-camada img { position: absolute; left: 0; width: 100%; height: 200%; max-width: none; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ad-antes img { top: 0; }
+.ad-depois img { top: -100%; }
+.ad-depois { clip-path: inset(0 0 0 var(--pos)); }
+.ad-linha { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--ouro-claro); box-shadow: 0 0 14px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.ad-puxador {
+    position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px;
+    background: linear-gradient(135deg, #F4D27A, #E0B341 60%, #C9962E); color: var(--marinho);
+    box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(6, 27, 64, 0.35);
+    transform: translate(-50%, -50%); transition: transform 0.25s var(--suave);
+}
+.ad-comparar:hover .ad-puxador, .ad-ativo .ad-puxador { transform: translate(-50%, -50%) scale(1.1); }
+.ad-rotulo {
+    position: absolute; top: 14px; padding: 6px 13px; border-radius: 999px; pointer-events: none;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+.ad-rotulo-antes { left: 14px; background: rgba(6, 27, 64, 0.78); color: var(--marfim); }
+.ad-rotulo-depois { right: 14px; background: var(--ouro); color: var(--marinho); }
+.ad-so-antes .ad-rotulo-depois, .ad-so-depois .ad-rotulo-antes { opacity: 0; }
+.ad-controle { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.ad-comparar:has(.ad-controle:focus-visible) { outline: 3px solid var(--ouro-claro); outline-offset: 4px; }
+.ad-caso figcaption { margin-top: 12px; font-size: 14px; opacity: 0.8; }
+/* dica: a barra balança uma vez quando o caso aparece, mostrando que dá para arrastar */
+.ad-dica { animation: adDica 1.8s cubic-bezier(0.45, 0, 0.25, 1) 0.3s; }
+@keyframes adDica { 0% { --pos: 50%; } 30% { --pos: 68%; } 65% { --pos: 34%; } 100% { --pos: 50%; } }
+@media (max-width: 900px) {
+    .ad-lista { grid-template-columns: 1fr; max-width: 620px; gap: var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { .ad-dica { animation: none; } .ad-puxador { transition: none; } }
