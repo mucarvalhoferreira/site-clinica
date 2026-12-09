@@ -935,3 +935,17 @@ section { position: relative; padding: var(--s6) var(--margem); }
     .marca img { width: 40px; height: 40px; }
     .marca-texto span { font-size: 12px; }
 }
+
+/* textos centrais: fonte nova e tamanhos mais próximos entre si */
+.abertura-conteudo .rotulo { font-size: clamp(15px, 1.6vw, 21px); letter-spacing: 0.22em; }
+.abertura-titulo {
+    font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+    font-size: clamp(54px, 8vw, 112px); letter-spacing: 0.1em; line-height: 1; padding-left: 0.1em;
+}
+.abertura-frase {
+    font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 3.9vw, 54px); line-height: 1.2; max-width: 24ch;
+}
+@media (max-width: 900px) { .abertura-titulo { letter-spacing: 0.06em; } }
+.abertura-titulo { text-transform: uppercase; }
+.abertura-frase { max-width: 20ch; text-wrap: balance; }
