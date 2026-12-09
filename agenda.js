@@ -18,8 +18,9 @@
     /* ---------- dados da clínica (iguais ao banco: supabase/01-agenda.sql) ---------- */
 
     const DENTISTAS = {
-        sandra: { nome: "Dra. Sandra Cristina", foto: "imagens/Sandra.webp", areas: "Endodontia · Ortodontia · Restaurações" },
-        luciano: { nome: "Dr. Luciano Pedrin", foto: "imagens/luciano.webp", areas: "Reabilitação · Implantes · Estética" }
+        // Código de Ética Odontológica, art. 43: áreas de atuação precedidas da qualificação e com o número do CRO
+        sandra: { nome: "Dra. Sandra Cristina", foto: "imagens/Sandra.webp", areas: "Clínica geral · CRO-SP 49856" },
+        luciano: { nome: "Dr. Luciano Pedrin", foto: "imagens/luciano.webp", areas: "Especialista em Prótese Dentária · CRO-SP 53216" }
     };
 
     const TRATAMENTOS = [

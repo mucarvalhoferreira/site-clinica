@@ -1389,3 +1389,27 @@ main { overflow-x: clip; }
     left: calc(var(--tx) * 100% - var(--mxd) * var(--sd) * 100%);
     top: calc(var(--ty) * 100% - (1 + var(--myd)) * var(--sd) * 100%);
 }
+
+/* =========================================================
+   INFORMAÇÕES EXIGIDAS PELO CFO (Código de Ética art. 43 e Res. CFO-196/2019)
+   ========================================================= */
+.rodape-legal {
+    flex: 1 0 100%; margin-top: var(--s2); padding-top: var(--s3);
+    border-top: 1px solid rgba(245, 240, 230, 0.12);
+    display: grid; gap: 6px; font-size: 13px; line-height: 1.55; color: rgba(245, 240, 230, 0.68);
+}
+.rodape-legal p { margin: 0; }
+.rodape-legal strong { color: rgba(245, 240, 230, 0.9); font-weight: 600; }
+.rodape-legal-nota { margin-top: 6px !important; font-size: 12.5px; opacity: 0.85; }
+/* dado que ainda falta: destacado para não ser publicado sem querer */
+.pendente { background: #F4D27A; color: #15202B; padding: 0 6px; border-radius: 4px; font-weight: 700; }
+
+.galeria-grupo-titulo small { font-family: var(--texto); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.6; margin-left: 8px; }
+.ad-aviso { margin-top: var(--s4); text-align: center; color: inherit; max-width: 760px; }
+
+.profissional-mini-texto { display: flex; flex-direction: column; gap: 2px; }
+.profissional-mini-cro { font-size: 12.5px; font-weight: 500; opacity: 0.7; }
+
+.janela-foto { grid-template-rows: auto auto; align-content: center; gap: 12px; }
+.foto-credito { margin: 0; text-align: center; color: var(--marfim); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.foto-credito[hidden] { display: none; }

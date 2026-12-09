@@ -148,6 +148,11 @@
         "Dra. Sandra Cristina": "imagens/Sandra.webp"
     };
 
+    const registrosProfissionais = {
+        "Dr. Luciano Pedrin": "Cirurgião-dentista · Especialista em Prótese Dentária · CRO-SP 53216",
+        "Dra. Sandra Cristina": "Cirurgiã-dentista · Clínica geral · CRO-SP 49856"
+    };
+
     const modalTratamento = document.getElementById("tratamento-modal");
     const tTitulo = document.getElementById("tratamento-modal-titulo");
     const tDescricao = document.getElementById("tratamento-modal-descricao");
@@ -171,7 +176,14 @@
                 foto.alt = `Fotografia de ${nome}`;
                 const rotulo = document.createElement("span");
                 rotulo.textContent = nome;
-                cartao.append(foto, rotulo);
+                // Código de Ética Odontológica, art. 43: nome, profissão, qualificação e número do CRO
+                const registro = document.createElement("small");
+                registro.className = "profissional-mini-cro";
+                registro.textContent = registrosProfissionais[nome] || "";
+                const textos = document.createElement("span");
+                textos.className = "profissional-mini-texto";
+                textos.append(rotulo, registro);
+                cartao.append(foto, textos);
                 return cartao;
             }));
             botao.setAttribute("aria-expanded", "true");
@@ -194,6 +206,7 @@
     const modalFoto = document.getElementById("foto-modal");
     const quadro = modalFoto.querySelector(".foto-quadro");
     const fotoAmpliada = quadro.querySelector("img");
+    const creditoFoto = modalFoto.querySelector(".foto-credito");
 
     document.querySelectorAll(".abre-foto").forEach((acionador) => {
         acionador.addEventListener("click", (e) => {
@@ -206,6 +219,10 @@
             const altura = Number(foto.dataset.alturaFoto);
             quadro.classList.toggle("recorte", altura > 0);
             if (altura > 0) quadro.style.setProperty("--prop", `738 / ${altura}`);
+            // Resolução CFO-196/2019, art. 4º: toda imagem de caso clínico mostra o nome e o CRO do profissional
+            const credito = acionador.closest("[data-credito]")?.dataset.credito || "";
+            creditoFoto.textContent = credito;
+            creditoFoto.hidden = !credito;
             abrirJanela(modalFoto, acionador);
         });
     });
