@@ -925,3 +925,13 @@ section { position: relative; padding: var(--s6) var(--margem); }
 @media (prefers-reduced-motion: reduce) {
     .fv-onda, .fv-ouros, .fv-corre, .dt-luz, .abertura-conteudo > .dente, .fundo-vetor rect { animation: none !important; }
 }
+
+/* nome no topo igual à fachada: três palavras empilhadas, mesma fonte e tamanho */
+.marca { gap: 10px; }
+.marca img { width: 46px; height: 46px; }
+.marca-texto { line-height: 0.98; font-weight: 700; color: var(--marfim); }
+.marca-texto span { display: block; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; opacity: 1; font-weight: 700; }
+@media (max-width: 900px) {
+    .marca img { width: 40px; height: 40px; }
+    .marca-texto span { font-size: 12px; }
+}
