@@ -949,3 +949,5 @@ section { position: relative; padding: var(--s6) var(--margem); }
 @media (max-width: 900px) { .abertura-titulo { letter-spacing: 0.06em; } }
 .abertura-titulo { text-transform: uppercase; }
 .abertura-frase { max-width: 20ch; text-wrap: balance; }
+.abertura-acoes .botao-agendar { padding: 18px 38px; font-size: 16px; }
+.abertura-acoes .botao-linha { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(7, 19, 31, 0.35); }
