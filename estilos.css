@@ -1320,3 +1320,15 @@ main { overflow-x: clip; }
 .janela-agenda .janela-fechar, .janela-agenda .agenda-voltar { background: rgba(6, 27, 64, 0.28); }
 .janela-agenda .janela-fechar:hover { background: var(--ouro); color: var(--marinho); }
 .janela-agenda .agenda-voltar:hover { background: rgba(6, 27, 64, 0.45); }
+
+/* nova ordem: abertura → tratamentos → profissionais → sobre; botões de tratamento um pouco menores */
+.tratamentos { padding-top: var(--s6); padding-bottom: var(--s6); }
+.tratamentos-lista { max-width: 960px; gap: var(--s3) var(--s4); }
+.tratamento-nome { margin-top: 10px; font-size: 15px; }
+.tratamento:hover img, .tratamento:focus-visible img { transform: translateY(-4px); }
+@media (max-width: 900px) {
+    .tratamentos-lista { max-width: 620px; gap: var(--s2) var(--s3); }
+    .tratamento-nome { font-size: 14px; margin-top: 8px; }
+}
+/* a grade menor fica alinhada à esquerda, junto com o título "Nossos Tratamentos" */
+.tratamentos-lista { margin-left: max(0px, calc((100% - var(--largura)) / 2)); margin-right: auto; }
