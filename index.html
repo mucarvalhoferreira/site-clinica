@@ -37,6 +37,13 @@
     }
     </script>
     <link rel="icon" href="imagens/logo-imperial.webp">
+    <script>
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("js-intro");
+            // segurança: se algo falhar, o site abre sozinho
+            setTimeout(function () { document.documentElement.classList.add("site-aberto"); }, 7000);
+        }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +57,19 @@
 </head>
 
 <body>
+
+    <!-- ===================== ABERTURA ANIMADA: o logo se forma ===================== -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro-logo">
+            <img class="il-arcos" src="imagens/logo-imperial.webp" alt="" width="1312" height="1199">
+            <img class="il-i" src="imagens/logo-imperial.webp" alt="" width="1312" height="1199">
+            <span class="il-brilho"></span>
+        </div>
+        <p class="intro-nome">
+            <span class="in-pre">Centro Odontológico</span>
+            <span class="in-nome">Imperial</span>
+        </p>
+    </div>
 
     <a class="pular" href="#sobre">Pular para o conteúdo</a>
 
@@ -91,42 +111,17 @@
         </div>
 
         <div class="abertura-conteudo">
-            <p class="rotulo" data-fx="surgir">Bem-vindo à clínica</p>
-            <h1 id="abertura-titulo" class="abertura-titulo" data-fx="subir" data-fx-atraso="120">Imperial</h1>
-            <p class="abertura-frase" data-fx="palavras" data-fx-duracao="900">Cuidado e atenção para o seu sorriso</p>
-            <p class="abertura-texto" data-fx="surgir" data-fx-atraso="700">Conheça o Centro Odontológico Imperial e descubra mais sobre nossa companhia.</p>
-            <div class="abertura-acoes" data-fx="subir" data-fx-atraso="850">
+            <p class="rotulo">Bem-vindo à clínica</p>
+            <h1 id="abertura-titulo" class="abertura-titulo">Imperial</h1>
+            <span class="abertura-linha" aria-hidden="true"></span>
+            <p class="abertura-frase">Cuidado e atenção para o seu sorriso</p>
+            <div class="abertura-acoes">
                 <a class="botao botao-ouro" href="https://wa.me/5517997663379?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20tratamentos%20da%20Imperial." target="_blank" rel="noopener noreferrer">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     Entre em contato
                 </a>
-                <a class="botao botao-linha" href="#tratamentos">Ver tratamentos</a>
             </div>
         </div>
-
-        <ul class="diferenciais" aria-label="Diferenciais">
-            <li data-fx="subir" data-fx-atraso="1000">
-                <i class="fa-solid fa-tooth" aria-hidden="true"></i>
-                <div>
-                    <strong>Tratamentos com excelência</strong>
-                    <p>Tecnologia e técnicas modernas para a sua saúde bucal.</p>
-                </div>
-            </li>
-            <li data-fx="subir" data-fx-atraso="1120">
-                <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
-                <div>
-                    <strong>Equipe qualificada</strong>
-                    <p>Profissionais experientes e sempre prontos para te atender.</p>
-                </div>
-            </li>
-            <li data-fx="subir" data-fx-atraso="1240">
-                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                <div>
-                    <strong>Conforto e segurança</strong>
-                    <p>Um ambiente acolhedor, seguro e pensado para você.</p>
-                </div>
-            </li>
-        </ul>
     </section>
 
     <!-- ===================== 2. TRADIÇÃO ===================== -->

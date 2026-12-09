@@ -699,3 +699,143 @@ section { position: relative; padding: var(--s6) var(--margem); }
 }
 .tratamento:hover img, .tratamento:focus-visible img { box-shadow: none; filter: drop-shadow(0 26px 30px rgba(11, 29, 48, 0.38)); }
 .perfil-bio[hidden] { display: none; }
+
+/* =====================================================================
+   ABERTURA ANIMADA — o logo se forma e um círculo se abre para o site
+   (só roda com .js-intro, que o <head> liga quando não há movimento reduzido)
+   ===================================================================== */
+
+@property --il-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --il-furo { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.intro { display: none; }
+.js-intro .intro {
+    position: fixed; inset: 0; z-index: 9999;
+    display: grid; place-content: center; justify-items: center; gap: 28px;
+    background: radial-gradient(circle at 50% 44%, #14304D 0%, #0B1D30 42%, #07131F 80%);
+    cursor: pointer;
+}
+.js-intro.intro-saindo .intro {
+    -webkit-mask: radial-gradient(circle at 50% 44%, transparent var(--il-furo), #000 calc(var(--il-furo) + 0.5%));
+            mask: radial-gradient(circle at 50% 44%, transparent var(--il-furo), #000 calc(var(--il-furo) + 0.5%));
+    animation: ilFuro 1.15s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+    pointer-events: none;
+}
+@keyframes ilFuro { to { --il-furo: 101%; } }
+.site-aberto:not(.intro-saindo) .intro { display: none; }
+.js-intro:not(.site-aberto) body { overflow: hidden; }
+
+.intro-logo { position: relative; width: min(210px, 46vw); aspect-ratio: 1312 / 1199; }
+.intro-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* os arcos se desenham girando (o "i" fica de fora, num buraco) */
+.il-arcos {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 40% 21.4%, 63.8% 21.4%, 63.8% 82%, 40% 82%, 40% 21.4%);
+    -webkit-mask: conic-gradient(from 105deg at 50% 52%, #000 calc(var(--il-ang) - 24deg), transparent var(--il-ang));
+            mask: conic-gradient(from 105deg at 50% 52%, #000 calc(var(--il-ang) - 24deg), transparent var(--il-ang));
+    animation: ilArcos 1.5s cubic-bezier(0.45, 0, 0.15, 1) 0.25s forwards;
+}
+@keyframes ilArcos { to { --il-ang: 384deg; } }
+
+/* o "i" sobe de baixo para cima */
+.il-i {
+    clip-path: inset(82% 36.2% 18% 40%);
+    transform: translateY(6%);
+    animation: ilI 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+@keyframes ilI { to { clip-path: inset(21.4% 36.2% 18% 40%); transform: none; } }
+
+/* um brilho dourado passa pelo logo pronto */
+.il-brilho {
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(226, 194, 122, 0.95) 50%, transparent 65%) no-repeat;
+    background-size: 300% 100%; background-position: 120% 0;
+    -webkit-mask: url("imagens/logo-imperial.webp") center / contain no-repeat;
+            mask: url("imagens/logo-imperial.webp") center / contain no-repeat;
+    animation: ilBrilho 1.1s ease-in-out 2.05s forwards;
+}
+@keyframes ilBrilho { to { background-position: -20% 0; } }
+
+.intro-nome { display: grid; justify-items: center; gap: 10px; color: var(--marfim); text-align: center; }
+.in-pre {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.6em; text-transform: uppercase; color: var(--ouro);
+    opacity: 0; animation: ilPre 1.2s var(--suave) 1.7s forwards;
+}
+@keyframes ilPre { to { opacity: 1; letter-spacing: 0.32em; } }
+.in-nome { font-family: var(--marca); font-weight: 500; font-size: clamp(30px, 6vw, 44px); letter-spacing: 0.22em; margin-right: -0.22em; }
+.in-nome .l { display: inline-block; opacity: 0; transform: translateY(0.4em); filter: blur(6px);
+    animation: ilLetra 0.7s var(--suave) forwards; animation-delay: calc(1.8s + var(--i) * 0.07s); }
+@keyframes ilLetra { to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* na saída, logo e nome sobem de leve enquanto o círculo abre */
+.intro-saindo .intro-logo, .intro-saindo .intro-nome { transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.8s; transform: scale(1.08); opacity: 0; }
+
+/* =====================================================================
+   TOPO (minimalista) — entra depois da abertura
+   ===================================================================== */
+
+.abertura-conteudo .rotulo { margin-bottom: var(--s3); }
+.abertura-linha { display: block; width: 96px; height: 1px; margin-top: var(--s3); background: var(--ouro); transform-origin: left; }
+.abertura-frase { margin-top: var(--s3); }
+.abertura-titulo .l { display: inline-block; }
+.abertura-frase .p { display: inline-block; }
+
+/* estado inicial: tudo escondido até a abertura terminar */
+.js-intro .abertura-fundo img { transform: scale(1.14); filter: brightness(0.6); }
+.js-intro .abertura-conteudo .rotulo { opacity: 0; letter-spacing: 0.5em; }
+.js-intro .abertura-titulo .l { opacity: 0; transform: translateY(0.5em) rotateX(-60deg); filter: blur(8px); }
+.js-intro .abertura-linha { transform: scaleX(0); }
+.js-intro .abertura-frase .p { opacity: 0; transform: translateY(0.6em); }
+.js-intro .abertura-acoes { opacity: 0; transform: translateY(20px); }
+.js-intro .topo { opacity: 0; transform: translateY(-100%); }
+
+/* a entrada */
+.js-intro.site-aberto .abertura-fundo img { transform: none; filter: none; transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1), filter 2s; }
+.js-intro.site-aberto .abertura-conteudo .rotulo { opacity: 1; letter-spacing: 0.16em; transition: opacity 1s 0.2s, letter-spacing 1.4s var(--suave) 0.2s; }
+.js-intro.site-aberto .abertura-titulo .l { opacity: 1; transform: none; filter: none;
+    transition: opacity 0.9s, transform 1.1s var(--suave), filter 0.9s; transition-delay: calc(0.35s + var(--i) * 0.08s); }
+.js-intro.site-aberto .abertura-linha { transform: none; transition: transform 1.2s var(--suave) 1.05s; }
+.js-intro.site-aberto .abertura-frase .p { opacity: 1; transform: none;
+    transition: opacity 0.7s, transform 0.9s var(--suave); transition-delay: calc(1.2s + var(--i) * 0.09s); }
+.js-intro.site-aberto .abertura-acoes { opacity: 1; transform: none; transition: opacity 0.8s 1.9s, transform 0.9s var(--suave) 1.9s; }
+.js-intro.site-aberto .topo { opacity: 1; transform: none; transition: opacity 0.8s 0.9s, transform 0.9s var(--suave) 0.9s, background-color 0.35s, box-shadow 0.35s; }
+
+/* o título "respira": uma onda dourada lenta passa letra por letra */
+.site-aberto .abertura-titulo .l { animation: letraOnda 8s ease-in-out infinite; animation-delay: calc(4s + var(--i) * 0.12s); }
+@keyframes letraOnda { 0%, 12%, 100% { color: var(--marfim); } 6% { color: var(--ouro-claro); } }
+
+/* botão dourado: um reflexo de tempos em tempos */
+.botao-ouro { position: relative; overflow: hidden; }
+.botao-ouro::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) no-repeat;
+    background-size: 250% 100%; background-position: 160% 0;
+    animation: botaoReflexo 5.5s ease-in-out 4s infinite;
+}
+@keyframes botaoReflexo { 0% { background-position: 160% 0; } 30%, 100% { background-position: -60% 0; } }
+
+/* =====================================================================
+   MAIS MOVIMENTO NAS PALAVRAS (títulos, rótulos e frases ao rolar)
+   ===================================================================== */
+
+.mov-titulo .pw { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.mov-titulo .pw > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: left bottom;
+    transition: transform 1s var(--suave); transition-delay: calc(var(--i) * 0.07s); }
+.mov-titulo.visto .pw > span { transform: none; }
+
+.mov-rotulo { opacity: 0; letter-spacing: 0.42em; transition: opacity 0.9s, letter-spacing 1.3s var(--suave); }
+.mov-rotulo::before { content: ""; display: inline-block; vertical-align: middle; width: 0; height: 1px; margin-right: 0; background: currentColor;
+    transition: width 0.9s var(--suave) 0.2s, margin-right 0.9s var(--suave) 0.2s; }
+.mov-rotulo.visto { opacity: 1; letter-spacing: 0.16em; }
+.mov-rotulo.visto::before { width: 28px; margin-right: 12px; }
+.cabeca-centro .mov-rotulo::before { display: none; }
+
+.mov-frase .pf { display: inline-block; opacity: 0.08; transform: translateY(0.3em); filter: blur(3px);
+    transition: opacity 0.6s, transform 0.8s var(--suave), filter 0.6s; transition-delay: calc(var(--i) * 0.045s); }
+.mov-frase.visto .pf { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .abertura-titulo .l, .botao-ouro::after { animation: none !important; }
+    .mov-titulo .pw > span, .mov-frase .pf { transform: none; opacity: 1; filter: none; transition: none; }
+    .mov-rotulo { opacity: 1; letter-spacing: 0.16em; transition: none; }
+}

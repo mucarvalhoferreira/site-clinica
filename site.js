@@ -262,4 +262,83 @@
     window.addEventListener("resize", aoRolar);
     aoRolar();
     if (!reduzido) atualizarPico();
+
+    /* ---------- palavras: separa em letras/palavras para animar ---------- */
+
+    function separar(el, classe, porLetra) {
+        let i = 0;
+        const andar = (no) => {
+            [...no.childNodes].forEach((filho) => {
+                if (filho.nodeType === 1) { andar(filho); return; }
+                if (filho.nodeType !== 3 || !filho.textContent.trim()) return;
+                const frag = document.createDocumentFragment();
+                filho.textContent.split(/(\s+)/).forEach((parte) => {
+                    if (!parte) return;
+                    if (/^\s+$/.test(parte)) { frag.appendChild(document.createTextNode(" ")); return; }
+                    if (porLetra) {
+                        [...parte].forEach((c) => {
+                            const s = document.createElement("span");
+                            s.className = classe; s.textContent = c; s.style.setProperty("--i", i++);
+                            frag.appendChild(s);
+                        });
+                    } else if (classe === "pw") {
+                        const w = document.createElement("span"); w.className = "pw";
+                        const s = document.createElement("span"); s.textContent = parte; s.style.setProperty("--i", i++);
+                        w.appendChild(s); frag.appendChild(w);
+                    } else {
+                        const s = document.createElement("span");
+                        s.className = classe; s.textContent = parte; s.style.setProperty("--i", i++);
+                        frag.appendChild(s);
+                    }
+                });
+                filho.replaceWith(frag);
+            });
+        };
+        if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+        andar(el);
+    }
+
+    /* ---------- abertura animada: o logo se forma e abre o site ---------- */
+
+    const raiz = document.documentElement;
+    separar(document.getElementById("abertura-titulo"), "l", true);
+    separar(abertura.querySelector(".abertura-frase"), "p", false);
+
+    if (raiz.classList.contains("js-intro")) {
+        const intro = document.getElementById("intro");
+        separar(intro.querySelector(".in-nome"), "l", true);
+        let saindo = false;
+        const abrirSite = () => {
+            if (saindo) return;
+            saindo = true;
+            raiz.classList.add("intro-saindo");
+            setTimeout(() => raiz.classList.add("site-aberto"), 450);
+            setTimeout(() => { intro.remove(); raiz.classList.remove("intro-saindo"); }, 1250);
+        };
+        setTimeout(abrirSite, 3300);
+        intro.addEventListener("click", abrirSite);           // clicar pula a abertura
+        document.addEventListener("keydown", abrirSite, { once: true });
+    }
+
+    /* ---------- mais movimento: títulos, rótulos e frases ao entrar na tela ---------- */
+
+    if (!reduzido) {
+        const titulos = document.querySelectorAll(".titulo-secao, .fecho-titulo");
+        const rotulos = [...document.querySelectorAll(".rotulo")].filter((r) => !r.closest(".abertura, .pico"));
+        const frases = document.querySelectorAll(".sobre-destaque, .sobre-assinatura");
+        // o efeito próprio substitui o "subir" do motor nesses elementos
+        [...titulos, ...rotulos, ...frases].forEach((el) => { el.removeAttribute("data-fx"); el.removeAttribute("data-fx-atraso"); });
+        titulos.forEach((t) => { separar(t, "pw", false); t.classList.add("mov-titulo"); });
+        rotulos.forEach((r) => r.classList.add("mov-rotulo"));
+        frases.forEach((f) => { separar(f, "pf", false); f.classList.add("mov-frase"); });
+
+        const observarPalavras = new IntersectionObserver((entradas) => {
+            entradas.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add("visto");
+                observarPalavras.unobserve(e.target);
+            });
+        }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+        [...titulos, ...rotulos, ...frases].forEach((el) => observarPalavras.observe(el));
+    }
 })();
