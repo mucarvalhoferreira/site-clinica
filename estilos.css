@@ -1243,3 +1243,66 @@ main { overflow-x: clip; }
     .janela-agenda .agenda-painel, .agenda-corpo { transition: none; }
     .agenda-opcoes > *, .agenda-dias > .agenda-dia, .agenda-horarios.chegou > * { animation: none; }
 }
+
+/* =========================================================
+   AGENDA EM AZUL-ESCURO: fundo marinho, textos marfim, detalhes dourados
+   ========================================================= */
+.janela-agenda .agenda-painel {
+    background: linear-gradient(180deg, #0B2D63 0%, var(--marinho) 40%, var(--marinho-fundo) 100%);
+    color: var(--marfim);
+    border: 1px solid rgba(224, 179, 65, 0.25);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.agenda-topo { background: transparent; border-bottom: 1px solid rgba(224, 179, 65, 0.22); }
+.agenda-corpo { scrollbar-color: rgba(224, 179, 65, 0.5) transparent; }
+
+/* títulos e textos */
+.agenda-pergunta { color: var(--marfim); }
+.agenda-apoio { color: rgba(245, 240, 230, 0.78); }
+.agenda-mes, .agenda-periodo { color: var(--ouro-claro); }
+.agenda-carregando, .agenda-vazio { color: rgba(245, 240, 230, 0.8); }
+.agenda-carregando::before { border-color: rgba(245, 240, 230, 0.2); border-top-color: var(--ouro); }
+
+/* resumo das escolhas */
+.agenda-resumo span { background: rgba(245, 240, 230, 0.1); color: var(--marfim); border: 1px solid rgba(245, 240, 230, 0.14); }
+.agenda-resumo i { color: var(--ouro-claro); }
+
+/* cartões de tratamento e dentista */
+.agenda-opcao, .agenda-dentista {
+    background: rgba(245, 240, 230, 0.06); border-color: rgba(245, 240, 230, 0.16); color: var(--marfim);
+}
+.agenda-opcao:hover, .agenda-dentista:hover { background: rgba(245, 240, 230, 0.11); border-color: var(--ouro); box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.8); }
+.agenda-opcao.marcado, .agenda-dentista.marcado { background: rgba(224, 179, 65, 0.16); border-color: var(--ouro); box-shadow: 0 0 0 2px var(--ouro) inset; }
+.agenda-opcao-texto strong { color: var(--marfim); }
+.agenda-opcao-texto small { color: rgba(245, 240, 230, 0.72); }
+.agenda-opcao-icone, .agenda-dentista-qualquer {
+    background: linear-gradient(135deg, #F4D27A, #C9962E); color: var(--marinho);
+}
+.agenda-dentista img { box-shadow: 0 0 0 2px rgba(224, 179, 65, 0.6); }
+
+/* dias e horários */
+.agenda-dia, .agenda-hora { background: rgba(245, 240, 230, 0.06); border-color: rgba(245, 240, 230, 0.16); color: var(--marfim); }
+.agenda-dia small { color: rgba(245, 240, 230, 0.72); }
+.agenda-dia:hover, .agenda-hora:hover { background: rgba(245, 240, 230, 0.12); border-color: var(--ouro); }
+.agenda-dia.marcado, .agenda-hora.marcado { background: linear-gradient(135deg, #F4D27A, #E0B341); border-color: transparent; color: var(--marinho); }
+.agenda-dia.marcado small { color: rgba(10, 42, 94, 0.8); }
+
+/* formulário */
+.agenda-campo label { color: var(--marfim); }
+.agenda-campo input { background: rgba(245, 240, 230, 0.08); border-color: rgba(245, 240, 230, 0.25); color: var(--marfim); }
+.agenda-campo input::placeholder { color: rgba(245, 240, 230, 0.5); }
+.agenda-campo input:focus { background: rgba(245, 240, 230, 0.12); border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(224, 179, 65, 0.3); }
+.agenda-campo input[aria-invalid="true"] { border-color: #FF9A8F; }
+.agenda-campo-erro, .agenda-erro { color: #FFB4AB; }
+.agenda-privacidade { color: rgba(245, 240, 230, 0.66); }
+.botao-linha-escura { border-color: rgba(245, 240, 230, 0.4); color: var(--marfim); }
+.botao-linha-escura:hover { border-color: var(--ouro); color: var(--ouro-claro); background: rgba(224, 179, 65, 0.1); }
+
+/* tela final */
+.agenda-ficha { background: rgba(245, 240, 230, 0.06); border-color: rgba(224, 179, 65, 0.3); }
+.agenda-ficha dt { color: var(--ouro-claro); }
+.agenda-ficha dd { color: var(--marfim); }
+
+/* foco visível sobre o azul */
+.janela-agenda :focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 2px; }
+.janela-agenda .agenda-pergunta:focus, .janela-agenda .agenda-pergunta:focus-visible { outline: none; }
