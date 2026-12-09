@@ -1,0 +1,682 @@
+/* Centro Odontológico Imperial — painéis da recepção (recepcao.html) e do dentista (dentista.html)
+
+   Recepção: vê a agenda dos dois dentistas, marca consultas por telefone, confirma,
+             remarca, cancela, marca atendido/falta e fecha dias ou horários.
+   Dentista: vê só os próprios pacientes (o banco garante isso, não só a tela),
+             marca atendido/falta, anota e fecha os próprios horários.        */
+(() => {
+    "use strict";
+
+    const SUPABASE_URL = "https://rwoswmtnbtjvqjdtagbt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_PgW3hbQrTPzkc3fiMgyWFA_ahoUH7ZO";
+    const MODO = document.body.dataset.painel;            // "recepcao" ou "dentista"
+    const ATUALIZAR_A_CADA = 30000;                       // 30 segundos
+
+    const app = document.getElementById("app");
+    const janela = document.getElementById("pn-janela");
+    const janelaTitulo = document.getElementById("pn-janela-titulo");
+    const janelaCorpo = janela.querySelector(".pn-janela-corpo");
+    const avisos = document.getElementById("pn-avisos");
+
+    if (!window.supabase) { app.textContent = "Não foi possível carregar o painel. Confira a internet e recarregue a página."; return; }
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    /* ---------- utilidades ---------- */
+
+    const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const SEMANA_LONGA = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+    const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    const STATUS = {
+        marcado: { nome: "A confirmar", icone: "fa-regular fa-clock" },
+        confirmado: { nome: "Confirmado", icone: "fa-solid fa-check" },
+        atendido: { nome: "Atendido", icone: "fa-solid fa-check-double" },
+        faltou: { nome: "Faltou", icone: "fa-solid fa-user-xmark" },
+        cancelado: { nome: "Cancelado", icone: "fa-solid fa-ban" }
+    };
+
+    const dd = (n) => String(n).padStart(2, "0");
+    const iso = (d) => `${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())}`;
+    const deIso = (s) => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
+    const hhmm = (min) => `${dd(Math.floor(min / 60))}:${dd(min % 60)}`;
+    const paraMin = (t) => { const [h, m] = t.slice(0, 5).split(":").map(Number); return h * 60 + m; };
+    const horaTexto = (t) => t.slice(0, 5).replace(/^0/, "").replace(":00", "h").replace(":", "h");
+    const somaDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const hoje = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+    const dataLonga = (d) => `${SEMANA_LONGA[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`;
+    const soDigitos = (v) => (v || "").replace(/\D/g, "");
+
+    function expediente(d) {
+        const s = d.getDay();
+        if (s >= 1 && s <= 4) return { abre: 480, fecha: 1140, almoco: [720, 780] };
+        if (s === 5) return { abre: 480, fecha: 1020, almoco: [720, 780] };
+        if (s === 6) return { abre: 480, fecha: 720, almoco: null };
+        return null;
+    }
+
+    function el(tag, attrs, ...filhos) {
+        const e = document.createElement(tag);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => {
+            if (v == null || v === false) return;
+            if (k === "class") e.className = v;
+            else if (k === "text") e.textContent = v;
+            else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+            else e.setAttribute(k, v === true ? "" : v);
+        });
+        filhos.flat().forEach((f) => { if (f != null && f !== false) e.append(f.nodeType ? f : document.createTextNode(f)); });
+        return e;
+    }
+    const ic = (classe) => el("i", { class: classe, "aria-hidden": "true" });
+
+    function avisar(texto, tipo = "ok") {
+        const a = el("div", { class: `pn-aviso pn-aviso-${tipo}` }, ic(tipo === "erro" ? "fa-solid fa-triangle-exclamation" : tipo === "novo" ? "fa-solid fa-bell" : "fa-solid fa-check"), texto);
+        avisos.append(a);
+        setTimeout(() => a.classList.add("sai"), tipo === "novo" ? 9000 : 4000);
+        setTimeout(() => a.remove(), tipo === "novo" ? 9600 : 4600);
+    }
+
+    function linkWhats(tel, texto) {
+        let n = soDigitos(tel);
+        if (n.length === 10 || n.length === 11) n = "55" + n;
+        return `https://wa.me/${n}${texto ? "?text=" + encodeURIComponent(texto) : ""}`;
+    }
+
+    function mensagemErro(e) {
+        const m = (e && (e.message || e.msg)) || "";
+        if (e && e.code === "23505") return "Esse horário já está ocupado para esse dentista.";
+        if (/row-level security|permission/i.test(m)) return "Sua conta não tem permissão para isso.";
+        if (/Failed to fetch|NetworkError/i.test(m)) return "Sem internet. Confira a conexão e tente de novo.";
+        return "Não deu certo: " + m;
+    }
+
+    /* ---------- estado ---------- */
+
+    const est = {
+        perfil: null,
+        dentistas: [],            // [{id, nome}]
+        tratamentos: [],          // [{id, nome, dentistas: []}]
+        dia: hoje(),
+        filtro: "todos",          // recepção: "todos" | id do dentista
+        agenda: [],
+        bloqueios: [],
+        semana: {},
+        ultimaVerificacao: new Date().toISOString(),
+        timer: null
+    };
+    const nomeDentista = (id) => { const d = est.dentistas.find((x) => x.id === id); return d ? d.curto : id; };
+    const nomeTratamento = (id) => { const t = est.tratamentos.find((x) => x.id === id); return t ? t.nome : id; };
+    const curto = (nome) => nome.split(" ").slice(0, 3).join(" ").replace(/ Salustiano| Carvalho/g, "");
+
+    /* ---------- login ---------- */
+
+    function telaLogin(mensagem) {
+        pararAtualizacao();
+        const erro = el("p", { class: "pn-erro", role: "alert", text: mensagem || "" });
+        const email = el("input", { type: "email", id: "pn-email", autocomplete: "username", required: true });
+        const senha = el("input", { type: "password", id: "pn-senha", autocomplete: "current-password", required: true });
+        const botao = el("button", { type: "submit", class: "pn-botao pn-botao-ouro pn-largo" }, "Entrar");
+        const form = el("form", { class: "pn-login-form" },
+            el("label", { for: "pn-email", text: "E-mail" }), email,
+            el("label", { for: "pn-senha", text: "Senha" }), senha,
+            erro, botao);
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            erro.textContent = "";
+            botao.disabled = true; botao.textContent = "Entrando…";
+            const { error } = await db.auth.signInWithPassword({ email: email.value.trim(), password: senha.value });
+            botao.disabled = false; botao.textContent = "Entrar";
+            if (error) { erro.textContent = /invalid/i.test(error.message) ? "E-mail ou senha incorretos." : mensagemErro(error); return; }
+            iniciar();
+        });
+        app.replaceChildren(el("main", { class: "pn-login" },
+            el("div", { class: "pn-login-caixa" },
+                el("img", { src: "imagens/logo-imperial.webp", alt: "", class: "pn-login-logo" }),
+                el("p", { class: "pn-rotulo", text: "Centro Odontológico Imperial" }),
+                el("h1", { text: MODO === "recepcao" ? "Painel da recepção" : "Painel do dentista" }),
+                form,
+                el("p", { class: "pn-login-ajuda", text: "Esqueceu a senha? Fale com o responsável pelo sistema." }))));
+        email.focus();
+    }
+
+    async function sair() {
+        est.perfil = null;
+        await db.auth.signOut();
+        telaLogin();
+    }
+
+    /* ---------- início ---------- */
+
+    async function iniciar() {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) { telaLogin(); return; }
+
+        const { data: perfil, error } = await db.from("usuarios").select("nome, papel, dentista_id").eq("id", session.user.id).maybeSingle();
+        if (error) { telaLogin(mensagemErro(error)); return; }
+        if (!perfil) {
+            await db.auth.signOut();
+            telaLogin("Sua conta ainda não foi liberada para o painel. Fale com o responsável pelo sistema.");
+            return;
+        }
+        if (perfil.papel !== MODO) {
+            const certo = perfil.papel === "recepcao" ? "recepcao.html" : "dentista.html";
+            app.replaceChildren(el("main", { class: "pn-login" }, el("div", { class: "pn-login-caixa" },
+                el("h1", { text: "Painel errado" }),
+                el("p", { text: perfil.papel === "recepcao" ? "Sua conta é da recepção." : "Sua conta é de dentista." }),
+                el("a", { class: "pn-botao pn-botao-ouro pn-largo", href: certo }, "Abrir o meu painel"),
+                el("button", { type: "button", class: "pn-botao pn-largo", onclick: sair }, "Sair"))));
+            return;
+        }
+        est.perfil = perfil;
+
+        const [ds, ts, tds] = await Promise.all([
+            db.from("dentistas").select("id, nome, ativo").order("nome"),
+            db.from("tratamentos").select("id, nome").order("nome"),
+            db.from("tratamento_dentista").select("tratamento_id, dentista_id")
+        ]);
+        if (ds.error || ts.error || tds.error) { avisar(mensagemErro(ds.error || ts.error || tds.error), "erro"); return; }
+        est.dentistas = ds.data.map((d) => ({ ...d, curto: curto(d.nome) }));
+        est.tratamentos = ts.data.map((t) => ({ ...t, dentistas: tds.data.filter((x) => x.tratamento_id === t.id).map((x) => x.dentista_id) }));
+        if (MODO === "dentista") est.filtro = perfil.dentista_id;
+
+        montarEstrutura();
+        await carregar();
+        iniciarAtualizacao();
+    }
+
+    /* ---------- estrutura da tela ---------- */
+
+    let areaSemana, areaResumo, areaAgenda, tituloDia, campoData;
+
+    function montarEstrutura() {
+        const quem = MODO === "recepcao" ? "Recepção" : nomeDentista(est.perfil.dentista_id);
+        tituloDia = el("h1", { class: "pn-dia-titulo" });
+        campoData = el("input", { type: "date", class: "pn-data", "aria-label": "Escolher dia", onchange: () => { if (campoData.value) irParaDia(deIso(campoData.value)); } });
+
+        const filtros = MODO === "recepcao" ? el("div", { class: "pn-filtros", role: "group", "aria-label": "Filtrar por dentista" },
+            ...[["todos", "Todos"], ...est.dentistas.map((d) => [d.id, d.curto])].map(([id, nome]) =>
+                el("button", { type: "button", class: "pn-filtro" + (est.filtro === id ? " ativo" : ""), "data-filtro": id, onclick: (e) => {
+                    est.filtro = id;
+                    document.querySelectorAll(".pn-filtro").forEach((b) => b.classList.toggle("ativo", b.dataset.filtro === id));
+                    desenhar();
+                } }, nome))) : null;
+
+        const acoes = el("div", { class: "pn-acoes" },
+            MODO === "recepcao" ? el("button", { type: "button", class: "pn-botao pn-botao-ouro", onclick: () => janelaNovo() }, ic("fa-solid fa-plus"), "Nova consulta") : null,
+            MODO === "recepcao" ? el("button", { type: "button", class: "pn-botao", onclick: janelaBusca }, ic("fa-solid fa-magnifying-glass"), "Buscar paciente") : null,
+            el("button", { type: "button", class: "pn-botao", onclick: janelaBloqueios }, ic("fa-solid fa-lock"), "Fechar horários"));
+
+        areaSemana = el("nav", { class: "pn-semana", "aria-label": "Dias da semana" });
+        areaResumo = el("div", { class: "pn-resumo" });
+        areaAgenda = el("div", { class: "pn-agenda" });
+
+        app.replaceChildren(
+            el("header", { class: "pn-topo" },
+                el("div", { class: "pn-marca" }, el("img", { src: "imagens/logo-imperial.webp", alt: "" }),
+                    el("div", null, el("strong", { text: "Centro Odontológico Imperial" }), el("span", { text: MODO === "recepcao" ? "Painel da recepção" : "Painel do dentista" }))),
+                el("div", { class: "pn-quem" }, el("span", null, ic("fa-regular fa-user"), " ", quem),
+                    el("button", { type: "button", class: "pn-sair", onclick: sair }, ic("fa-solid fa-arrow-right-from-bracket"), "Sair"))),
+            el("main", { class: "pn-principal" },
+                el("div", { class: "pn-barra" },
+                    el("div", { class: "pn-navdia" },
+                        el("button", { type: "button", class: "pn-seta", "aria-label": "Dia anterior", onclick: () => irParaDia(somaDias(est.dia, -1)) }, ic("fa-solid fa-chevron-left")),
+                        el("button", { type: "button", class: "pn-botao pn-hoje", onclick: () => irParaDia(hoje()) }, "Hoje"),
+                        el("button", { type: "button", class: "pn-seta", "aria-label": "Próximo dia", onclick: () => irParaDia(somaDias(est.dia, 1)) }, ic("fa-solid fa-chevron-right")),
+                        campoData),
+                    acoes),
+                tituloDia,
+                areaSemana,
+                el("div", { class: "pn-linha-filtros" }, filtros, areaResumo),
+                areaAgenda));
+    }
+
+    function irParaDia(d) {
+        est.dia = d;
+        carregar();
+    }
+
+    /* ---------- dados ---------- */
+
+    async function carregar() {
+        const dia = iso(est.dia);
+        const inicioSemana = somaDias(est.dia, -((est.dia.getDay() + 6) % 7));   // segunda
+        const fimSemana = somaDias(inicioSemana, 6);
+        let q = db.from("agendamentos")
+            .select("id, dentista_id, tratamento_id, data, horario, paciente_nome, paciente_telefone, status, origem, observacao, criado_em")
+            .eq("data", dia).order("horario");
+        let qs = db.from("agendamentos").select("data, dentista_id, status").gte("data", iso(inicioSemana)).lte("data", iso(fimSemana)).neq("status", "cancelado");
+        if (MODO === "dentista") { q = q.eq("dentista_id", est.perfil.dentista_id); qs = qs.eq("dentista_id", est.perfil.dentista_id); }
+        const [a, b, s] = await Promise.all([
+            q,
+            db.from("bloqueios").select("id, dentista_id, data_inicio, data_fim, hora_inicio, hora_fim, motivo").lte("data_inicio", dia).gte("data_fim", dia),
+            qs
+        ]);
+        if (a.error || b.error || s.error) {
+            const e = a.error || b.error || s.error;
+            if (/JWT|token/i.test(e.message || "")) { telaLogin("Sua sessão expirou. Entre de novo."); return; }
+            avisar(mensagemErro(e), "erro");
+            return;
+        }
+        est.agenda = a.data;
+        est.bloqueios = b.data;
+        est.semana = { inicio: inicioSemana, linhas: s.data };
+        desenhar();
+    }
+
+    /* ---------- desenho ---------- */
+
+    function desenhar() {
+        if (!areaAgenda) return;
+        const ehHoje = iso(est.dia) === iso(hoje());
+        tituloDia.textContent = (ehHoje ? "Hoje · " : "") + dataLonga(est.dia);
+        campoData.value = iso(est.dia);
+
+        // semana
+        areaSemana.replaceChildren(...Array.from({ length: 7 }, (_, i) => {
+            const d = somaDias(est.semana.inicio, i);
+            const n = est.semana.linhas.filter((x) => x.data === iso(d) && (est.filtro === "todos" || x.dentista_id === est.filtro)).length;
+            return el("button", { type: "button", class: "pn-semana-dia" + (iso(d) === iso(est.dia) ? " ativo" : "") + (iso(d) === iso(hoje()) ? " hoje" : ""), onclick: () => irParaDia(d), "aria-label": `${dataLonga(d)}: ${n} consultas` },
+                el("small", { text: SEMANA[d.getDay()] }), el("strong", { text: d.getDate() }), el("span", { class: "pn-semana-n", text: n ? `${n} consulta${n > 1 ? "s" : ""}` : "—" }));
+        }));
+
+        // quais dentistas mostrar
+        const colunas = est.filtro === "todos" ? est.dentistas.filter((d) => d.ativo) : est.dentistas.filter((d) => d.id === est.filtro);
+        const doDia = est.agenda.filter((a) => colunas.some((c) => c.id === a.dentista_id));
+
+        // resumo
+        const conta = (st) => doDia.filter((a) => a.status === st).length;
+        const ativos = doDia.filter((a) => a.status !== "cancelado").length;
+        const plural = (n, um, varios) => (n === 1 ? um : varios);
+        areaResumo.replaceChildren(...[
+            el("span", { class: "pn-chip" }, el("b", { text: ativos }), plural(ativos, " consulta", " consultas")),
+            conta("marcado") ? el("span", { class: "pn-chip st-marcado" }, el("b", { text: conta("marcado") }), " a confirmar") : null,
+            conta("confirmado") ? el("span", { class: "pn-chip st-confirmado" }, el("b", { text: conta("confirmado") }), plural(conta("confirmado"), " confirmada", " confirmadas")) : null,
+            conta("atendido") ? el("span", { class: "pn-chip st-atendido" }, el("b", { text: conta("atendido") }), plural(conta("atendido"), " atendida", " atendidas")) : null,
+            conta("faltou") ? el("span", { class: "pn-chip st-faltou" }, el("b", { text: conta("faltou") }), plural(conta("faltou"), " falta", " faltas")) : null].filter(Boolean));
+
+        // agenda
+        const exp = expediente(est.dia);
+        const clinicaFechada = est.bloqueios.find((b) => !b.dentista_id && !b.hora_inicio);
+        areaAgenda.className = "pn-agenda" + (colunas.length > 1 ? " duas" : "");
+        areaAgenda.replaceChildren(...colunas.map((dent) => {
+            const minhas = doDia.filter((a) => a.dentista_id === dent.id);
+            const ativas = minhas.filter((a) => a.status !== "cancelado");
+            const canceladas = minhas.filter((a) => a.status === "cancelado");
+            const bloqDia = est.bloqueios.filter((b) => !b.dentista_id || b.dentista_id === dent.id);
+            const fechadoInteiro = bloqDia.find((b) => !b.hora_inicio);
+
+            // horários a mostrar: grade do expediente + qualquer encaixe fora dela
+            const mins = new Set();
+            if (exp) for (let m = exp.abre; m < exp.fecha; m += 30) mins.add(m);
+            ativas.forEach((a) => mins.add(paraMin(a.horario)));
+            const linhas = [...mins].sort((x, y) => x - y).map((m) => {
+                const h = hhmm(m);
+                const aqui = ativas.filter((a) => paraMin(a.horario) === m);
+                const almoco = exp && exp.almoco && m >= exp.almoco[0] && m < exp.almoco[1];
+                const bloq = bloqDia.find((b) => !b.hora_inicio || (m >= paraMin(b.hora_inicio) && m < paraMin(b.hora_fim)));
+                const passou = iso(est.dia) < iso(hoje()) || (iso(est.dia) === iso(hoje()) && m + 30 <= new Date().getHours() * 60 + new Date().getMinutes());
+                let conteudo;
+                if (aqui.length) conteudo = aqui.map(cartao);
+                else if (bloq) conteudo = el("div", { class: "pn-vazio pn-bloqueado" }, ic("fa-solid fa-lock"), " ", bloq.motivo || "Fechado");
+                else if (almoco) conteudo = el("div", { class: "pn-vazio pn-almoco" }, "Almoço");
+                else if (MODO === "recepcao" && !passou) conteudo = el("button", { type: "button", class: "pn-vazio pn-livre", onclick: () => janelaNovo({ dentista: dent.id, data: est.dia, horario: h }) }, ic("fa-solid fa-plus"), " Livre");
+                else conteudo = el("div", { class: "pn-vazio" }, passou ? "" : "Livre");
+                return el("div", { class: "pn-linha" + (passou ? " passou" : "") }, el("span", { class: "pn-hora", text: horaTexto(h) }), el("div", { class: "pn-celula" }, conteudo));
+            });
+
+            return el("section", { class: "pn-coluna", "aria-label": `Agenda de ${dent.curto}` },
+                el("h2", { class: "pn-coluna-titulo" }, dent.curto, el("small", { text: `${ativas.length} consulta${ativas.length === 1 ? "" : "s"}` })),
+                !exp && !ativas.length ? el("p", { class: "pn-fechado", text: "Clínica fechada neste dia." }) :
+                fechadoInteiro && !ativas.length ? el("p", { class: "pn-fechado" }, ic("fa-solid fa-lock"), " ", fechadoInteiro.motivo || "Dia fechado") :
+                el("div", { class: "pn-linhas" }, linhas),
+                canceladas.length ? el("details", { class: "pn-canceladas" }, el("summary", { text: `${canceladas.length} cancelada${canceladas.length > 1 ? "s" : ""}` }), canceladas.map(cartao)) : null);
+        }));
+        if (clinicaFechada && !colunas.length) areaAgenda.append(el("p", { class: "pn-fechado", text: clinicaFechada.motivo || "Clínica fechada" }));
+    }
+
+    function cartao(a) {
+        const st = STATUS[a.status];
+        const novo = a.origem === "site" && Date.now() - new Date(a.criado_em).getTime() < 24 * 3600 * 1000;
+        return el("button", { type: "button", class: `pn-cartao st-${a.status}`, onclick: () => janelaDetalhe(a) },
+            el("span", { class: "pn-cartao-topo" },
+                el("strong", { text: a.paciente_nome }),
+                el("span", { class: `pn-status st-${a.status}` }, ic(st.icone), st.nome)),
+            el("span", { class: "pn-cartao-info" },
+                el("span", null, ic("fa-solid fa-tooth"), nomeTratamento(a.tratamento_id)),
+                el("span", null, ic("fa-brands fa-whatsapp"), a.paciente_telefone),
+                a.origem === "site" ? el("span", { class: "pn-origem" + (novo ? " novo" : "") }, ic("fa-solid fa-globe"), novo ? "Novo pelo site" : "Pelo site") : null),
+            a.observacao ? el("span", { class: "pn-cartao-obs" }, ic("fa-regular fa-note-sticky"), a.observacao) : null);
+    }
+
+    /* ---------- janelas ---------- */
+
+    let focoAntes = null;
+    function abrirJanela(titulo, ...conteudo) {
+        focoAntes = document.activeElement;
+        janelaTitulo.textContent = titulo;
+        janelaCorpo.replaceChildren(...conteudo.filter((c) => c != null && c !== false));
+        janela.hidden = false;
+        requestAnimationFrame(() => janela.classList.add("aberta"));
+        const primeiro = janelaCorpo.querySelector("input, select, textarea, button");
+        (primeiro || janela.querySelector(".pn-janela-fechar")).focus();
+    }
+    function fecharJanela() {
+        janela.classList.remove("aberta");
+        janela.hidden = true;
+        if (focoAntes && focoAntes.isConnected) focoAntes.focus();
+    }
+    janela.querySelector(".pn-janela-fechar").addEventListener("click", fecharJanela);
+    janela.addEventListener("click", (e) => { if (e.target === janela) fecharJanela(); });
+    document.addEventListener("keydown", (e) => {
+        if (janela.hidden) return;
+        if (e.key === "Escape") fecharJanela();
+        if (e.key === "Tab") {
+            const f = [...janela.querySelectorAll("button:not([disabled]), a[href], input:not([disabled]), select, textarea, summary")].filter((x) => x.offsetParent);
+            if (!f.length) return;
+            if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+            else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+    });
+
+    const campo = (rotulo, controle, dica) => el("label", { class: "pn-campo" }, el("span", { text: rotulo }), controle, dica ? el("small", { text: dica }) : null);
+
+    async function atualizar(id, mudancas, msg) {
+        const { error } = await db.from("agendamentos").update(mudancas).eq("id", id);
+        if (error) { avisar(mensagemErro(error), "erro"); return false; }
+        avisar(msg);
+        await carregar();
+        return true;
+    }
+
+    /* detalhe de uma consulta */
+    function janelaDetalhe(a) {
+        const d = deIso(a.data);
+        const texto = `Olá, ${a.paciente_nome.split(" ")[0]}! Aqui é do Centro Odontológico Imperial. ` +
+            `Passando para confirmar sua consulta de ${nomeTratamento(a.tratamento_id)} com ${nomeDentista(a.dentista_id)} ` +
+            `na ${dataLonga(d).toLowerCase()}, às ${horaTexto(a.horario)}. Podemos confirmar?`;
+
+        const obs = el("textarea", { rows: "2", maxlength: "300", placeholder: "Ex.: vem com a mãe, remarcou por telefone…" });
+        obs.value = a.observacao || "";
+
+        const botaoStatus = (st, rotulo, classe) => el("button", { type: "button", class: `pn-botao ${classe || ""}` + (a.status === st ? " atual" : ""), disabled: a.status === st,
+            onclick: async () => { if (await atualizar(a.id, { status: st }, `${a.paciente_nome}: ${STATUS[st].nome.toLowerCase()}.`)) fecharJanela(); } }, ic(STATUS[st].icone), rotulo);
+
+        const cancelada = a.status === "cancelado";
+        const acoesStatus = el("div", { class: "pn-grade-botoes" },
+            MODO === "recepcao" && !cancelada ? botaoStatus("confirmado", "Confirmar", "st-confirmado") : null,
+            !cancelada ? botaoStatus("atendido", "Atendido", "st-atendido") : null,
+            !cancelada ? botaoStatus("faltou", "Faltou", "st-faltou") : null,
+            cancelada ? botaoStatus("marcado", "Reativar consulta") : null);
+
+        abrirJanela(a.paciente_nome,
+            el("dl", { class: "pn-ficha" },
+                el("dt", { text: "Situação" }), el("dd", null, el("span", { class: `pn-status st-${a.status}` }, ic(STATUS[a.status].icone), STATUS[a.status].nome)),
+                el("dt", { text: "Quando" }), el("dd", { text: `${dataLonga(d)} · ${horaTexto(a.horario)}` }),
+                el("dt", { text: "Dentista" }), el("dd", { text: nomeDentista(a.dentista_id) }),
+                el("dt", { text: "Tratamento" }), el("dd", { text: nomeTratamento(a.tratamento_id) }),
+                el("dt", { text: "WhatsApp" }), el("dd", null, el("a", { href: linkWhats(a.paciente_telefone), target: "_blank", rel: "noopener" }, a.paciente_telefone)),
+                el("dt", { text: "Marcado" }), el("dd", { text: `${a.origem === "site" ? "Pelo site" : "Pela recepção"} em ${new Date(a.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}` })),
+            el("a", { class: "pn-botao pn-botao-whats pn-largo", href: linkWhats(a.paciente_telefone, cancelada ? "" : texto), target: "_blank", rel: "noopener" }, ic("fa-brands fa-whatsapp"), cancelada ? "Abrir conversa no WhatsApp" : "Mandar confirmação pelo WhatsApp"),
+            el("h3", { class: "pn-sub", text: "Mudar situação" }), acoesStatus,
+            el("h3", { class: "pn-sub", text: "Anotação" }), obs,
+            el("button", { type: "button", class: "pn-botao", onclick: () => atualizar(a.id, { observacao: obs.value.trim() || null }, "Anotação salva.") }, ic("fa-regular fa-floppy-disk"), "Salvar anotação"),
+            MODO === "recepcao" && a.status !== "cancelado" ? el("div", { class: "pn-rodape-janela" },
+                el("button", { type: "button", class: "pn-botao", onclick: () => janelaRemarcar(a) }, ic("fa-regular fa-calendar"), "Remarcar"),
+                el("button", { type: "button", class: "pn-botao pn-perigo", onclick: async () => {
+                    if (!confirm(`Cancelar a consulta de ${a.paciente_nome}? O horário volta a ficar livre.`)) return;
+                    if (await atualizar(a.id, { status: "cancelado" }, "Consulta cancelada. O horário ficou livre.")) fecharJanela();
+                } }, ic("fa-solid fa-ban"), "Cancelar consulta")) : null);
+    }
+
+    /* horários livres de um dentista num dia (para nova consulta e remarcar) */
+    async function horariosLivres(dentista, data, ignorarId) {
+        const exp = expediente(data);
+        if (!exp) return [];
+        const [a, b] = await Promise.all([
+            db.from("agendamentos").select("id, horario").eq("dentista_id", dentista).eq("data", iso(data)).neq("status", "cancelado"),
+            db.from("bloqueios").select("dentista_id, hora_inicio, hora_fim").lte("data_inicio", iso(data)).gte("data_fim", iso(data))
+        ]);
+        if (a.error || b.error) throw a.error || b.error;
+        const ocupados = new Set(a.data.filter((x) => x.id !== ignorarId).map((x) => x.horario.slice(0, 5)));
+        const bloq = b.data.filter((x) => !x.dentista_id || x.dentista_id === dentista);
+        const ehHoje = iso(data) === iso(hoje());
+        const agora = new Date().getHours() * 60 + new Date().getMinutes();
+        const livres = [];
+        for (let m = exp.abre; m < exp.fecha; m += 30) {
+            if (exp.almoco && m >= exp.almoco[0] && m < exp.almoco[1]) continue;
+            if (ehHoje && m <= agora) continue;
+            const h = hhmm(m);
+            if (ocupados.has(h)) continue;
+            if (bloq.some((x) => !x.hora_inicio || (m >= paraMin(x.hora_inicio) && m < paraMin(x.hora_fim)))) continue;
+            livres.push(h);
+        }
+        return livres;
+    }
+
+    // seletor de dentista + dia + horário que se atualiza sozinho
+    function seletorHorario({ dentistas, dentista, data, horario, ignorarId }) {
+        const selDent = el("select", null, ...dentistas.map((id) => el("option", { value: id, text: nomeDentista(id) })));
+        if (dentista) selDent.value = dentista;
+        const inData = el("input", { type: "date", value: iso(data || hoje()), min: iso(hoje()) });
+        const selHora = el("select", { required: true });
+        const encaixe = el("input", { type: "time", step: "1800" });
+        const dicaHora = el("small");
+        async function recarregar(preferir) {
+            selHora.replaceChildren(el("option", { value: "", text: "Carregando…" }));
+            try {
+                const d = deIso(inData.value);
+                const livres = await horariosLivres(selDent.value, d, ignorarId);
+                selHora.replaceChildren(el("option", { value: "", text: livres.length ? "Escolha o horário" : "Nenhum horário livre" }),
+                    ...livres.map((h) => el("option", { value: h, text: horaTexto(h) })));
+                if (preferir && livres.includes(preferir)) selHora.value = preferir;
+                dicaHora.textContent = expediente(d) ? "" : "A clínica não abre neste dia. Use o encaixe, se precisar.";
+            } catch (e) { selHora.replaceChildren(el("option", { value: "", text: "Erro ao carregar" })); }
+        }
+        selDent.addEventListener("change", () => recarregar(selHora.value));
+        inData.addEventListener("change", () => recarregar(selHora.value));
+        recarregar(horario);
+        return {
+            elementos: [
+                dentistas.length > 1 ? campo("Dentista", selDent) : null,
+                campo("Dia", inData),
+                el("label", { class: "pn-campo" }, el("span", { text: "Horário" }), selHora, dicaHora),
+                el("details", { class: "pn-encaixe" }, el("summary", { text: "Encaixe fora da grade" }),
+                    campo("Horário do encaixe", encaixe, "Use só se precisar marcar fora dos horários livres (ex.: no almoço)."))
+            ],
+            valor: () => ({ dentista: selDent.value, data: inData.value, horario: encaixe.value || selHora.value }),
+            selDent
+        };
+    }
+
+    /* nova consulta (recepção) */
+    function janelaNovo(pre = {}) {
+        const selTrat = el("select", { required: true });
+        const nome = el("input", { type: "text", maxlength: "80", autocomplete: "off", required: true });
+        const tel = el("input", { type: "tel", inputmode: "numeric", placeholder: "(17) 99999-9999", required: true });
+        tel.addEventListener("input", () => {
+            const d = soDigitos(tel.value).slice(0, 11);
+            tel.value = d.length <= 2 ? (d ? `(${d}` : "") : d.length <= 7 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : `(${d.slice(0, 2)}) ${d.slice(2, d.length === 11 ? 7 : 6)}-${d.slice(d.length === 11 ? 7 : 6)}`;
+        });
+        const obs = el("textarea", { rows: "2", maxlength: "300" });
+        const sel = seletorHorario({ dentistas: est.dentistas.filter((d) => d.ativo).map((d) => d.id), dentista: pre.dentista || (est.filtro !== "todos" ? est.filtro : null), data: pre.data || est.dia, horario: pre.horario });
+        const encherTrat = () => {
+            const lista = est.tratamentos.filter((t) => t.dentistas.includes(sel.selDent.value));
+            const antes = selTrat.value;
+            selTrat.replaceChildren(...lista.map((t) => el("option", { value: t.id, text: t.nome })));
+            selTrat.value = lista.some((t) => t.id === antes) ? antes : (lista.some((t) => t.id === "avaliacao") ? "avaliacao" : lista[0].id);
+        };
+        sel.selDent.addEventListener("change", encherTrat);
+        encherTrat();
+        const erro = el("p", { class: "pn-erro", role: "alert" });
+        const salvar = el("button", { type: "submit", class: "pn-botao pn-botao-ouro pn-largo" }, ic("fa-solid fa-check"), "Marcar consulta");
+        const form = el("form", { class: "pn-form" }, ...sel.elementos, campo("Tratamento", selTrat),
+            campo("Nome do paciente", nome), campo("WhatsApp / telefone", tel), campo("Anotação (opcional)", obs), erro, salvar);
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const v = sel.valor();
+            erro.textContent = "";
+            if (!v.horario) { erro.textContent = "Escolha um horário."; return; }
+            if (nome.value.trim().length < 2) { erro.textContent = "Digite o nome do paciente."; nome.focus(); return; }
+            if (soDigitos(tel.value).length < 10) { erro.textContent = "Digite o telefone com DDD."; tel.focus(); return; }
+            salvar.disabled = true;
+            const { error } = await db.from("agendamentos").insert({
+                dentista_id: v.dentista, tratamento_id: selTrat.value, data: v.data, horario: v.horario,
+                paciente_nome: nome.value.trim().replace(/\s+/g, " "), paciente_telefone: tel.value.trim(),
+                observacao: obs.value.trim() || null, status: "confirmado", origem: "recepcao"
+            });
+            salvar.disabled = false;
+            if (error) { erro.textContent = mensagemErro(error); return; }
+            fecharJanela();
+            avisar("Consulta marcada.");
+            est.dia = deIso(v.data);
+            carregar();
+        });
+        abrirJanela("Nova consulta", form);
+        if (pre.horario) nome.focus();
+    }
+
+    /* remarcar (recepção) */
+    function janelaRemarcar(a) {
+        const trat = est.tratamentos.find((t) => t.id === a.tratamento_id);
+        const sel = seletorHorario({ dentistas: trat ? trat.dentistas : [a.dentista_id], dentista: a.dentista_id, data: deIso(a.data) < hoje() ? hoje() : deIso(a.data), ignorarId: a.id });
+        const erro = el("p", { class: "pn-erro", role: "alert" });
+        const salvar = el("button", { type: "submit", class: "pn-botao pn-botao-ouro pn-largo" }, ic("fa-regular fa-calendar-check"), "Remarcar");
+        const form = el("form", { class: "pn-form" },
+            el("p", { class: "pn-texto", text: `Hoje: ${dataLonga(deIso(a.data))} às ${horaTexto(a.horario)} com ${nomeDentista(a.dentista_id)}.` }),
+            ...sel.elementos, erro, salvar);
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const v = sel.valor();
+            if (!v.horario) { erro.textContent = "Escolha o novo horário."; return; }
+            salvar.disabled = true;
+            const { error } = await db.from("agendamentos").update({ dentista_id: v.dentista, data: v.data, horario: v.horario, status: "marcado" }).eq("id", a.id);
+            salvar.disabled = false;
+            if (error) { erro.textContent = mensagemErro(error); return; }
+            fecharJanela();
+            avisar("Consulta remarcada. Avise o paciente pelo WhatsApp.");
+            est.dia = deIso(v.data);
+            carregar();
+        });
+        abrirJanela(`Remarcar · ${a.paciente_nome}`, form);
+    }
+
+    /* buscar paciente (recepção) */
+    function janelaBusca() {
+        const busca = el("input", { type: "search", placeholder: "Nome ou telefone", autocomplete: "off" });
+        const lista = el("div", { class: "pn-resultados" });
+        let espera;
+        busca.addEventListener("input", () => {
+            clearTimeout(espera);
+            espera = setTimeout(async () => {
+                const t = busca.value.trim();
+                if (t.length < 2) { lista.replaceChildren(); return; }
+                const dig = soDigitos(t);
+                let q = db.from("agendamentos").select("id, dentista_id, tratamento_id, data, horario, paciente_nome, paciente_telefone, status, origem, observacao, criado_em")
+                    .gte("data", iso(somaDias(hoje(), -60))).order("data").order("horario").limit(30);
+                q = dig.length >= 4 && dig.length === t.replace(/[\s()-]/g, "").length
+                    ? q.ilike("paciente_telefone", `%${dig.slice(-4)}%`)
+                    : q.ilike("paciente_nome", `%${t.replace(/[%_,()]/g, "")}%`);
+                const { data, error } = await q;
+                if (error) { lista.replaceChildren(el("p", { class: "pn-erro", text: mensagemErro(error) })); return; }
+                const filtrados = dig.length >= 4 ? data.filter((x) => soDigitos(x.paciente_telefone).includes(dig)) : data;
+                lista.replaceChildren(...(filtrados.length ? filtrados.map((x) => el("button", { type: "button", class: `pn-resultado st-${x.status}`, onclick: () => { fecharJanela(); est.dia = deIso(x.data); carregar().then(() => janelaDetalhe(x)); } },
+                    el("strong", { text: x.paciente_nome }),
+                    el("span", { text: `${dataLonga(deIso(x.data))} · ${horaTexto(x.horario)} · ${nomeDentista(x.dentista_id)}` }),
+                    el("span", { class: `pn-status st-${x.status}` }, STATUS[x.status].nome))) : [el("p", { class: "pn-texto", text: "Nenhuma consulta encontrada (últimos 60 dias e futuras)." })]));
+            }, 300);
+        });
+        abrirJanela("Buscar paciente", campo("Paciente", busca), lista);
+    }
+
+    /* fechar dias e horários */
+    async function janelaBloqueios() {
+        const souDentista = MODO === "dentista";
+        const selDent = el("select", null,
+            souDentista ? null : el("option", { value: "", text: "Clínica inteira" }),
+            ...est.dentistas.filter((d) => !souDentista || d.id === est.perfil.dentista_id).map((d) => el("option", { value: d.id, text: d.curto })));
+        const ini = el("input", { type: "date", value: iso(est.dia), min: iso(hoje()), required: true });
+        const fim = el("input", { type: "date", value: iso(est.dia), min: iso(hoje()), required: true });
+        ini.addEventListener("change", () => { if (fim.value < ini.value) fim.value = ini.value; });
+        const inteiro = el("input", { type: "checkbox", checked: true });
+        const hIni = el("input", { type: "time", step: "1800", value: "08:00" });
+        const hFim = el("input", { type: "time", step: "1800", value: "12:00" });
+        const horas = el("div", { class: "pn-duas", hidden: true }, campo("Das", hIni), campo("Até", hFim));
+        inteiro.addEventListener("change", () => { horas.hidden = inteiro.checked; });
+        const motivo = el("input", { type: "text", maxlength: "60", placeholder: "Ex.: Férias, Feriado, Curso" });
+        const erro = el("p", { class: "pn-erro", role: "alert" });
+        const salvar = el("button", { type: "submit", class: "pn-botao pn-botao-ouro pn-largo" }, ic("fa-solid fa-lock"), "Fechar");
+        const lista = el("div", { class: "pn-bloqueios" }, el("p", { class: "pn-texto", text: "Carregando…" }));
+
+        async function carregarLista() {
+            let q = db.from("bloqueios").select("id, dentista_id, data_inicio, data_fim, hora_inicio, hora_fim, motivo").gte("data_fim", iso(hoje())).order("data_inicio");
+            const { data, error } = await q;
+            if (error) { lista.replaceChildren(el("p", { class: "pn-erro", text: mensagemErro(error) })); return; }
+            const fmt = (s) => { const d = deIso(s); return `${dd(d.getDate())}/${dd(d.getMonth() + 1)}`; };
+            lista.replaceChildren(...(data.length ? data.map((b) => {
+                const podeMexer = !souDentista || b.dentista_id === est.perfil.dentista_id;
+                return el("div", { class: "pn-bloqueio" },
+                    el("div", null,
+                        el("strong", { text: `${b.dentista_id ? nomeDentista(b.dentista_id) : "Clínica inteira"} · ${b.motivo || "Fechado"}` }),
+                        el("span", { text: `${b.data_inicio === b.data_fim ? fmt(b.data_inicio) : `${fmt(b.data_inicio)} a ${fmt(b.data_fim)}`}${b.hora_inicio ? ` · ${horaTexto(b.hora_inicio)} às ${horaTexto(b.hora_fim)}` : " · dia inteiro"}` })),
+                    podeMexer ? el("button", { type: "button", class: "pn-botao pn-perigo pn-pequeno", onclick: async () => {
+                        if (!confirm("Reabrir esse período na agenda?")) return;
+                        const { error: e } = await db.from("bloqueios").delete().eq("id", b.id);
+                        if (e) { avisar(mensagemErro(e), "erro"); return; }
+                        avisar("Período reaberto.");
+                        carregarLista(); carregar();
+                    } }, "Reabrir") : null);
+            }) : [el("p", { class: "pn-texto", text: "Nenhum dia ou horário fechado daqui para a frente." })]));
+        }
+
+        const form = el("form", { class: "pn-form" },
+            campo("Quem", selDent),
+            el("div", { class: "pn-duas" }, campo("De", ini), campo("Até", fim)),
+            el("label", { class: "pn-check" }, inteiro, el("span", { text: "Dia inteiro" })),
+            horas, campo("Motivo", motivo), erro, salvar);
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            erro.textContent = "";
+            if (!inteiro.checked && (!hIni.value || !hFim.value || hFim.value <= hIni.value)) { erro.textContent = "Confira os horários (o fim precisa ser depois do início)."; return; }
+            salvar.disabled = true;
+            const { error } = await db.from("bloqueios").insert({
+                dentista_id: selDent.value || null, data_inicio: ini.value, data_fim: fim.value,
+                hora_inicio: inteiro.checked ? null : hIni.value, hora_fim: inteiro.checked ? null : hFim.value,
+                motivo: motivo.value.trim() || null
+            });
+            salvar.disabled = false;
+            if (error) { erro.textContent = mensagemErro(error); return; }
+            avisar("Fechado. Esse período não aparece mais para os pacientes.");
+            motivo.value = "";
+            carregarLista(); carregar();
+        });
+        abrirJanela("Fechar dias e horários",
+            el("p", { class: "pn-texto", text: "Os pacientes não conseguem marcar nos períodos fechados. Consultas já marcadas não são canceladas." }),
+            form, el("h3", { class: "pn-sub", text: "Fechados daqui para a frente" }), lista);
+        carregarLista();
+    }
+
+    /* ---------- atualização automática e avisos de novos agendamentos ---------- */
+
+    async function verificarNovos() {
+        let q = db.from("agendamentos").select("paciente_nome, data, horario, dentista_id, criado_em")
+            .eq("origem", "site").gt("criado_em", est.ultimaVerificacao).order("criado_em");
+        if (MODO === "dentista") q = q.eq("dentista_id", est.perfil.dentista_id);
+        const { data, error } = await q;
+        if (error || !data) return;
+        if (data.length) est.ultimaVerificacao = data[data.length - 1].criado_em;
+        data.forEach((x) => avisar(`Novo agendamento pelo site: ${x.paciente_nome} · ${dataLonga(deIso(x.data))} às ${horaTexto(x.horario)}${MODO === "recepcao" ? " · " + nomeDentista(x.dentista_id) : ""}`, "novo"));
+        if (data.length && document.hidden) document.title = `(${data.length}) Novo agendamento · Imperial`;
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = document.title.replace(/^\(\d+\) Novo agendamento · Imperial$/, MODO === "recepcao" ? "Recepção · Centro Odontológico Imperial" : "Painel do dentista · Centro Odontológico Imperial"); });
+
+    function iniciarAtualizacao() {
+        pararAtualizacao();
+        est.timer = setInterval(async () => {
+            await verificarNovos();
+            if (janela.hidden) carregar();
+        }, ATUALIZAR_A_CADA);
+    }
+    function pararAtualizacao() { if (est.timer) clearInterval(est.timer); est.timer = null; }
+
+    db.auth.onAuthStateChange((evento) => { if (evento === "SIGNED_OUT" && est.perfil) { est.perfil = null; telaLogin(); } });
+
+    iniciar();
+})();

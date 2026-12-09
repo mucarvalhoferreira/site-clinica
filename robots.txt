@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /recepcao.html
+Disallow: /dentista.html
 
 Sitemap: https://centroodontologicoimperial.com.br/sitemap.xml

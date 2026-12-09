@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Recepção · Centro Odontológico Imperial</title>
+    <link rel="icon" href="imagens/logo-imperial.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="painel.css">
+    <script src="js/supabase-2.120.0.js" defer></script>
+    <script src="painel.js" defer></script>
+</head>
+<body data-painel="recepcao">
+    <div id="app" aria-live="polite"><p class="pn-carregando">Carregando…</p></div>
+    <div id="pn-janela" class="pn-janela" role="dialog" aria-modal="true" aria-labelledby="pn-janela-titulo" hidden>
+        <div class="pn-janela-caixa">
+            <button type="button" class="pn-janela-fechar" aria-label="Fechar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <h2 id="pn-janela-titulo"></h2>
+            <div class="pn-janela-corpo"></div>
+        </div>
+    </div>
+    <div id="pn-avisos" class="pn-avisos" role="status" aria-live="polite"></div>
+</body>
+</html>
