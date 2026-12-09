@@ -1001,3 +1001,23 @@ section { position: relative; padding: var(--s6) var(--margem); }
 }
 .js-intro .abertura-info { opacity: 0; }
 .js-intro.site-aberto .abertura-info { opacity: 1; transition: opacity 1.2s 2.1s; }
+
+/* abertura: só o botão de agendar, centralizado e em destaque */
+.abertura-acoes { justify-content: center; }
+.abertura-acoes .botao-agendar {
+    flex: 0 0 auto; padding: 22px 52px; font-size: 18px; font-weight: 700; letter-spacing: 0.04em; gap: 14px;
+    background: linear-gradient(135deg, #F4D27A 0%, #E0B341 55%, #C9962E 100%);
+    box-shadow: 0 14px 36px -10px rgba(224, 179, 65, 0.65), 0 0 0 1px rgba(255, 241, 196, 0.35) inset;
+    isolation: isolate; overflow: visible;
+}
+.abertura-acoes .botao-agendar i { font-size: 20px; }
+.abertura-acoes .botao-agendar::after { border-radius: inherit; overflow: hidden; }
+.abertura-acoes .botao-agendar::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+    box-shadow: 0 0 0 0 rgba(244, 210, 122, 0.55);
+    animation: agendarPulso 2.8s ease-out 3.5s infinite;
+}
+@keyframes agendarPulso { 0% { box-shadow: 0 0 0 0 rgba(244, 210, 122, 0.55); } 70%, 100% { box-shadow: 0 0 0 18px rgba(244, 210, 122, 0); } }
+.abertura-acoes .botao-agendar:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 20px 44px -12px rgba(224, 179, 65, 0.8), 0 0 0 1px rgba(255, 241, 196, 0.5) inset; }
+@media (max-width: 900px) { .abertura-acoes .botao-agendar { flex: 0 1 auto; padding: 20px 40px; font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .abertura-acoes .botao-agendar::before { animation: none; } }
