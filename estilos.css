@@ -839,3 +839,89 @@ section { position: relative; padding: var(--s6) var(--margem); }
     .mov-titulo .pw > span, .mov-frase .pf { transform: none; opacity: 1; filter: none; transition: none; }
     .mov-rotulo { opacity: 1; letter-spacing: 0.16em; transition: none; }
 }
+
+/* =========================================================
+   ABERTURA CENTRALIZADA + FUNDO QUE SE FORMA (linhas e dente)
+   ========================================================= */
+.abertura-conteudo { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.abertura-conteudo > * { position: relative; z-index: 1; }
+.abertura-titulo { margin-left: 0; padding-left: 0.12em; }
+.abertura-frase { max-width: 22ch; }
+.abertura-linha { transform-origin: center; }
+.abertura-acoes { justify-content: center; }
+.abertura::after { background: radial-gradient(ellipse 55% 60% at 50% 52%, rgba(7, 19, 31, 0.5), transparent 72%); }
+.abertura-conteudo .rotulo::before { display: none; }
+
+.fundo-vetor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fv-linha, .fv-corre { fill: none; stroke: url(#fv-ouro); stroke-linecap: round; }
+.fv-linha.l3 { stroke-opacity: 0.55; }
+.fv-corre { stroke: #fff6d8; stroke-width: 3; stroke-dasharray: 0.06 0.94; stroke-dashoffset: 1; opacity: 0; }
+
+/* o dente, atrás do título */
+.abertura-conteudo > .dente {
+    position: absolute; z-index: 0; left: 50%; top: 50%;
+    width: min(78vh, 640px, 120vw); height: auto; aspect-ratio: 1;
+    transform: translate(-50%, -56%);
+    overflow: visible; pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(226, 194, 122, 0.55)) drop-shadow(0 0 34px rgba(201, 162, 74, 0.35));
+    opacity: 0.5;
+}
+.dt-linha, .dt-luz { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dt-linha { stroke: url(#dt-ouro); stroke-width: 1.6; }
+.dt-luz { stroke: #fff6d8; stroke-width: 2.4; stroke-dasharray: 0.08 0.92; stroke-dashoffset: 1; opacity: 0; }
+
+/* ---- estado inicial (antes do site abrir) ---- */
+.js-intro .fv-linha, .js-intro .dt-linha { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js-intro .fv-entra { opacity: 0; }
+.js-intro .fv-e1 { transform: translate(-6%, -8%); }
+.js-intro .fv-e2 { transform: translate(8%, 10%); }
+.js-intro .fv-e3 { transform: translate(-10%, 12%); }
+.js-intro .fv-e4 { transform: translate(12%, 0); }
+.js-intro .fundo-vetor { transform: scale(1.12); }
+
+/* ---- formação: azuis chegam, depois o ouro desenha, depois o dente ---- */
+.js-intro.site-aberto .fundo-vetor { transform: none; transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.js-intro.site-aberto .fv-entra { opacity: 1; transform: none; transition: opacity 1.6s, transform 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.js-intro.site-aberto .fv-e2 { transition-delay: 0.15s; }
+.js-intro.site-aberto .fv-e3 { transition-delay: 0.3s; }
+.js-intro.site-aberto .fv-e4 { transition-delay: 0.5s; }
+.js-intro.site-aberto .fv-linha { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.js-intro.site-aberto .fv-linha.l1 { transition-delay: 0.5s; }
+.js-intro.site-aberto .fv-linha.l2 { transition-delay: 0.8s; }
+.js-intro.site-aberto .fv-linha.l3 { transition-delay: 1.05s; }
+.js-intro.site-aberto .dt-linha { stroke-dashoffset: 0; transition: stroke-dashoffset 3s cubic-bezier(0.65, 0, 0.35, 1) 1.2s; }
+
+/* ---- movimento contínuo em todo o fundo ---- */
+.fv-onda { transform-box: fill-box; }
+.site-aberto .fv-onda.o1 { animation: ondaVai 16s ease-in-out infinite alternate; }
+.site-aberto .fv-onda.o2 { animation: ondaVem 19s ease-in-out infinite alternate; }
+.site-aberto .fv-onda.o3 { animation: ondaVai 23s ease-in-out -6s infinite alternate; }
+.site-aberto .fv-onda.o4 { animation: ondaVem 13s ease-in-out -3s infinite alternate; }
+@keyframes ondaVai { from { transform: translate(-40px, 0) scaleY(1); } to { transform: translate(40px, 14px) scaleY(1.08); } }
+@keyframes ondaVem { from { transform: translate(40px, 8px) scaleY(1.06); } to { transform: translate(-40px, -8px) scaleY(0.96); } }
+
+.site-aberto .fv-ouros { animation: ouroFlutua 14s ease-in-out 3.5s infinite alternate; }
+@keyframes ouroFlutua { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+
+.site-aberto .fv-corre { animation: corre 7s linear infinite; }
+.site-aberto .fv-corre.c1 { animation-delay: 3.4s; }
+.site-aberto .fv-corre.c2 { animation-delay: 4.6s; animation-duration: 8.5s; }
+.site-aberto .fv-corre.c3 { animation-delay: 6s; animation-duration: 10s; }
+@keyframes corre { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 70% { opacity: 1; } 85%, 100% { stroke-dashoffset: -0.1; opacity: 0; } }
+
+.site-aberto .abertura-conteudo > .dente { animation: denteRespira 7s ease-in-out 4.5s infinite; }
+@keyframes denteRespira { 0%, 100% { opacity: 0.5; transform: translate(-50%, -56%) scale(1); } 50% { opacity: 0.7; transform: translate(-50%, -56%) scale(1.025); } }
+.site-aberto .dt-luz { animation: denteLuz 6s linear 4.3s infinite; }
+@keyframes denteLuz { 0% { stroke-dashoffset: 1; opacity: 0; } 6%, 80% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+.site-aberto .fundo-vetor rect { animation: ceuRespira 12s ease-in-out infinite alternate; }
+@keyframes ceuRespira { from { opacity: 1; } to { opacity: 0.82; } }
+
+@media (max-width: 900px) {
+    .abertura { justify-content: center; }
+    .abertura-conteudo > .dente { width: min(108vw, 520px); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fv-onda, .fv-ouros, .fv-corre, .dt-luz, .abertura-conteudo > .dente, .fundo-vetor rect { animation: none !important; }
+}
