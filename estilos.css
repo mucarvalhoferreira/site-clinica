@@ -1413,3 +1413,23 @@ main { overflow-x: clip; }
 .janela-foto { grid-template-rows: auto auto; align-content: center; gap: 12px; }
 .foto-credito { margin: 0; text-align: center; color: var(--marfim); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
 .foto-credito[hidden] { display: none; }
+
+/* =========================================================
+   FONTE BUTLER (DaFont, Fabian De Smet) — títulos do site
+   Licença em fontes/butler/Butler-EULA-v2-00.pdf: uso comercial liberado;
+   arquivos sem alteração, licença junto e link para fabiandesmet.com no rodapé.
+   A Butler não tem itálico: as frases em itálico continuam na Playfair/Cormorant.
+   ========================================================= */
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Rmn.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Med.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-SBd.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+
+:root { --display: "Butler", "Cormorant Garamond", Georgia, serif; }
+.tit-imperial, #agenda-titulo, .agenda-pergunta { font-family: var(--display); }
+/* frases em itálico ficam na fonte itálica de antes (a Butler não tem itálico de verdade) */
+.abertura-frase, .sobre-numero-legenda, .sobre-destaque { font-family: "Cormorant Garamond", Georgia, serif; }
+.abertura-frase { font-family: "Playfair Display", Georgia, serif; }
+.rodape-fonte { opacity: 0.6; }
+.rodape-fonte a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* a Butler é mais larga: nomes compridos dos profissionais cabem no celular */
+@media (max-width: 600px) { .perfil-texto h3 { font-size: 26px; line-height: 1.12; } }
