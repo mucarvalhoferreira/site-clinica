@@ -67,9 +67,32 @@
     const bloqueios = [{ id: 1, dentista_id: "luciano", data_inicio: iso(quarta), data_fim: iso(quarta), hora_inicio: "15:00:00", hora_fim: "17:00:00", motivo: "Curso de atualização" }];
     let proximoBloqueio = 2;
 
+    // cadastro de pacientes (SQL 05): alguns já com ficha preenchida
+    const chave = (t) => t.replace(/\D/g, "").slice(-10);
+    const pacientes = [
+        { chave: chave(TELEFONES["Ana Paula Souza"]), nome: "Ana Paula Souza", telefone: TELEFONES["Ana Paula Souza"], nascimento: "1986-04-12", email: "ana.exemplo@email.com", saude: "Alergia a dipirona. Hipertensa.", medicamentos: "Losartana 50 mg", observacoes: "Tem medo de agulha, prefere anestesia tópica antes.", atualizado_em: "2026-12-01T14:00:00Z", atualizado_por: "Recepção" },
+        { chave: chave(TELEFONES["José Carlos Moreira"]), nome: "José Carlos Moreira", telefone: TELEFONES["José Carlos Moreira"], nascimento: "1952-09-30", email: null, saude: "Diabético tipo 2. Usa prótese parcial superior.", medicamentos: "Metformina", observacoes: "Vem acompanhado da filha.", atualizado_em: "2026-11-20T10:30:00Z", atualizado_por: "Dr. Luciano Pedrin" }
+    ];
+    function listaPacientes(busca, modo) {
+        const hj = iso(hoje), b = (busca || "").trim().toLowerCase(), bd = b.replace(/\D/g, "");
+        const mapa = new Map();
+        agendamentos.forEach((a) => {
+            if (modo === "dentista" && !agendamentos.some((x) => x.dentista_id === "sandra" && chave(x.paciente_telefone) === chave(a.paciente_telefone))) return;
+            const k = chave(a.paciente_telefone);
+            const p = mapa.get(k) || { chave: k, nome: a.paciente_nome, telefone: a.paciente_telefone, consultas: 0, atendidas: 0, ultima: null, proxima: null, tem_ficha: false };
+            if (a.status !== "cancelado") p.consultas++;
+            if (a.status === "atendido") p.atendidas++;
+            if (a.data < hj && (a.status === "atendido" || a.status === "faltou") && (!p.ultima || a.data > p.ultima)) p.ultima = a.data;
+            if (a.data >= hj && (a.status === "marcado" || a.status === "confirmado") && (!p.proxima || a.data < p.proxima)) p.proxima = a.data;
+            mapa.set(k, p);
+        });
+        pacientes.forEach((c) => { const p = mapa.get(c.chave); if (p) { p.tem_ficha = true; p.nome = c.nome; } else if (modo !== "dentista") mapa.set(c.chave, { chave: c.chave, nome: c.nome, telefone: c.telefone, consultas: 0, atendidas: 0, ultima: null, proxima: null, tem_ficha: true }); });
+        return [...mapa.values()].filter((p) => !b || p.nome.toLowerCase().includes(b) || (bd.length >= 3 && p.telefone.replace(/\D/g, "").includes(bd))).sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR"));
+    }
+
     /* ---------- imitação do Supabase, só na memória ---------- */
     function consulta(tabela, modo) {
-        const tabelas = { agendamentos, bloqueios, dentistas, tratamentos, tratamento_dentista };
+        const tabelas = { agendamentos, bloqueios, dentistas, tratamentos, tratamento_dentista, pacientes };
         const filtros = [];
         let acao = "select", dados = null, umSo = false, ordem = null;
         const q = {
@@ -83,6 +106,7 @@
             order: (c) => { ordem = c; return q; },
             maybeSingle: () => { umSo = true; return q; }, single: () => { umSo = true; return q; },
             insert: (v) => { acao = "insert"; dados = v; return q; },
+            upsert: (v) => { acao = "upsert"; dados = v; return q; },
             update: (v) => { acao = "update"; dados = v; return q; },
             delete: () => { acao = "delete"; return q; },
             then: (ok, falha) => Promise.resolve(executar()).then(ok, falha)
@@ -94,6 +118,10 @@
             }
             const lista = tabelas[tabela] || [];
             const passa = (r) => filtros.every((f) => f(r));
+            if (acao === "upsert") {
+                [].concat(dados).forEach((r) => { const i = lista.findIndex((x) => x.chave === r.chave); const novo = { ...r, atualizado_em: new Date().toISOString(), atualizado_por: modo === "dentista" ? "Dra. Sandra Cristina" : "Recepção" }; if (i >= 0) Object.assign(lista[i], novo); else lista.push(novo); });
+                return { data: null, error: null };
+            }
             if (acao === "insert") {
                 const novos = [].concat(dados).map((r) => ({ ...r, id: tabela === "bloqueios" ? proximoBloqueio++ : proximoId++, criado_em: new Date().toISOString() }));
                 if (tabela === "agendamentos" && novos.some((n) => lista.some((a) => a.status !== "cancelado" && a.dentista_id === n.dentista_id && a.data === n.data && a.horario.slice(0, 5) === n.horario.slice(0, 5))))
@@ -121,6 +149,8 @@
                 },
                 from: (t) => consulta(t, modo),
                 rpc: async (nome, args) => {
+                    if (nome === "lista_pacientes") return { data: listaPacientes(args.p_busca, modo), error: null };
+                    if (nome === "historico_por_chave") return { data: agendamentos.filter((x) => chave(x.paciente_telefone) === args.p_chave).map((x) => ({ ...x })).sort((x, y) => (x.data + x.horario < y.data + y.horario ? 1 : -1)), error: null };
                     if (nome !== "historico_paciente") return { data: null, error: { message: "função desconhecida" } };
                     const base = agendamentos.find((x) => x.id === args.p_agendamento);
                     if (!base) return { data: [], error: null };

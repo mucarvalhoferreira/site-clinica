@@ -216,6 +216,7 @@
         const acoes = el("div", { class: "pn-acoes" },
             MODO === "recepcao" ? el("button", { type: "button", class: "pn-botao pn-botao-ouro", onclick: () => janelaNovo() }, ic("fa-solid fa-plus"), "Nova consulta") : null,
             MODO === "recepcao" ? el("button", { type: "button", class: "pn-botao", onclick: janelaBusca }, ic("fa-solid fa-magnifying-glass"), "Buscar paciente") : null,
+            el("button", { type: "button", class: "pn-botao", onclick: () => janelaPacientes() }, ic("fa-solid fa-users"), "Pacientes"),
             el("button", { type: "button", class: "pn-botao", onclick: janelaBloqueios }, ic("fa-solid fa-lock"), "Fechar horários"));
 
         areaSemana = el("nav", { class: "pn-semana", "aria-label": "Dias da semana" });
@@ -477,6 +478,7 @@
     let focoAntes = null;
     function abrirJanela(titulo, ...conteudo) {
         focoAntes = document.activeElement;
+        janela.classList.remove("larga");                 // a tela Pacientes pede a janela larga logo depois de abrir
         janelaTitulo.textContent = titulo;
         janelaCorpo.replaceChildren(...conteudo.filter((c) => c != null && c !== false));
         clearTimeout(saidaJanela);
@@ -612,19 +614,170 @@
                 el("span", { class: "pn-hist-info", text: `${nomeTratamento(x.tratamento_id)} · ${nomeDentista(x.dentista_id)}` }),
                 x.observacao ? el("span", { class: "pn-hist-obs" }, ic("fa-regular fa-note-sticky"), x.observacao) : null);
 
-            painelFicha.replaceChildren(resumo,
+            const cadastro = el("div", { class: "pn-cadastro-resumo" }, el("p", { class: "pn-carregando", text: "Carregando cadastro…" }));
+            painelFicha.replaceChildren(resumo, cadastro,
                 anotacoes.length ? el("h3", { class: "pn-sub", text: "Anotações de consultas anteriores" }) : null,
                 anotacoes.length ? el("ul", { class: "pn-hist-anotacoes" }, ...anotacoes.slice(0, 5).map((x) => el("li", null, el("small", { text: dataCurta(x.data) }), x.observacao))) : null,
                 depois.length ? el("h3", { class: "pn-sub", text: "Próximas consultas" }) : null,
                 depois.length ? el("ul", { class: "pn-hist-lista" }, ...depois.map(item)) : null,
                 el("h3", { class: "pn-sub", text: antes.length ? `Consultas anteriores (${antes.length})` : "Consultas anteriores" }),
                 antes.length ? el("ul", { class: "pn-hist-lista" }, ...antes.map(item)) : el("p", { class: "pn-vazio-ficha", text: "Nenhuma consulta anterior." }));
+            preencherCadastroResumo(cadastro, a);
         }).catch((e) => {
             contador.textContent = "";
             painelFicha.replaceChildren(el("p", { class: "pn-erro", text: mensagemErro(e) }));
         });
 
         return [barra, painelConsulta, painelFicha];
+    }
+
+    /* ---------- cadastro de pacientes (botão "Pacientes") ---------- */
+
+    const chaveTel = (t) => soDigitos(t).slice(-10);
+    const dataBR = (s) => { if (!s) return ""; const d = deIso(s); return `${dd(d.getDate())}/${dd(d.getMonth() + 1)}/${d.getFullYear()}`; };
+    const idade = (s) => { if (!s) return null; const n = deIso(s), h = new Date(); let i = h.getFullYear() - n.getFullYear(); if (h < new Date(h.getFullYear(), n.getMonth(), n.getDate())) i--; return i; };
+    const semCadastro = (e) => e && (e.code === "PGRST202" || e.code === "42P01" || e.code === "PGRST205" || /could not find|does not exist/i.test(e.message || ""));
+
+    async function lerCadastro(chave) {
+        const { data, error } = await db.from("pacientes").select("chave, nome, telefone, nascimento, email, saude, medicamentos, observacoes, atualizado_em, atualizado_por").eq("chave", chave).maybeSingle();
+        if (error) throw error;
+        return data;
+    }
+
+    // dentro da aba "Ficha do paciente" da consulta: mostra o que está no cadastro e leva à ficha completa
+    async function preencherCadastroResumo(caixa, a) {
+        const chave = chaveTel(a.paciente_telefone);
+        const abrir = el("button", { type: "button", class: "pn-botao pn-largo", onclick: () => janelaFichaPaciente(chave, { nome: a.paciente_nome, telefone: a.paciente_telefone }, () => janelaDetalhe(a)) },
+            ic("fa-regular fa-pen-to-square"), "Abrir e editar a ficha completa");
+        try {
+            const c = await lerCadastro(chave);
+            const linhas = c ? [
+                c.nascimento ? ["Nascimento", `${dataBR(c.nascimento)} (${idade(c.nascimento)} anos)`] : null,
+                c.saude ? ["Saúde / alergias", c.saude] : null,
+                c.medicamentos ? ["Medicamentos", c.medicamentos] : null,
+                c.observacoes ? ["Observações", c.observacoes] : null
+            ].filter(Boolean) : [];
+            caixa.replaceChildren(
+                el("h3", { class: "pn-sub", text: "Cadastro do paciente" }),
+                linhas.length ? el("dl", { class: "pn-ficha pn-cadastro-dl" }, ...linhas.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })]))
+                    : el("p", { class: "pn-vazio-ficha", text: c ? "Cadastro sem informações extras ainda." : "Este paciente ainda não tem cadastro preenchido." }),
+                abrir);
+        } catch (e) {
+            caixa.replaceChildren(semCadastro(e) ? el("p", { class: "pn-vazio-ficha", text: "O cadastro de pacientes ainda não foi ligado no banco (SQL 05)." }) : el("p", { class: "pn-erro", text: mensagemErro(e) }));
+        }
+    }
+
+    function janelaPacientes(buscaInicial = "") {
+        const busca = el("input", { type: "search", placeholder: "Buscar por nome ou telefone…", autocomplete: "off", "aria-label": "Buscar paciente" });
+        busca.value = buscaInicial;
+        const info = el("p", { class: "pn-pac-info" });
+        const lista = el("div", { class: "pn-pac-lista" }, el("p", { class: "pn-carregando", text: "Carregando pacientes…" }));
+        let pedido = 0, espera = null;
+
+        async function carregarLista() {
+            const meu = ++pedido;
+            const { data, error } = await db.rpc("lista_pacientes", { p_busca: busca.value.trim() || null });
+            if (meu !== pedido) return;
+            if (error) {
+                lista.replaceChildren(el("p", { class: "pn-erro", text: semCadastro(error) ? "Falta ligar o cadastro de pacientes no banco: rode o arquivo supabase/05-cadastro-pacientes.sql no Supabase." : mensagemErro(error) }));
+                return;
+            }
+            info.textContent = data.length ? `${data.length} paciente${data.length > 1 ? "s" : ""}${busca.value.trim() ? " encontrado" + (data.length > 1 ? "s" : "") : ""}` : "";
+            lista.replaceChildren(...(data.length ? data.map((p) => el("button", { type: "button", class: "pn-pac", onclick: () => janelaFichaPaciente(p.chave, p, () => janelaPacientes(busca.value)) },
+                el("span", { class: "pn-pac-avatar", "aria-hidden": "true", text: p.nome.trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase() }),
+                el("span", { class: "pn-pac-texto" },
+                    el("strong", { text: p.nome }),
+                    el("small", null, ic("fa-brands fa-whatsapp"), " ", p.telefone)),
+                el("span", { class: "pn-pac-dados" },
+                    el("span", { class: "pn-pac-vezes" + (p.atendidas ? "" : " primeira"), text: p.atendidas ? `${p.atendidas} ${p.atendidas > 1 ? "consultas" : "consulta"}` : "Ainda não veio" }),
+                    p.proxima ? el("small", null, ic("fa-regular fa-calendar"), ` Próxima: ${dataBR(p.proxima)}`)
+                        : p.ultima ? el("small", null, `Última: ${dataBR(p.ultima)}`) : null),
+                p.tem_ficha ? el("i", { class: "fa-solid fa-file-medical pn-pac-ficha", title: "Tem cadastro preenchido", "aria-label": "Tem cadastro preenchido" }) : null))
+                : [el("p", { class: "pn-vazio-ficha", text: busca.value.trim() ? "Nenhum paciente encontrado com essa busca." : "Nenhum paciente ainda." })]));
+        }
+        busca.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(carregarLista, 250); });
+
+        abrirJanela("Pacientes", el("div", { class: "pn-pac-busca" }, ic("fa-solid fa-magnifying-glass"), busca), info, lista);
+        janela.classList.add("larga");
+        busca.focus();
+        carregarLista();
+    }
+
+    function janelaFichaPaciente(chave, base, voltar) {
+        const voltarBotao = voltar ? el("button", { type: "button", class: "pn-botao pn-voltar", onclick: voltar }, ic("fa-solid fa-arrow-left"), "Voltar") : null;
+        const corpo = el("div", { class: "pn-ficha-completa" }, el("p", { class: "pn-carregando", text: "Carregando ficha…" }));
+        abrirJanela(base.nome || "Paciente", voltarBotao, corpo);
+        janela.classList.add("larga");
+
+        Promise.all([lerCadastro(chave).catch((e) => { if (semCadastro(e)) return { faltaSql: true }; throw e; }), db.rpc("historico_por_chave", { p_chave: chave })]).then(([c, h]) => {
+            if (c && c.faltaSql) { corpo.replaceChildren(el("p", { class: "pn-erro", text: "Falta ligar o cadastro de pacientes no banco: rode o arquivo supabase/05-cadastro-pacientes.sql no Supabase." })); return; }
+            const hist = h.error ? [] : (h.data || []);
+            const cad = c || {};
+            const campoTexto = (rotulo, valor, attrs) => { const i = el(attrs && attrs.rows ? "textarea" : "input", { ...attrs }); i.value = valor || ""; return [campo(rotulo, i), i]; };
+            const [cNome, iNome] = campoTexto("Nome completo", cad.nome || base.nome, { type: "text", maxlength: "80", required: true });
+            const [cNasc, iNasc] = campoTexto("Data de nascimento", cad.nascimento, { type: "date" });
+            const [cEmail, iEmail] = campoTexto("E-mail", cad.email, { type: "email", maxlength: "120" });
+            const [cSaude, iSaude] = campoTexto("Saúde e alergias", cad.saude, { rows: "3", maxlength: "1000", placeholder: "Ex.: alergia a penicilina, hipertenso, diabético, gestante…" });
+            const [cMed, iMed] = campoTexto("Medicamentos em uso", cad.medicamentos, { rows: "2", maxlength: "1000", placeholder: "Ex.: losartana 50 mg, AAS…" });
+            const [cObs, iObs] = campoTexto("Observações gerais", cad.observacoes, { rows: "4", maxlength: "3000", placeholder: "Ex.: tem medo de agulha, prefere manhã, plano de tratamento…" });
+            const telefone = cad.telefone || base.telefone;
+            const erro = el("p", { class: "pn-erro", role: "alert" });
+            const salvar = el("button", { type: "submit", class: "pn-botao pn-botao-ouro pn-largo" }, ic("fa-regular fa-floppy-disk"), "Salvar ficha");
+            const quando = el("p", { class: "pn-pac-info", text: cad.atualizado_em ? `Última alteração: ${new Date(cad.atualizado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${cad.atualizado_por ? " · " + cad.atualizado_por : ""}` : "Ficha ainda não salva." });
+            const form = el("form", { class: "pn-form pn-form-ficha" },
+                el("div", { class: "pn-ficha-linha" }, cNome, cNasc),
+                el("div", { class: "pn-ficha-linha" },
+                    campo("WhatsApp / telefone", el("a", { class: "pn-ficha-tel", href: linkWhats(telefone), target: "_blank", rel: "noopener" }, ic("fa-brands fa-whatsapp"), " ", telefone)),
+                    cEmail),
+                cSaude, cMed, cObs, erro, salvar, quando);
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                erro.textContent = "";
+                if (iNome.value.trim().length < 2) { erro.textContent = "Digite o nome do paciente."; iNome.focus(); return; }
+                salvar.disabled = true;
+                const { error } = await db.from("pacientes").upsert({
+                    chave, telefone, nome: iNome.value.trim().replace(/\s+/g, " "), nascimento: iNasc.value || null,
+                    email: iEmail.value.trim() || null, saude: iSaude.value.trim() || null,
+                    medicamentos: iMed.value.trim() || null, observacoes: iObs.value.trim() || null
+                }, { onConflict: "chave" });
+                salvar.disabled = false;
+                if (error) { erro.textContent = mensagemErro(error); return; }
+                janelaTitulo.textContent = iNome.value.trim();
+                quando.textContent = `Salvo agora · ${new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}`;
+                avisar("Ficha salva.");
+            });
+
+            const hj = iso(hoje());
+            const veio = hist.filter((x) => x.status === "atendido").length;
+            const faltas = hist.filter((x) => x.status === "faltou").length;
+            const item = (x) => el("li", { class: `pn-hist st-${x.status}` },
+                el("div", { class: "pn-hist-topo" },
+                    el("strong", { text: `${dataBR(x.data)} · ${horaTexto(x.horario)}` }),
+                    el("span", { class: `pn-status st-${x.status}` }, ic(STATUS[x.status].icone), STATUS[x.status].nome)),
+                el("span", { class: "pn-hist-info", text: `${nomeTratamento(x.tratamento_id)} · ${nomeDentista(x.dentista_id)}` }),
+                x.observacao ? el("span", { class: "pn-hist-obs" }, ic("fa-regular fa-note-sticky"), x.observacao) : null);
+            const futuras = hist.filter((x) => x.data >= hj && x.status !== "cancelado").reverse();
+            const passadas = hist.filter((x) => !(x.data >= hj && x.status !== "cancelado"));
+            const lado = el("aside", { class: "pn-ficha-historico" },
+                el("div", { class: "pn-resumo-ficha" + (veio ? "" : " primeira") },
+                    el("strong", { text: veio ? `Veio ${veio} ${veio > 1 ? "vezes" : "vez"}` : "Ainda não veio" }),
+                    el("span", { text: `${hist.length} consulta${hist.length === 1 ? "" : "s"} no total` }),
+                    faltas ? el("span", { class: "pn-resumo-faltas" }, ic("fa-solid fa-user-xmark"), ` ${faltas} falta${faltas > 1 ? "s" : ""}`) : null),
+                futuras.length ? el("h3", { class: "pn-sub", text: "Próximas consultas" }) : null,
+                futuras.length ? el("ul", { class: "pn-hist-lista" }, ...futuras.map(item)) : null,
+                el("h3", { class: "pn-sub", text: "Histórico de consultas" }),
+                passadas.length ? el("ul", { class: "pn-hist-lista" }, ...passadas.map(item)) : el("p", { class: "pn-vazio-ficha", text: "Nenhuma consulta anterior." }),
+                MODO === "recepcao" ? el("button", { type: "button", class: "pn-botao pn-largo", onclick: () => janelaNovoComPaciente(iNome.value.trim() || base.nome, telefone) }, ic("fa-solid fa-plus"), "Marcar nova consulta") : null);
+            corpo.replaceChildren(form, lado);
+        }).catch((e) => corpo.replaceChildren(el("p", { class: "pn-erro", text: mensagemErro(e) })));
+    }
+
+    // abre "Nova consulta" já com nome e telefone do paciente
+    function janelaNovoComPaciente(nome, telefone) {
+        janelaNovo();
+        const campos = janelaCorpo.querySelectorAll("input[type=text], input[type=tel]");
+        if (campos[0]) campos[0].value = nome || "";
+        if (campos[1]) campos[1].value = telefone || "";
     }
 
     /* horários livres de um dentista num dia (para nova consulta e remarcar) */

@@ -513,3 +513,39 @@ body:has(.pn-demo-faixa) .pn-topo { top: 33px; }
 .pn-hist-anotacoes li { padding: 8px 12px; border-radius: 10px; background: rgba(224, 179, 65, 0.08); border: 1px solid rgba(224, 179, 65, 0.25); font-size: 14px; color: var(--claro); }
 .pn-hist-anotacoes small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--ouro-texto); }
 .pn-vazio-ficha { color: var(--apagado); font-size: 14px; }
+
+/* =========================================================
+   PACIENTES: lista com busca e ficha editável (janela larga)
+   ========================================================= */
+.pn-janela.larga .pn-janela-caixa { width: min(1040px, 100%); max-height: 94vh; }
+.pn-pac-busca { position: relative; }
+.pn-pac-busca i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--ouro-texto); }
+.pn-pac-busca input { width: 100%; padding: 14px 16px 14px 44px; border-radius: 999px; font-size: 16px; }
+.pn-pac-info { font-size: 13px; color: var(--apagado); }
+.pn-pac-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.pn-pac { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 12px 14px; text-align: left;
+    border-radius: 14px; border: 1px solid var(--linha); background: var(--sup-2); color: var(--claro); }
+.pn-pac:hover { border-color: rgba(224, 179, 65, 0.6); background: var(--sup-3); }
+.pn-pac-avatar { grid-row: span 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #F4D27A, #C9962E); color: var(--marinho); font-weight: 800; font-size: 14px; }
+.pn-pac-texto { display: grid; min-width: 0; }
+.pn-pac-texto strong { font-size: 15px; overflow-wrap: anywhere; padding-right: 22px; }
+.pn-pac-texto small { font-size: 12.5px; color: var(--apagado); }
+.pn-pac-dados { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pn-pac-dados small { font-size: 12px; color: var(--apagado); }
+.pn-pac-vezes { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: rgba(141, 184, 245, 0.18); color: var(--st-confirmado); }
+.pn-pac-vezes.primeira { background: rgba(169, 177, 189, 0.15); color: var(--st-cancelado); }
+.pn-pac-ficha { position: absolute; top: 12px; right: 12px; color: var(--ouro-claro); font-size: 14px; }
+
+.pn-voltar { justify-self: start; }
+.pn-ficha-completa { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.pn-ficha-completa > .pn-carregando, .pn-ficha-completa > .pn-erro { grid-column: 1 / -1; }
+.pn-form-ficha { display: grid; gap: 12px; }
+.pn-ficha-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pn-ficha-tel { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ouro-claro); font-weight: 700; text-decoration: none; }
+.pn-ficha-historico { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: rgba(4, 19, 46, 0.45); border: 1px solid var(--linha); }
+.pn-cadastro-resumo { display: grid; gap: 10px; }
+.pn-cadastro-dl dd { white-space: pre-line; font-weight: 500; }
+@media (max-width: 760px) {
+    .pn-ficha-completa, .pn-ficha-linha { grid-template-columns: 1fr; }
+}
