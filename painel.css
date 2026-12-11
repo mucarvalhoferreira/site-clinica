@@ -207,3 +207,88 @@ button { cursor: pointer; }
     .pn-linha { grid-template-columns: 44px 1fr; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .pn-aviso { animation: none; } }
+
+/* =========================================================
+   TEMA ESCURO (recepção e dentista) — pedido do usuário em 10/12/2026
+   Fundo azul-marinho escuro, cartões um tom acima, texto marfim e detalhes em dourado.
+   ========================================================= */
+:root {
+    --fundo: #04132E; --sup: #0B2550; --sup-2: #10305F; --sup-3: #163A70;
+    --claro: #F5F0E6; --apagado: rgba(245, 240, 230, 0.62); --fraco: rgba(245, 240, 230, 0.38);
+    --linha: rgba(245, 240, 230, 0.12);
+    --ouro-texto: #E8C25E;
+    --st-marcado: #F4C152; --st-marcado-fundo: rgba(244, 193, 82, 0.15);
+    --st-confirmado: #8DB8F5; --st-confirmado-fundo: rgba(110, 160, 240, 0.17);
+    --st-atendido: #6FCF97; --st-atendido-fundo: rgba(111, 207, 151, 0.15);
+    --st-faltou: #FF8A80; --st-faltou-fundo: rgba(255, 138, 128, 0.15);
+    --st-cancelado: #A9B1BD; --st-cancelado-fundo: rgba(169, 177, 189, 0.14);
+    color-scheme: dark;
+}
+body { background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo) 55%) fixed, var(--fundo); color: var(--claro); }
+.pn-carregando, .pn-texto, .pn-login-ajuda { color: var(--apagado); }
+
+/* botões e campos */
+.pn-botao { background: var(--sup-2); border-color: var(--linha); color: var(--claro); }
+.pn-botao.atual { background: var(--sup-3); }
+.pn-botao-ouro { background: linear-gradient(135deg, #F4D27A, #E0B341 60%, #C9962E); color: var(--marinho); border-color: transparent; }
+.pn-botao-whats { background: #1FA855; color: #fff; }
+.pn-seta, .pn-data { background: var(--sup-2); color: var(--claro); border-color: var(--linha); }
+.pn-login-form input, .pn-campo input, .pn-campo select, .pn-campo textarea, .pn-janela textarea {
+    background: var(--fundo); color: var(--claro); border-color: rgba(245, 240, 230, 0.2);
+}
+.pn-campo select option { background: var(--sup); color: var(--claro); }
+::placeholder { color: var(--fraco); }
+
+/* login */
+.pn-login-caixa { background: var(--sup); border: 1px solid rgba(224, 179, 65, 0.25); }
+.pn-login h1, .pn-login-form label { color: var(--claro); }
+
+/* topo */
+.pn-topo { background: linear-gradient(120deg, #0b2a5c, #071d44 55%, var(--fundo)); border-bottom: 1px solid rgba(224, 179, 65, 0.22); }
+
+/* dia, semana e filtros */
+.pn-dia-titulo { color: var(--claro); }
+.pn-semana-dia { background: var(--sup); border-color: var(--linha); color: var(--claro); }
+.pn-semana-dia small { color: var(--apagado); }
+.pn-semana-n { color: var(--fraco); }
+.pn-semana-dia.hoje small { color: var(--ouro-texto); }
+.pn-semana-dia.ativo { background: linear-gradient(135deg, #F4D27A, #E0B341); border-color: transparent; color: var(--marinho); }
+.pn-semana-dia.ativo small, .pn-semana-dia.ativo .pn-semana-n { color: var(--marinho); }
+.pn-filtros { background: var(--sup); }
+.pn-filtro { color: var(--apagado); }
+.pn-filtro.ativo { background: var(--sup-3); color: var(--claro); box-shadow: none; }
+.pn-chip { background: var(--sup); border-color: var(--linha); color: var(--claro); }
+
+/* agenda */
+.pn-coluna { background: var(--sup); border-color: var(--linha); }
+.pn-coluna-titulo { color: var(--claro); }
+.pn-linha { border-bottom-color: rgba(245, 240, 230, 0.07); }
+.pn-hora { color: var(--ouro-claro); }
+.pn-linha.passou .pn-hora { color: var(--fraco); }
+.pn-vazio { color: var(--fraco); }
+.pn-livre { border-color: rgba(245, 240, 230, 0.18); color: var(--apagado); }
+.pn-livre:hover { border-color: var(--ouro); color: var(--ouro-claro); background: rgba(224, 179, 65, 0.1); }
+.pn-almoco { background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(245, 240, 230, 0.04) 8px 16px); }
+.pn-fechado { color: var(--apagado); }
+.pn-cartao { background: var(--sup-2); border-color: var(--linha); color: var(--claro); }
+.pn-cartao:hover { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7); }
+.pn-cartao.st-marcado { background: #1A3360; }
+.pn-cartao.st-atendido { background: #0F3550; }
+.pn-cartao.st-faltou { background: #2A2A4E; }
+.pn-cartao-info, .pn-cartao-obs { color: var(--apagado); }
+.pn-canceladas summary { color: var(--apagado); }
+
+/* janelas */
+.pn-janela { background: rgba(1, 8, 22, 0.78); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pn-janela-caixa { background: var(--sup); border: 1px solid rgba(224, 179, 65, 0.2); color: var(--claro); }
+.pn-janela-caixa > h2, .pn-campo > span { color: var(--claro); }
+.pn-janela-fechar { background: rgba(245, 240, 230, 0.1); color: var(--claro); }
+.pn-janela-fechar:hover { color: var(--marinho); }
+.pn-ficha, .pn-resultado, .pn-bloqueio { background: var(--sup-2); border-color: var(--linha); }
+.pn-ficha a { color: var(--ouro-claro); }
+.pn-campo small, .pn-resultado span, .pn-bloqueio span, .pn-encaixe summary { color: var(--apagado); }
+.pn-check input { accent-color: var(--ouro); }
+
+/* avisos */
+.pn-aviso { background: var(--sup-3); border: 1px solid var(--linha); }
+.pn-aviso-erro { background: #8E1F19; }
