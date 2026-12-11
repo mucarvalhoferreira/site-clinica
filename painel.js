@@ -432,7 +432,7 @@
                 if (aqui.length) conteudo = aqui.map(cartao);
                 else if (bloq) conteudo = el("div", { class: "pn-vazio pn-bloqueado" }, ic("fa-solid fa-lock"), " ", bloq.motivo || "Fechado");
                 else if (almoco) conteudo = el("div", { class: "pn-vazio pn-almoco" }, "Almoço");
-                else if (MODO === "recepcao" && !passou) conteudo = el("button", { type: "button", class: "pn-vazio pn-livre", onclick: () => janelaNovo({ dentista: dent.id, data: est.dia, horario: h }) }, ic("fa-solid fa-plus"), " Livre");
+                else if (!passou) conteudo = el("button", { type: "button", class: "pn-vazio pn-livre", onclick: () => janelaNovo({ dentista: dent.id, data: est.dia, horario: h }) }, ic("fa-solid fa-plus"), " Livre");
                 else conteudo = el("div", { class: "pn-vazio" }, passou ? "" : "Livre");
                 const linha = el("div", { class: "pn-linha" + (passou ? " passou" : "") }, el("span", { class: "pn-hora", text: horaTexto(h) }), el("div", { class: "pn-celula" }, conteudo));
                 linha.dataset.min = m;
@@ -628,7 +628,7 @@
             tel.value = d.length <= 2 ? (d ? `(${d}` : "") : d.length <= 7 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : `(${d.slice(0, 2)}) ${d.slice(2, d.length === 11 ? 7 : 6)}-${d.slice(d.length === 11 ? 7 : 6)}`;
         });
         const obs = el("textarea", { rows: "2", maxlength: "300" });
-        const sel = seletorHorario({ dentistas: est.dentistas.filter((d) => d.ativo).map((d) => d.id), dentista: pre.dentista || (est.filtro !== "todos" ? est.filtro : null), data: pre.data || est.dia, horario: pre.horario });
+        const sel = seletorHorario({ dentistas: MODO === "dentista" ? [est.perfil.dentista_id] : est.dentistas.filter((d) => d.ativo).map((d) => d.id), dentista: pre.dentista || (est.filtro !== "todos" ? est.filtro : null), data: pre.data || est.dia, horario: pre.horario });
         const encherTrat = () => {
             const lista = est.tratamentos.filter((t) => t.dentistas.includes(sel.selDent.value));
             const antes = selTrat.value;
