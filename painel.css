@@ -369,3 +369,12 @@ body { background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo)
 .pn-cal-dia small { position: static; transform: none; height: 13px; min-width: 18px; }
 .pn-cal-dia.hoje::after { content: none; }
 .pn-cal-dia.hoje:not(.escolhido) { border-color: rgba(224, 179, 65, 0.8); color: var(--ouro-claro); }
+
+/* =========================================================
+   FONTE BUTLER nos títulos dos painéis (a mesma dos títulos do site)
+   Licença em fontes/butler/Butler-EULA-v2-00.pdf
+   ========================================================= */
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Rmn.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Med.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-SBd.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+:root { --titulo: "Butler", "Playfair Display", Georgia, serif; }
