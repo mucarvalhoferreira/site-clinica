@@ -470,3 +470,10 @@ body::before {
     background: linear-gradient(90deg, #C9962E, #E0B341, #C9962E); color: #0A2A5E; }
 .pn-demo-faixa a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 body:has(.pn-demo-faixa) .pn-topo { top: 33px; }
+
+/* cartão enxuto: só nome e serviço (a cor da faixa da esquerda mostra a situação) */
+.pn-cartao { gap: 2px; }
+.pn-cartao-nome { font-size: 15px; line-height: 1.25; color: var(--claro); overflow-wrap: anywhere; }
+.pn-cartao-servico { font-size: 13px; color: var(--apagado); }
+.pn-cartao-servico i { margin-right: 6px; color: var(--ouro-texto); }
+.pn-cartao.st-cancelado .pn-cartao-nome { text-decoration: line-through; }

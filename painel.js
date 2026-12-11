@@ -464,15 +464,12 @@
     function cartao(a) {
         const st = STATUS[a.status];
         const novo = a.origem === "site" && Date.now() - new Date(a.criado_em).getTime() < 24 * 3600 * 1000;
-        return el("button", { type: "button", class: `pn-cartao st-${a.status}`, onclick: () => janelaDetalhe(a) },
-            el("span", { class: "pn-cartao-topo" },
-                el("strong", { text: a.paciente_nome }),
-                el("span", { class: `pn-status st-${a.status}` }, ic(st.icone), st.nome)),
-            el("span", { class: "pn-cartao-info" },
-                el("span", null, ic("fa-solid fa-tooth"), nomeTratamento(a.tratamento_id)),
-                el("span", null, ic("fa-brands fa-whatsapp"), a.paciente_telefone),
-                a.origem === "site" ? el("span", { class: "pn-origem" + (novo ? " novo" : "") }, ic("fa-solid fa-globe"), novo ? "Novo pelo site" : "Pelo site") : null),
-            a.observacao ? el("span", { class: "pn-cartao-obs" }, ic("fa-regular fa-note-sticky"), a.observacao) : null);
+        // cartão enxuto: só o nome e o serviço. A situação aparece pela cor da faixa da esquerda
+        // (e no texto para leitores de tela); telefone, origem e anotação ficam na ficha, ao clicar.
+        return el("button", { type: "button", class: `pn-cartao st-${a.status}` + (novo ? " novo-site" : ""), onclick: () => janelaDetalhe(a),
+            "aria-label": `${a.paciente_nome}, ${nomeTratamento(a.tratamento_id)}, ${st.nome}`, title: st.nome },
+            el("strong", { class: "pn-cartao-nome", text: a.paciente_nome }),
+            el("span", { class: "pn-cartao-servico" }, ic("fa-solid fa-tooth"), nomeTratamento(a.tratamento_id)));
     }
 
     /* ---------- janelas ---------- */
