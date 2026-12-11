@@ -19,7 +19,12 @@
     const avisos = document.getElementById("pn-avisos");
 
     if (!window.supabase) { app.textContent = "Não foi possível carregar o painel. Confira a internet e recarregue a página."; return; }
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // Cada painel guarda o próprio login (chave separada no navegador): entrar na recepção não derruba
+    // o painel do dentista aberto em outra aba, e vice-versa. O login fica salvo até alguém clicar em "Sair".
+    const CHAVE_LOGIN = (papel) => `imperial-painel-${papel}`;
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { storageKey: CHAVE_LOGIN(MODO), persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    });
 
     /* ---------- utilidades ---------- */
 
@@ -139,7 +144,7 @@
 
     async function sair() {
         est.perfil = null;
-        await db.auth.signOut();
+        await db.auth.signOut({ scope: "local" });       // sai só deste painel, sem derrubar o outro
         telaLogin();
     }
 
@@ -152,17 +157,23 @@
         const { data: perfil, error } = await db.from("usuarios").select("nome, papel, dentista_id").eq("id", session.user.id).maybeSingle();
         if (error) { telaLogin(mensagemErro(error)); return; }
         if (!perfil) {
-            await db.auth.signOut();
+            await db.auth.signOut({ scope: "local" });
             telaLogin("Sua conta ainda não foi liberada para o painel. Fale com o responsável pelo sistema.");
             return;
         }
         if (perfil.papel !== MODO) {
+            // Entrou pelo painel do outro tipo de conta: leva o login direto para o painel certo, sem tela no meio.
             const certo = perfil.papel === "recepcao" ? "recepcao.html" : "dentista.html";
-            app.replaceChildren(el("main", { class: "pn-login" }, el("div", { class: "pn-login-caixa" },
-                el("h1", { text: "Painel errado" }),
-                el("p", { text: perfil.papel === "recepcao" ? "Sua conta é da recepção." : "Sua conta é de dentista." }),
-                el("a", { class: "pn-botao pn-botao-ouro pn-largo", href: certo }, "Abrir o meu painel"),
-                el("button", { type: "button", class: "pn-botao pn-largo", onclick: sair }, "Sair"))));
+            const salvo = localStorage.getItem(CHAVE_LOGIN(MODO));
+            if (salvo && (perfil.papel === "recepcao" || perfil.papel === "dentista")) {
+                pararAtualizacao();
+                localStorage.setItem(CHAVE_LOGIN(perfil.papel), salvo);
+                localStorage.removeItem(CHAVE_LOGIN(MODO));   // este painel volta a ficar livre para a conta certa dele
+                location.replace(certo);
+                return;
+            }
+            await db.auth.signOut({ scope: "local" });
+            telaLogin("Esta conta não tem acesso a este painel.");
             return;
         }
         est.perfil = perfil;
