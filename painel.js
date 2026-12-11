@@ -189,7 +189,7 @@
     function montarEstrutura() {
         const quem = MODO === "recepcao" ? "Recepção" : nomeDentista(est.perfil.dentista_id);
         tituloDia = el("h1", { class: "pn-dia-titulo" });
-        campoData = el("input", { type: "date", class: "pn-data", "aria-label": "Escolher dia", onchange: () => { if (campoData.value) irParaDia(deIso(campoData.value)); } });
+        campoData = criarCalendario();
 
         const filtros = MODO === "recepcao" ? el("div", { class: "pn-filtros", role: "group", "aria-label": "Filtrar por dentista" },
             ...[["todos", "Todos"], ...est.dentistas.map((d) => [d.id, d.curto])].map(([id, nome]) =>
@@ -233,6 +233,96 @@
         carregar();
     }
 
+    /* ---------- calendário para escolher o dia (no lugar do calendário padrão do navegador) ---------- */
+
+    const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+    function criarCalendario() {
+        let mesVisto = new Date(est.dia.getFullYear(), est.dia.getMonth(), 1);
+        let contagem = {};          // "AAAA-MM-DD" -> número de consultas no mês visto
+        let pedido = 0;
+
+        const textoBotao = el("span", { class: "pn-cal-texto" });
+        const botao = el("button", { type: "button", class: "pn-cal-botao", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-label": "Escolher dia no calendário" },
+            ic("fa-regular fa-calendar"), textoBotao, ic("fa-solid fa-chevron-down pn-cal-seta"));
+        const tituloMes = el("strong", { class: "pn-cal-mes" });
+        const grade = el("div", { class: "pn-cal-grade", role: "grid" });
+        const caixa = el("div", { class: "pn-cal", role: "dialog", "aria-label": "Calendário", hidden: true },
+            el("div", { class: "pn-cal-topo" },
+                el("button", { type: "button", class: "pn-cal-nav", "aria-label": "Mês anterior", onclick: () => mudarMes(-1) }, ic("fa-solid fa-chevron-left")),
+                tituloMes,
+                el("button", { type: "button", class: "pn-cal-nav", "aria-label": "Próximo mês", onclick: () => mudarMes(1) }, ic("fa-solid fa-chevron-right"))),
+            el("div", { class: "pn-cal-semana", "aria-hidden": "true" }, ...["S", "T", "Q", "Q", "S", "S", "D"].map((l) => el("span", { text: l }))),
+            grade,
+            el("div", { class: "pn-cal-rodape" },
+                el("button", { type: "button", class: "pn-cal-atalho", onclick: () => escolher(hoje()) }, "Hoje"),
+                el("button", { type: "button", class: "pn-cal-atalho", onclick: () => escolher(somaDias(hoje(), 1)) }, "Amanhã"),
+                el("span", { class: "pn-cal-legenda" }, el("i", { class: "pn-cal-ponto", "aria-hidden": "true" }), "com consultas")));
+        const raiz = el("div", { class: "pn-cal-raiz" }, botao, caixa);
+
+        function escolher(d) { fechar(); irParaDia(d); }
+        function mudarMes(n) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + n, 1); desenharMes(); buscarContagem(); }
+
+        async function buscarContagem() {
+            const ini = iso(mesVisto), fim = iso(new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 0));
+            const meu = ++pedido;
+            let q = db.from("agendamentos").select("data, dentista_id").gte("data", ini).lte("data", fim).neq("status", "cancelado");
+            if (MODO === "dentista") q = q.eq("dentista_id", est.perfil.dentista_id);
+            const { data, error } = await q;
+            if (error || meu !== pedido) return;
+            contagem = {};
+            data.filter((x) => est.filtro === "todos" || x.dentista_id === est.filtro).forEach((x) => { contagem[x.data] = (contagem[x.data] || 0) + 1; });
+            desenharMes();
+        }
+
+        function desenharMes() {
+            tituloMes.textContent = `${MESES[mesVisto.getMonth()]} ${mesVisto.getFullYear()}`;
+            const primeiro = somaDias(mesVisto, -((mesVisto.getDay() + 6) % 7));   // segunda-feira da 1ª semana
+            const hj = iso(hoje()), escolhido = iso(est.dia);
+            grade.replaceChildren(...Array.from({ length: 42 }, (_, i) => {
+                const d = somaDias(primeiro, i), k = iso(d), n = contagem[k] || 0;
+                const fora = d.getMonth() !== mesVisto.getMonth();
+                const classes = ["pn-cal-dia", fora && "fora", !expediente(d) && "fechado", k === hj && "hoje", k === escolhido && "escolhido", n && "tem"].filter(Boolean).join(" ");
+                return el("button", { type: "button", class: classes, "aria-label": `${dataLonga(d)}${n ? `: ${n} consulta${n > 1 ? "s" : ""}` : ""}`, "aria-current": k === escolhido ? "date" : null, onclick: () => escolher(d) },
+                    el("span", { text: String(d.getDate()) }),
+                    n ? el("small", { text: String(n) }) : null);
+            }));
+        }
+
+        function abrir() {
+            mesVisto = new Date(est.dia.getFullYear(), est.dia.getMonth(), 1);
+            caixa.hidden = false; botao.setAttribute("aria-expanded", "true"); raiz.classList.add("aberto");
+            desenharMes(); buscarContagem();
+            (grade.querySelector(".escolhido") || grade.querySelector(".pn-cal-dia")).focus();
+            document.addEventListener("pointerdown", foraDaCaixa, true);
+            document.addEventListener("keydown", teclas, true);
+        }
+        function fechar(devolverFoco) {
+            if (caixa.hidden) return;
+            caixa.hidden = true; botao.setAttribute("aria-expanded", "false"); raiz.classList.remove("aberto");
+            document.removeEventListener("pointerdown", foraDaCaixa, true);
+            document.removeEventListener("keydown", teclas, true);
+            if (devolverFoco) botao.focus();
+        }
+        function foraDaCaixa(e) { if (!raiz.contains(e.target)) fechar(); }
+        function teclas(e) {
+            if (e.key === "Escape") { e.preventDefault(); fechar(true); return; }
+            const dias = [...grade.querySelectorAll(".pn-cal-dia")], i = dias.indexOf(document.activeElement);
+            const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+            if (i < 0 || !passo) return;
+            e.preventDefault();
+            const alvo = dias[i + passo];
+            if (alvo) alvo.focus(); else { mudarMes(passo > 0 ? 1 : -1); grade.querySelector(".pn-cal-dia:not(.fora)").focus(); }
+        }
+        botao.addEventListener("click", () => (caixa.hidden ? abrir() : fechar(true)));
+
+        raiz.atualizar = () => {
+            textoBotao.textContent = `${dd(est.dia.getDate())} ${MESES_CURTOS[est.dia.getMonth()]} ${est.dia.getFullYear()}`;
+            if (!caixa.hidden) desenharMes();
+        };
+        return raiz;
+    }
+
     /* ---------- dados ---------- */
 
     async function carregar() {
@@ -267,7 +357,7 @@
         if (!areaAgenda) return;
         const ehHoje = iso(est.dia) === iso(hoje());
         tituloDia.textContent = (ehHoje ? "Hoje · " : "") + dataLonga(est.dia);
-        campoData.value = iso(est.dia);
+        campoData.atualizar();
 
         // semana
         areaSemana.replaceChildren(...Array.from({ length: 7 }, (_, i) => {

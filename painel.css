@@ -292,3 +292,80 @@ body { background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo)
 /* avisos */
 .pn-aviso { background: var(--sup-3); border: 1px solid var(--linha); }
 .pn-aviso-erro { background: #8E1F19; }
+
+/* =========================================================
+   CALENDÁRIO PARA ESCOLHER O DIA — no estilo do site (marinho, marfim e dourado)
+   ========================================================= */
+.pn-cal-raiz { position: relative; }
+.pn-cal-botao {
+    display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 16px;
+    border-radius: 999px; border: 1px solid rgba(224, 179, 65, 0.45); background: var(--sup-2); color: var(--claro);
+    font-weight: 700; font-size: 14px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+.pn-cal-botao > .fa-calendar { color: var(--ouro-claro); font-size: 15px; }
+.pn-cal-seta { font-size: 11px; opacity: 0.7; transition: transform 0.25s; }
+.pn-cal-botao:hover { border-color: var(--ouro); background: var(--sup-3); }
+.pn-cal-raiz.aberto .pn-cal-botao { border-color: var(--ouro); background: var(--sup-3); }
+.pn-cal-raiz.aberto .pn-cal-seta { transform: rotate(180deg); }
+
+.pn-cal {
+    position: absolute; top: calc(100% + 10px); left: 0; z-index: 40; width: 336px; padding: 18px 18px 14px;
+    border-radius: 22px; border: 1px solid rgba(224, 179, 65, 0.3);
+    background: linear-gradient(170deg, #12356A 0%, #0B2550 45%, #081D42 100%); color: var(--claro);
+    box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.2);
+    animation: pnCalEntra 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pn-cal::before { /* fio dourado no topo, como as linhas da abertura do site */
+    content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #F4D27A, transparent);
+}
+@keyframes pnCalEntra { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+
+.pn-cal-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.pn-cal-mes { font-family: var(--titulo); font-weight: 500; font-size: 21px; text-transform: capitalize; letter-spacing: 0.01em; }
+.pn-cal-nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha); background: transparent; color: var(--claro); font-size: 13px; }
+.pn-cal-nav:hover { border-color: var(--ouro); color: var(--ouro-claro); }
+
+.pn-cal-semana, .pn-cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.pn-cal-semana span { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--ouro-texto); padding-bottom: 6px; }
+
+.pn-cal-dia {
+    position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0;
+    border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--claro);
+    font-weight: 700; font-size: 14.5px; font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.pn-cal-dia > span { line-height: 1; transform: translateY(-1px); }
+.pn-cal-dia:hover { background: rgba(245, 240, 230, 0.08); border-color: rgba(224, 179, 65, 0.4); }
+.pn-cal-dia.fora { color: var(--fraco); font-weight: 500; }
+.pn-cal-dia.fechado:not(.escolhido) { color: rgba(245, 240, 230, 0.3); }
+.pn-cal-dia.hoje { border-color: rgba(224, 179, 65, 0.7); }
+.pn-cal-dia.hoje::after { content: "hoje"; position: absolute; top: 3px; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ouro-claro); }
+.pn-cal-dia.escolhido { background: linear-gradient(135deg, #F4D27A, #E0B341 60%, #C9962E); color: var(--marinho); border-color: transparent; box-shadow: 0 8px 18px -8px rgba(224, 179, 65, 0.8); }
+.pn-cal-dia.escolhido.hoje::after { color: var(--marinho); }
+/* número de consultas do dia: bolinha dourada embaixo */
+.pn-cal-dia small {
+    position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+    min-width: 16px; height: 14px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center;
+    font-size: 9.5px; font-weight: 800; line-height: 1; background: rgba(224, 179, 65, 0.2); color: var(--ouro-claro);
+}
+.pn-cal-dia.escolhido small { background: rgba(10, 42, 94, 0.18); color: var(--marinho); }
+
+.pn-cal-rodape { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha); }
+.pn-cal-atalho { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--sup-2); color: var(--claro); font-weight: 700; font-size: 13px; }
+.pn-cal-atalho:hover { border-color: var(--ouro); color: var(--ouro-claro); }
+.pn-cal-legenda { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--apagado); }
+.pn-cal-ponto { width: 14px; height: 10px; border-radius: 999px; background: rgba(224, 179, 65, 0.35); display: inline-block; }
+
+@media (max-width: 560px) {
+    .pn-cal { position: fixed; left: 12px; right: 12px; top: 120px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pn-cal { animation: none; } }
+/* ajuste: dias mais altos, número e contagem empilhados sem se sobrepor */
+.pn-cal { width: 372px; }
+.pn-cal-dia { aspect-ratio: auto; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.pn-cal-dia > span { transform: none; }
+.pn-cal-dia small { position: static; transform: none; height: 13px; min-width: 18px; }
+.pn-cal-dia.hoje::after { content: none; }
+.pn-cal-dia.hoje:not(.escolhido) { border-color: rgba(224, 179, 65, 0.8); color: var(--ouro-claro); }
