@@ -378,3 +378,55 @@ body { background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo)
 @font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Med.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-SBd.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
 :root { --titulo: "Butler", "Playfair Display", Georgia, serif; }
+
+/* =========================================================
+   TRANSIÇÕES LEVES — nada muda "de estalo" ao clicar
+   ========================================================= */
+/* todos os botões: cor, borda e sombra mudam devagar; ao apertar, afundam um pouquinho */
+.pn-botao, .pn-seta, .pn-filtro, .pn-semana-dia, .pn-sair, .pn-livre, .pn-cartao, .pn-chip, .pn-resultado,
+.pn-janela-fechar, .pn-cal-botao, .pn-cal-nav, .pn-cal-dia, .pn-cal-atalho, .pn-janela button {
+    transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease,
+                opacity 0.28s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pn-botao:active:not(:disabled), .pn-seta:active, .pn-filtro:active, .pn-semana-dia:active, .pn-sair:active,
+.pn-livre:active, .pn-cartao:active, .pn-chip:active, .pn-resultado:active, .pn-janela-fechar:active,
+.pn-cal-botao:active, .pn-cal-nav:active, .pn-cal-dia:active, .pn-cal-atalho:active, .pn-janela button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* agenda: ao trocar de dia, a antiga esmaece enquanto a nova carrega (a nova entra subindo, pelo painel.js) */
+.pn-agenda { transition: opacity 0.2s ease; }
+.pn-agenda.trocando { opacity: 0.45; }
+
+/* janelas (ficha do paciente, nova consulta, buscar, fechar horários): aparecem e somem devagar */
+.pn-janela { opacity: 0; transition: opacity 0.22s ease; }
+.pn-janela.aberta { opacity: 1; }
+.pn-janela .pn-janela-caixa { transform: translateY(14px) scale(0.98); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.pn-janela.aberta .pn-janela-caixa { transform: none; }
+@media (max-width: 640px) {
+    .pn-janela .pn-janela-caixa { transform: translateY(40px); }
+}
+
+/* entrada da tela de login e do painel depois de entrar */
+.pn-login-caixa, .pn-principal { animation: pnSuave 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pnSuave { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pn-janela, .pn-janela .pn-janela-caixa, .pn-agenda { transition: none; }
+    .pn-login-caixa, .pn-principal { animation: none; }
+}
+
+/* =========================================================
+   ROLAGEM MAIS LEVE
+   O fundo com "fixed" obrigava o navegador a repintar a tela toda a cada movimento da rolagem.
+   Agora o degradê fica numa camada própria, presa atrás de tudo, que a placa de vídeo só desloca.
+   ========================================================= */
+body { background: var(--fundo); }
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo) 55%);
+    transform: translateZ(0);
+}
+.pn-topo { transform: translateZ(0); }                 /* topo preso em camada própria */
+.pn-coluna { contain: layout paint; }                  /* cada coluna da agenda se redesenha sozinha */
+.pn-cartao { contain: layout; }

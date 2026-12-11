@@ -195,6 +195,7 @@
             ...[["todos", "Todos"], ...est.dentistas.map((d) => [d.id, d.curto])].map(([id, nome]) =>
                 el("button", { type: "button", class: "pn-filtro" + (est.filtro === id ? " ativo" : ""), "data-filtro": id, onclick: (e) => {
                     est.filtro = id;
+                    est.animar = true;
                     document.querySelectorAll(".pn-filtro").forEach((b) => b.classList.toggle("ativo", b.dataset.filtro === id));
                     desenhar();
                 } }, nome))) : null;
@@ -230,7 +231,19 @@
 
     function irParaDia(d) {
         est.dia = d;
+        est.animar = true;
+        if (areaAgenda) areaAgenda.classList.add("trocando");   // a agenda antiga esmaece enquanto a nova carrega
         carregar();
+    }
+
+    /* ---------- transição leve quando o conteúdo muda por um clique ---------- */
+
+    const SEM_MOVIMENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function suavizar(...alvos) {
+        if (SEM_MOVIMENTO) return;
+        alvos.forEach((a, i) => a && a.animate(
+            [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+            { duration: 320, delay: i * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }));
     }
 
     /* ---------- calendário para escolher o dia (no lugar do calendário padrão do navegador) ---------- */
@@ -341,6 +354,7 @@
         ]);
         if (a.error || b.error || s.error) {
             const e = a.error || b.error || s.error;
+            if (areaAgenda) areaAgenda.classList.remove("trocando");
             if (/JWT|token/i.test(e.message || "")) { telaLogin("Sua sessão expirou. Entre de novo."); return; }
             avisar(mensagemErro(e), "erro");
             return;
@@ -420,6 +434,8 @@
                 canceladas.length ? el("details", { class: "pn-canceladas" }, el("summary", { text: `${canceladas.length} cancelada${canceladas.length > 1 ? "s" : ""}` }), canceladas.map(cartao)) : null);
         }));
         if (clinicaFechada && !colunas.length) areaAgenda.append(el("p", { class: "pn-fechado", text: clinicaFechada.motivo || "Clínica fechada" }));
+        areaAgenda.classList.remove("trocando");
+        if (est.animar) { est.animar = false; suavizar(tituloDia, ...areaAgenda.children); }
     }
 
     function cartao(a) {
@@ -443,14 +459,19 @@
         focoAntes = document.activeElement;
         janelaTitulo.textContent = titulo;
         janelaCorpo.replaceChildren(...conteudo.filter((c) => c != null && c !== false));
+        clearTimeout(saidaJanela);
         janela.hidden = false;
-        requestAnimationFrame(() => janela.classList.add("aberta"));
+        void janela.offsetWidth;                         // garante que a janela parte do estado "apagado" antes de aparecer
+        janela.classList.add("aberta");
         const primeiro = janelaCorpo.querySelector("input, select, textarea, button");
         (primeiro || janela.querySelector(".pn-janela-fechar")).focus();
     }
+    let saidaJanela = null;
     function fecharJanela() {
-        janela.classList.remove("aberta");
-        janela.hidden = true;
+        if (janela.hidden) return;
+        janela.classList.remove("aberta");              // a janela some devagar (ver painel.css) e só depois é escondida
+        clearTimeout(saidaJanela);
+        saidaJanela = setTimeout(() => { if (!janela.classList.contains("aberta")) janela.hidden = true; }, SEM_MOVIMENTO ? 0 : 220);
         if (focoAntes && focoAntes.isConnected) focoAntes.focus();
     }
     janela.querySelector(".pn-janela-fechar").addEventListener("click", fecharJanela);
