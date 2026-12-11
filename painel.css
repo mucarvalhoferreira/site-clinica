@@ -432,35 +432,35 @@ body::before {
 .pn-cartao { contain: layout; }
 
 /* =========================================================
-   AGENDA COMPACTA — mais horários na tela, menos rolagem
+   MAIS HORÁRIOS NA TELA SEM DIMINUIR NADA
+   Usa os espaços vazios: manhã e tarde lado a lado em cada coluna,
+   e título do dia + filtros + resumo na mesma faixa.
    ========================================================= */
-/* topo e cabeçalho do dia mais baixos */
-.pn-topo { padding-top: 8px; padding-bottom: 8px; }
-.pn-marca img { width: 34px; height: 34px; }
-.pn-principal { padding-top: 14px; }
-.pn-dia-titulo { margin-top: 10px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; }
-.pn-semana { margin-top: 10px; gap: 6px; }
-.pn-semana-dia { flex-direction: row; justify-content: center; align-items: baseline; gap: 6px; padding: 6px 4px; border-radius: 12px; }
-.pn-semana-dia strong { font-size: 16px; line-height: 1.2; }
-.pn-semana-n { font-size: 11px; }
-.pn-linha-filtros { margin-top: 10px; }
-.pn-agenda { margin-top: 10px; gap: 14px; }
+.pn-cabeca-dia { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 18px; }
+.pn-cabeca-dia .pn-dia-titulo { margin-top: 0; }
+.pn-cabeca-dia .pn-linha-filtros { margin-top: 0; flex: 0 1 auto; justify-content: flex-end; }
+.pn-cabeca-dia + .pn-semana { margin-top: 14px; }
 
-/* colunas e linhas de horário mais justas */
-.pn-coluna { padding: 10px 12px 6px; border-radius: 16px; }
-.pn-coluna-titulo { padding: 0 2px 8px; font-size: 18px; }
-.pn-linha { grid-template-columns: 46px 1fr; gap: 8px; padding: 2px 0; }
-.pn-hora { padding-top: 6px; font-size: 12.5px; }
-.pn-vazio { min-height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; }
-.pn-fechado { padding: 18px 10px; }
-
-/* cartão do paciente em duas linhas curtas */
-.pn-cartao { gap: 2px; padding: 6px 10px; border-radius: 10px; border-left-width: 3px; }
-.pn-cartao-topo strong { font-size: 14px; }
-.pn-cartao .pn-status { padding-top: 2px; padding-bottom: 2px; font-size: 11px; }
-.pn-cartao-info { gap: 2px 12px; font-size: 12px; }
-.pn-cartao-obs { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-@media (max-width: 640px) {
-    .pn-semana-dia { flex-direction: column; align-items: center; gap: 0; }
+.pn-coluna { container-type: inline-size; }
+.pn-periodos { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+.pn-periodo { min-width: 0; }
+.pn-periodo-titulo {
+    display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; padding: 0 4px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ouro-texto);
 }
+.pn-periodo .pn-linha:last-child { border-bottom: 0; }
+/* uma linha fina dourada separando manhã e tarde quando estão lado a lado */
+@container (min-width: 560px) {
+    .pn-periodos { grid-template-columns: 1fr 1fr; }
+    .pn-periodos .pn-periodo + .pn-periodo { border-left: 1px solid var(--linha); padding-left: 18px; }
+}
+/* o cartão cabe na sua metade (manhã ou tarde): nome longo vira "…", a situação nunca é cortada */
+.pn-linha { grid-template-columns: 56px minmax(0, 1fr); }
+.pn-cartao { min-width: 0; overflow: hidden; }
+.pn-cartao-topo { min-width: 0; }
+.pn-cartao-topo strong { min-width: 0; }
+.pn-cartao-topo .pn-status { flex-shrink: 0; }
+.pn-cartao-info > span { white-space: nowrap; }
+/* nome sempre inteiro: se não couber ao lado da situação, a situação desce para baixo do nome */
+.pn-cartao-topo { flex-wrap: wrap; row-gap: 4px; }
+.pn-cartao-topo strong { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }

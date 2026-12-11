@@ -234,9 +234,9 @@
                         el("button", { type: "button", class: "pn-seta", "aria-label": "Próximo dia", onclick: () => irParaDia(somaDias(est.dia, 1)) }, ic("fa-solid fa-chevron-right")),
                         campoData),
                     acoes),
-                tituloDia,
+                // título do dia, filtros e resumo dividem a mesma faixa (antes cada um tinha a sua linha)
+                el("div", { class: "pn-cabeca-dia" }, tituloDia, el("div", { class: "pn-linha-filtros" }, filtros, areaResumo)),
                 areaSemana,
-                el("div", { class: "pn-linha-filtros" }, filtros, areaResumo),
                 areaAgenda));
     }
 
@@ -434,14 +434,24 @@
                 else if (almoco) conteudo = el("div", { class: "pn-vazio pn-almoco" }, "Almoço");
                 else if (MODO === "recepcao" && !passou) conteudo = el("button", { type: "button", class: "pn-vazio pn-livre", onclick: () => janelaNovo({ dentista: dent.id, data: est.dia, horario: h }) }, ic("fa-solid fa-plus"), " Livre");
                 else conteudo = el("div", { class: "pn-vazio" }, passou ? "" : "Livre");
-                return el("div", { class: "pn-linha" + (passou ? " passou" : "") }, el("span", { class: "pn-hora", text: horaTexto(h) }), el("div", { class: "pn-celula" }, conteudo));
+                const linha = el("div", { class: "pn-linha" + (passou ? " passou" : "") }, el("span", { class: "pn-hora", text: horaTexto(h) }), el("div", { class: "pn-celula" }, conteudo));
+                linha.dataset.min = m;
+                return linha;
             });
+            // manhã (até o almoço) e tarde lado a lado, para aproveitar a largura e rolar menos
+            const CORTE = 780;   // 13h
+            const manha = linhas.filter((l) => +l.dataset.min < CORTE), tarde = linhas.filter((l) => +l.dataset.min >= CORTE);
+            const blocoHorarios = manha.length && tarde.length
+                ? el("div", { class: "pn-linhas pn-periodos" },
+                    el("div", { class: "pn-periodo" }, el("h3", { class: "pn-periodo-titulo" }, ic("fa-regular fa-sun"), "Manhã"), manha),
+                    el("div", { class: "pn-periodo" }, el("h3", { class: "pn-periodo-titulo" }, ic("fa-solid fa-cloud-sun"), "Tarde"), tarde))
+                : el("div", { class: "pn-linhas" }, linhas);
 
             return el("section", { class: "pn-coluna", "aria-label": `Agenda de ${dent.curto}` },
                 el("h2", { class: "pn-coluna-titulo" }, dent.curto, el("small", { text: `${ativas.length} consulta${ativas.length === 1 ? "" : "s"}` })),
                 !exp && !ativas.length ? el("p", { class: "pn-fechado", text: "Clínica fechada neste dia." }) :
                 fechadoInteiro && !ativas.length ? el("p", { class: "pn-fechado" }, ic("fa-solid fa-lock"), " ", fechadoInteiro.motivo || "Dia fechado") :
-                el("div", { class: "pn-linhas" }, linhas),
+                blocoHorarios,
                 canceladas.length ? el("details", { class: "pn-canceladas" }, el("summary", { text: `${canceladas.length} cancelada${canceladas.length > 1 ? "s" : ""}` }), canceladas.map(cartao)) : null);
         }));
         if (clinicaFechada && !colunas.length) areaAgenda.append(el("p", { class: "pn-fechado", text: clinicaFechada.motivo || "Clínica fechada" }));
