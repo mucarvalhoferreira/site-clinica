@@ -18,11 +18,13 @@
     const janelaCorpo = janela.querySelector(".pn-janela-corpo");
     const avisos = document.getElementById("pn-avisos");
 
-    if (!window.supabase) { app.textContent = "Não foi possível carregar o painel. Confira a internet e recarregue a página."; return; }
+    // ?demo no endereço: agenda cheia de pacientes fictícios, sem login e sem tocar no banco (js/painel-demo.js)
+    const DEMO = new URLSearchParams(location.search).has("demo") && window.PainelDemo;
+    if (!DEMO && !window.supabase) { app.textContent = "Não foi possível carregar o painel. Confira a internet e recarregue a página."; return; }
     // Cada painel guarda o próprio login (chave separada no navegador): entrar na recepção não derruba
     // o painel do dentista aberto em outra aba, e vice-versa. O login fica salvo até alguém clicar em "Sair".
     const CHAVE_LOGIN = (papel) => `imperial-painel-${papel}`;
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    const db = DEMO ? window.PainelDemo.criar(MODO) : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
         auth: { storageKey: CHAVE_LOGIN(MODO), persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
     });
 

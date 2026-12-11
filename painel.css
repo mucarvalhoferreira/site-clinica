@@ -464,3 +464,9 @@ body::before {
 /* nome sempre inteiro: se não couber ao lado da situação, a situação desce para baixo do nome */
 .pn-cartao-topo { flex-wrap: wrap; row-gap: 4px; }
 .pn-cartao-topo strong { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+/* faixa do modo demonstração (recepcao.html?demo / dentista.html?demo) */
+.pn-demo-faixa { position: sticky; top: 0; z-index: 30; padding: 7px 16px; text-align: center; font-size: 13px; font-weight: 600;
+    background: linear-gradient(90deg, #C9962E, #E0B341, #C9962E); color: #0A2A5E; }
+.pn-demo-faixa a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+body:has(.pn-demo-faixa) .pn-topo { top: 33px; }
