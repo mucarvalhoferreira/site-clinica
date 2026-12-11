@@ -57,7 +57,7 @@ select
          'Sérgio Monteiro','Tatiane Freitas','Vinícius Araújo','Yasmin Carvalho','Maria Aparecida dos Santos',
          'José Carlos Moreira','Beatriz Lopes','Rodrigo Pinto','Camila Ramos','Fernando Batista','Larissa Dias',
          'Gustavo Correia'])[1 + floor(s.r2 * 30)::int],
-  '(17) 90000-' || lpad(s.n::text, 4, '0'),
+  '(17) 90000-' || lpad((1001 + floor(s.r2 * 30)::int * 37)::text, 4, '0'),   -- mesmo paciente = mesmo telefone
   case
     when s.dia < (select d from hoje) then case when s.r3 < 0.85 then 'atendido' else 'faltou' end
     when s.r3 < 0.06 then 'cancelado'

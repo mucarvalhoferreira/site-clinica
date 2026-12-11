@@ -14,6 +14,8 @@
         "Natália Pereira", "Otávio Barbosa", "Patrícia Duarte", "Rafael Teixeira", "Renata Cardoso", "Sérgio Monteiro", "Tatiane Freitas",
         "Vinícius Araújo", "Yasmin Carvalho", "Maria Aparecida dos Santos", "José Carlos Moreira", "Beatriz Lopes", "Rodrigo Pinto",
         "Camila Ramos", "Fernando Batista", "Larissa Dias", "Gustavo Correia"];
+    // cada paciente fictício tem sempre o mesmo telefone, para a ficha mostrar as vindas anteriores
+    const TELEFONES = Object.fromEntries(NOMES.map((n, i) => [n, `(17) 90000-${String(1001 + i * 37).padStart(4, "0")}`]));
     const ANOTACOES = ["Vem com a mãe", "Sensibilidade no dente de trás", "Remarcou por telefone", "Prefere horário cedo", "Primeira consulta", "Trazer exames"];
 
     // mesmos dentistas e tratamentos do banco de verdade (supabase/01-agenda.sql)
@@ -48,13 +50,13 @@
             for (let m = 480; m < fecha; m += 30) {
                 if (s !== 6 && m >= 720 && m < 780) continue;          // almoço
                 if (sorte() > 0.58) continue;                            // ~60% dos horários ocupados
+                const nome = um(NOMES);
                 const passou = d < hoje;
                 const status = passou ? (sorte() < 0.85 ? "atendido" : "faltou")
                     : (sorte() < 0.08 ? "cancelado" : sorte() < 0.55 ? "confirmado" : "marcado");
                 agendamentos.push({
                     id: proximoId++, dentista_id: den, tratamento_id: um(FAZ[den]), data: iso(d),
-                    horario: `${p(Math.floor(m / 60))}:${p(m % 60)}:00`, paciente_nome: um(NOMES),
-                    paciente_telefone: `(17) 9${Math.floor(1000 + sorte() * 8999)}-${Math.floor(1000 + sorte() * 8999)}`,
+                    horario: `${p(Math.floor(m / 60))}:${p(m % 60)}:00`, paciente_nome: nome, paciente_telefone: TELEFONES[nome],
                     status, origem: sorte() < 0.35 ? "site" : "recepcao", observacao: sorte() < 0.18 ? um(ANOTACOES) : null,
                     criado_em: "2026-01-01T12:00:00Z"
                 });
@@ -118,6 +120,15 @@
                     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } })
                 },
                 from: (t) => consulta(t, modo),
+                rpc: async (nome, args) => {
+                    if (nome !== "historico_paciente") return { data: null, error: { message: "função desconhecida" } };
+                    const base = agendamentos.find((x) => x.id === args.p_agendamento);
+                    if (!base) return { data: [], error: null };
+                    const tel = base.paciente_telefone.replace(/\D/g, "");
+                    const lista = agendamentos.filter((x) => x.paciente_telefone.replace(/\D/g, "") === tel).map((x) => ({ ...x }))
+                        .sort((x, y) => (x.data + x.horario < y.data + y.horario ? 1 : -1));
+                    return { data: lista, error: null };
+                },
                 channel: () => ({ on() { return this; }, subscribe() { return this; } }),
                 removeChannel() {}
             };

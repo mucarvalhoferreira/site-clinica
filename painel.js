@@ -537,7 +537,7 @@
             !cancelada ? botaoStatus("faltou", "Faltou", "st-faltou") : null,
             cancelada ? botaoStatus("marcado", "Reativar consulta") : null);
 
-        abrirJanela(a.paciente_nome,
+        const painelConsulta = el("div", { class: "pn-aba-painel", id: "pn-aba-consulta", role: "tabpanel" },
             el("dl", { class: "pn-ficha" },
                 el("dt", { text: "Situação" }), el("dd", null, el("span", { class: `pn-status st-${a.status}` }, ic(STATUS[a.status].icone), STATUS[a.status].nome)),
                 el("dt", { text: "Quando" }), el("dd", { text: `${dataLonga(d)} · ${horaTexto(a.horario)}` }),
@@ -555,6 +555,76 @@
                     if (!confirm(`Cancelar a consulta de ${a.paciente_nome}? O horário volta a ficar livre.`)) return;
                     if (await atualizar(a.id, { status: "cancelado" }, "Consulta cancelada. O horário ficou livre.")) fecharJanela();
                 } }, ic("fa-solid fa-ban"), "Cancelar consulta")) : null);
+        abrirJanela(a.paciente_nome, ...abasDaFicha(a, painelConsulta));
+    }
+
+    /* ---------- aba "Ficha do paciente": todas as consultas da pessoa (mesmo telefone) ---------- */
+
+    async function buscarHistorico(a) {
+        const r = await db.rpc("historico_paciente", { p_agendamento: a.id });
+        if (!r.error) return r.data || [];
+        // sem a função do banco (SQL 04 ainda não rodado): usa o que a conta já pode ver, pelo mesmo telefone
+        const r2 = await db.from("agendamentos").select("id, data, horario, dentista_id, tratamento_id, status, origem, observacao")
+            .eq("paciente_telefone", a.paciente_telefone).order("data", { ascending: false });
+        if (r2.error) throw r2.error;
+        return r2.data || [];
+    }
+
+    function abasDaFicha(a, painelConsulta) {
+        const contador = el("small", { class: "pn-aba-contador" });
+        const painelFicha = el("div", { class: "pn-aba-painel", id: "pn-aba-ficha", role: "tabpanel", hidden: true },
+            el("p", { class: "pn-carregando", text: "Carregando a ficha…" }));
+        const aba = (rotulo, icone, painel, ativa, extra) => el("button", { type: "button", role: "tab", class: "pn-aba" + (ativa ? " ativa" : ""),
+            "aria-selected": ativa ? "true" : "false", "aria-controls": painel.id, onclick: (e) => {
+                barra.querySelectorAll(".pn-aba").forEach((b) => { const sim = b === e.currentTarget; b.classList.toggle("ativa", sim); b.setAttribute("aria-selected", sim ? "true" : "false"); });
+                painelConsulta.hidden = painel !== painelConsulta; painelFicha.hidden = painel !== painelFicha;
+                suavizar(painel);
+            } }, ic(icone), rotulo, extra || null);
+        const barra = el("div", { class: "pn-abas", role: "tablist", "aria-label": "Informações" },
+            aba("Consulta", "fa-regular fa-calendar-check", painelConsulta, true),
+            aba("Ficha do paciente", "fa-regular fa-folder-open", painelFicha, false, contador));
+
+        buscarHistorico(a).then((lista) => {
+            const chave = (x) => `${x.data} ${x.horario.slice(0, 5)}`;
+            const agora = chave(a);
+            const antes = lista.filter((x) => x.id !== a.id && chave(x) < agora);
+            const depois = lista.filter((x) => x.id !== a.id && chave(x) > agora && x.status !== "cancelado").sort((x, y) => (chave(x) > chave(y) ? 1 : -1));
+            const veio = antes.filter((x) => x.status === "atendido");
+            const faltas = antes.filter((x) => x.status === "faltou").length;
+            const vez = veio.length + 1;
+            contador.textContent = veio.length ? `${vez}ª vez` : "1ª vez";
+            contador.classList.toggle("primeira", !veio.length);
+
+            const dataCurta = (s) => { const d = deIso(s); return `${dd(d.getDate())}/${dd(d.getMonth() + 1)}/${d.getFullYear()}`; };
+            const ultima = veio[0];
+            const resumo = el("div", { class: "pn-resumo-ficha" + (veio.length ? "" : " primeira") },
+                el("strong", { text: veio.length ? `${vez}ª consulta na clínica` : "Primeira vez na clínica" }),
+                el("span", { text: veio.length
+                    ? `Já veio ${veio.length} ${veio.length === 1 ? "vez" : "vezes"} · última em ${dataCurta(ultima.data)} com ${nomeDentista(ultima.dentista_id)} (${nomeTratamento(ultima.tratamento_id)})`
+                    : antes.length ? "Ainda não compareceu a nenhuma consulta anterior." : "Não há consultas anteriores com este telefone." }),
+                faltas ? el("span", { class: "pn-resumo-faltas" }, ic("fa-solid fa-user-xmark"), ` ${faltas} falta${faltas > 1 ? "s" : ""} anterior${faltas > 1 ? "es" : ""}`) : null);
+
+            const anotacoes = antes.filter((x) => x.observacao);
+            const item = (x) => el("li", { class: `pn-hist st-${x.status}` },
+                el("div", { class: "pn-hist-topo" },
+                    el("strong", { text: `${dataCurta(x.data)} · ${horaTexto(x.horario)}` }),
+                    el("span", { class: `pn-status st-${x.status}` }, ic(STATUS[x.status].icone), STATUS[x.status].nome)),
+                el("span", { class: "pn-hist-info", text: `${nomeTratamento(x.tratamento_id)} · ${nomeDentista(x.dentista_id)}` }),
+                x.observacao ? el("span", { class: "pn-hist-obs" }, ic("fa-regular fa-note-sticky"), x.observacao) : null);
+
+            painelFicha.replaceChildren(resumo,
+                anotacoes.length ? el("h3", { class: "pn-sub", text: "Anotações de consultas anteriores" }) : null,
+                anotacoes.length ? el("ul", { class: "pn-hist-anotacoes" }, ...anotacoes.slice(0, 5).map((x) => el("li", null, el("small", { text: dataCurta(x.data) }), x.observacao))) : null,
+                depois.length ? el("h3", { class: "pn-sub", text: "Próximas consultas" }) : null,
+                depois.length ? el("ul", { class: "pn-hist-lista" }, ...depois.map(item)) : null,
+                el("h3", { class: "pn-sub", text: antes.length ? `Consultas anteriores (${antes.length})` : "Consultas anteriores" }),
+                antes.length ? el("ul", { class: "pn-hist-lista" }, ...antes.map(item)) : el("p", { class: "pn-vazio-ficha", text: "Nenhuma consulta anterior." }));
+        }).catch((e) => {
+            contador.textContent = "";
+            painelFicha.replaceChildren(el("p", { class: "pn-erro", text: mensagemErro(e) }));
+        });
+
+        return [barra, painelConsulta, painelFicha];
     }
 
     /* horários livres de um dentista num dia (para nova consulta e remarcar) */

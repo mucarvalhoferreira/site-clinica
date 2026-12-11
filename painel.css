@@ -477,3 +477,39 @@ body:has(.pn-demo-faixa) .pn-topo { top: 33px; }
 .pn-cartao-servico { font-size: 13px; color: var(--apagado); }
 .pn-cartao-servico i { margin-right: 6px; color: var(--ouro-texto); }
 .pn-cartao.st-cancelado .pn-cartao-nome { text-decoration: line-through; }
+
+/* =========================================================
+   ABAS DA JANELA DO PACIENTE: "Consulta" e "Ficha do paciente"
+   ========================================================= */
+.pn-abas { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sup-2); border: 1px solid var(--linha); }
+.pn-aba { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--apagado); font-weight: 700; font-size: 14px; }
+.pn-aba:hover { color: var(--claro); }
+.pn-aba.ativa { background: linear-gradient(135deg, #F4D27A, #E0B341 60%, #C9962E); color: var(--marinho); }
+.pn-aba-contador { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(141, 184, 245, 0.18); color: var(--st-confirmado); }
+.pn-aba-contador:empty { display: none; }
+.pn-aba-contador.primeira { background: rgba(111, 207, 151, 0.18); color: var(--st-atendido); }
+.pn-aba.ativa .pn-aba-contador { background: rgba(10, 42, 94, 0.15); color: var(--marinho); }
+.pn-aba-painel { display: grid; gap: 14px; }
+
+.pn-resumo-ficha { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(141, 184, 245, 0.35); background: rgba(141, 184, 245, 0.08); }
+.pn-resumo-ficha.primeira { border-color: rgba(111, 207, 151, 0.4); background: rgba(111, 207, 151, 0.08); }
+.pn-resumo-ficha strong { font-family: var(--titulo); font-weight: 500; font-size: 20px; color: var(--claro); }
+.pn-resumo-ficha span { font-size: 14px; color: var(--apagado); }
+.pn-resumo-ficha .pn-resumo-faltas { color: var(--st-faltou); font-weight: 700; }
+
+.pn-hist-lista, .pn-hist-anotacoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pn-hist { display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linha); border-left: 3px solid; background: var(--sup-2); }
+.pn-hist.st-marcado { border-left-color: var(--st-marcado); }
+.pn-hist.st-confirmado { border-left-color: var(--st-confirmado); }
+.pn-hist.st-atendido { border-left-color: var(--st-atendido); }
+.pn-hist.st-faltou { border-left-color: var(--st-faltou); }
+.pn-hist.st-cancelado { border-left-color: var(--st-cancelado); opacity: 0.7; }
+.pn-hist-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pn-hist-topo strong { font-size: 14px; color: var(--claro); }
+.pn-hist-info { font-size: 13px; color: var(--apagado); }
+.pn-hist-obs { font-size: 13px; font-style: italic; color: var(--claro); opacity: 0.85; }
+.pn-hist-obs i { margin-right: 6px; color: var(--ouro-texto); }
+.pn-hist-anotacoes li { padding: 8px 12px; border-radius: 10px; background: rgba(224, 179, 65, 0.08); border: 1px solid rgba(224, 179, 65, 0.25); font-size: 14px; color: var(--claro); }
+.pn-hist-anotacoes small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--ouro-texto); }
+.pn-vazio-ficha { color: var(--apagado); font-size: 14px; }
