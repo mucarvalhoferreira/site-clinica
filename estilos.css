@@ -1679,3 +1679,6 @@ main { overflow-x: clip; }
     .tratamento-icone { left: 8px; top: 8px; margin-top: 0; width: 18px; height: 18px; stroke-width: 1.7; }
 }
 @media (prefers-reduced-motion: reduce) { .tratamento-icone { transition: none; } }
+
+/* "38": a fonte nova é mais alta que a caixa da linha; afasta o número do texto de cima */
+.sobre-numero { line-height: 0.9; margin-top: 0.2em; }
