@@ -5,8 +5,12 @@
    recorta cada etapa e remonta a montagem em painéis com cantos
    arredondados e espaçamento igual. A foto original continua na
    página (escondida) e é ela que abre ao clicar para ampliar.
-   Se algo der errado (ex.: página aberta direto do arquivo),
-   a foto original simplesmente continua aparecendo.
+   As posições de cada etapa ficam gravadas no HTML (data-paineis em cada
+   foto), então funciona até abrindo o site direto pelo arquivo.
+   FOTO NOVA: sem data-paineis, o script tenta descobrir as etapas sozinho
+   (só funciona com o site num servidor). Para gravar as posições, abra o
+   site no servidor e rode no console:
+   GaleriaPaineis.analisar(imagem) e copie o resultado para data-paineis.
    ========================================================= */
 (function () {
     "use strict";
@@ -187,9 +191,73 @@
         return caixa;
     }
 
+    /* ---- montagem a partir das posições já gravadas no HTML (data-paineis) ----
+       Funciona em qualquer jeito de abrir o site, inclusive direto pelo arquivo,
+       porque não precisa ler os pixels da foto: cada painel mostra o mesmo
+       arquivo da foto, posicionado para aparecer só a sua etapa. */
+    const FOLGA = 0.004; // corta uma beiradinha de cada etapa (evita fiapo da foto vizinha)
+
+    const ajustes = new Set();
+    function encaixar(p) {
+        const w = p.clientWidth, h = p.clientHeight, img = p.firstChild;
+        if (!w || !h || !img.naturalWidth) return;
+        const [x0, y0, x1, y1] = p._r;
+        const cw = (x1 - x0) * img.naturalWidth, ch = (y1 - y0) * img.naturalHeight;
+        const s = Math.max(w / cw, h / ch); // preenche o painel sem distorcer
+        img.style.width = img.naturalWidth * s + "px";
+        img.style.height = img.naturalHeight * s + "px";
+        img.style.left = -(x0 * img.naturalWidth * s) + (w - cw * s) / 2 + "px";
+        img.style.top = -(y0 * img.naturalHeight * s) + (h - ch * s) / 2 + "px";
+    }
+    const observador = "ResizeObserver" in window ? new ResizeObserver((es) => es.forEach((e) => encaixar(e.target))) : null;
+    window.addEventListener("resize", () => ajustes.forEach(encaixar));
+
+    function montarSalvo(no, src) {
+        if (no.t === "p") {
+            const p = document.createElement("span");
+            p.className = "gp-painel gp-salvo";
+            const [a, b, c, d] = no.r;
+            p._r = [Math.min(1, a + FOLGA), Math.min(1, b + FOLGA), Math.max(0, c - FOLGA), Math.max(0, d - FOLGA)];
+            const foto = document.createElement("img");
+            foto.alt = ""; foto.decoding = "async";
+            foto.loading = "lazy";
+            foto.addEventListener("load", () => encaixar(p));
+            foto.src = src;
+            p.appendChild(foto);
+            ajustes.add(p);
+            if (observador) observador.observe(p);
+            return p;
+        }
+        const caixa = document.createElement("span");
+        caixa.className = no.t === "c" ? "gp-coluna" : "gp-linha";
+        no.f.forEach((f) => {
+            const el = montarSalvo(f, src);
+            el.style.flexGrow = String(1000 * (no.t === "c" ? f.r[3] - f.r[1] : f.r[2] - f.r[0])); // x1000: soma abaixo de 1 não preencheria o espaço
+            caixa.appendChild(el);
+        });
+        return caixa;
+    }
+
     function preparar(botao) {
         const img = botao.querySelector("img");
         if (!img || botao.dataset.gpFeito) return;
+
+        // 1) posições gravadas: monta na hora, sem esperar nem ler a foto
+        if (img.dataset.paineis) {
+            try {
+                const arvore = JSON.parse(img.dataset.paineis);
+                botao.dataset.gpFeito = "1";
+                const camada = document.createElement("span");
+                camada.className = "gp-paineis";
+                camada.setAttribute("aria-hidden", "true");
+                camada.appendChild(montarSalvo(arvore, img.getAttribute("src")));
+                botao.appendChild(camada);
+                botao.classList.add("gp-pronto");
+                return;
+            } catch (e) { /* posições com defeito: tenta descobrir sozinho abaixo */ }
+        }
+
+        // 2) foto nova sem posições gravadas: descobre as etapas lendo a foto
         const fazer = () => {
             if (botao.dataset.gpFeito || !img.naturalWidth) return;
             botao.dataset.gpFeito = "1";
@@ -208,6 +276,9 @@
         if (img.complete) fazer();
         else img.addEventListener("load", fazer, { once: true });
     }
+
+    // usado para recalcular as posições quando entrar uma foto nova (ver comentário no topo)
+    window.GaleriaPaineis = { analisar };
 
     function iniciar() {
         document.querySelectorAll(".galeria-foto").forEach(preparar);

@@ -1729,3 +1729,5 @@ main { overflow-x: clip; }
 }
 @media (hover: none) { .galeria-foto.gp-pronto:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .galeria-foto, .gp-painel img { transition: none; } }
+/* painéis montados com as posições gravadas: a foto inteira é posicionada pelo script */
+.gp-salvo img { inset: auto; max-width: none; max-height: none; object-fit: fill; transform-origin: center; }
