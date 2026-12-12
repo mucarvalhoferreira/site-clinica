@@ -1682,3 +1682,13 @@ main { overflow-x: clip; }
 
 /* "38": a fonte nova é mais alta que a caixa da linha; afasta o número do texto de cima */
 .sobre-numero { line-height: 0.9; margin-top: 0.2em; }
+
+/* risquinho dourado embaixo de cada título de parte do site */
+.titulo-secao::after {
+    content: ""; display: block;
+    width: 56px; height: 2px; margin-top: 20px;
+    background: linear-gradient(90deg, #C9962E, #E0B341, #C9962E);
+    border-radius: 2px;
+}
+.cabeca-centro .titulo-secao::after { margin-left: auto; margin-right: auto; }
+.claro .titulo-secao::after { background: linear-gradient(90deg, #A9822A, #C9962E, #A9822A); }
