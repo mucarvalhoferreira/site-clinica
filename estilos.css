@@ -1614,3 +1614,6 @@ main { overflow-x: clip; }
 /* com mais cor nas fotos, um brilho claro atrás das letras mantém a leitura */
 .tratamento-num, .tratamento-nome, .tratamento-ver { text-shadow: 0 0 14px #FFFDF8, 0 0 6px #FFFDF8, 0 0 2px #FFFDF8; }
 .tratamento-ver { color: rgba(10, 42, 94, 0.75); }
+
+/* partes claras do site em azul névoa (no lugar do creme/branco) */
+.localizacao-mapa { background: #D3DCE8; }
