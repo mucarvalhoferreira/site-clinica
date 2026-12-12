@@ -1541,3 +1541,11 @@ main { overflow-x: clip; }
 .in-pre > span { display: block; }
 @keyframes ilPreLogo { from { opacity: 0; letter-spacing: 0.3em; } to { opacity: 1; letter-spacing: 0.03em; } }
 .in-nome { letter-spacing: 0.03em; margin-right: -0.03em; }
+
+/* tratamentos: tudo centralizado (título, grade e nomes) */
+.tratamentos .cabeca-secao { text-align: center; }
+.tratamentos-lista { margin-left: auto; margin-right: auto; }
+.tratamento { text-align: center; }
+.tratamento-nome { display: block; text-align: center; }
+/* a setinha aparece ao lado do nome sem empurrá-lo para fora do centro */
+.tratamento-nome::after { position: absolute; display: inline-block; margin-left: 8px; }
