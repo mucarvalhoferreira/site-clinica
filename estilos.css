@@ -1617,3 +1617,23 @@ main { overflow-x: clip; }
 
 /* partes claras do site em azul névoa (no lugar do creme/branco) */
 .localizacao-mapa { background: #D3DCE8; }
+
+/* tratamentos: cartões menores, ocupando a largura toda (5 em cima, 4 embaixo, centralizados) */
+.tratamentos-lista {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    max-width: var(--largura); gap: 16px; padding-inline: var(--s3);
+}
+.tratamento { flex: 0 0 calc((100% - 4 * 16px) / 5); min-height: 128px; padding: 20px 14px 18px; gap: 8px; }
+.tratamento-num { font-size: 11px; }
+.tratamento-num::after { margin-top: 8px; }
+.tratamento-nome { font-size: 21px; }
+.tratamento::before { background-size: 200% auto; background-position: 93% 38%; }
+@media (max-width: 1100px) {
+    .tratamento { flex-basis: calc((100% - 2 * 16px) / 3); }
+}
+@media (max-width: 640px) {
+    .tratamentos-lista { gap: 10px; padding-inline: 0; }
+    .tratamento { flex-basis: calc((100% - 10px) / 2); min-height: 112px; padding: 16px 10px 14px; }
+    .tratamento-nome { font-size: 18px; }
+    .tratamento::before { background-size: 270% auto; background-position: 92% 35%; }
+}
