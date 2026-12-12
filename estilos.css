@@ -1692,3 +1692,40 @@ main { overflow-x: clip; }
 }
 .cabeca-centro .titulo-secao::after { margin-left: auto; margin-right: auto; }
 .claro .titulo-secao::after { background: linear-gradient(90deg, #A9822A, #C9962E, #A9822A); }
+
+/* =========================================================
+   TODOS OS CASOS: molduras modernas (painéis montados por js/galeria-paineis.js)
+   ========================================================= */
+.galeria-foto {
+    background: #FFFFFF; border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(10, 42, 94, 0.04), 0 18px 36px -24px rgba(10, 42, 94, 0.45);
+    transition: transform 0.5s var(--suave), box-shadow 0.5s var(--suave);
+}
+.galeria-foto.gp-pronto > img { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.gp-paineis { position: absolute; inset: 7px; display: flex; }
+.gp-coluna, .gp-linha { display: flex; gap: 6px; flex: 1 1 0; min-width: 0; min-height: 0; }
+.gp-paineis > * { flex: 1 1 0; }
+.gp-coluna { flex-direction: column; }
+.gp-linha { flex-direction: row; }
+.gp-painel {
+    position: relative; display: block; flex: 1 1 0; min-width: 0; min-height: 0;
+    overflow: hidden; border-radius: 11px; background: #DCE3EC;
+}
+.gp-painel img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s var(--suave);
+}
+.galeria-foto.gp-pronto:hover, .galeria-foto.gp-pronto:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 0 rgba(10, 42, 94, 0.04), 0 26px 44px -24px rgba(10, 42, 94, 0.55);
+}
+.galeria-foto.gp-pronto:hover .gp-painel img { transform: scale(1.05); }
+.galeria-foto::after { z-index: 2; }
+@media (max-width: 640px) {
+    .gp-paineis { inset: 5px; }
+    .gp-coluna, .gp-linha { gap: 4px; }
+    .gp-painel { border-radius: 8px; }
+    .galeria-foto { border-radius: 14px; }
+}
+@media (hover: none) { .galeria-foto.gp-pronto:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .galeria-foto, .gp-painel img { transition: none; } }
