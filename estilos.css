@@ -1519,3 +1519,6 @@ main { overflow-x: clip; }
 }
 .fx-reduzido .janela { transition: opacity 0.4s var(--ease-soft); }
 .fx-reduzido .janela-painel { transform: none; }
+
+/* abertura: as palavras não ficam azuis ao arrastar o mouse ou tocar e segurar */
+.intro, .abertura { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
