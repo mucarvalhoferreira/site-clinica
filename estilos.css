@@ -1597,3 +1597,17 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
     .tratamento, .tratamento-num::after, .tratamento-ver { transition: none; }
 }
+
+/* fotos dos tratamentos: só a parte da foto (sem texto/moldura da arte antiga), bem clarinha ao fundo */
+.tratamento { position: relative; overflow: hidden; isolation: isolate; }
+.tratamento::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--foto) no-repeat 93.5% 38% / 215% auto;
+    opacity: 0.2;
+    -webkit-mask: linear-gradient(90deg, transparent 0%, transparent 8%, #000 42%, #000 92%, transparent 100%);
+            mask: linear-gradient(90deg, transparent 0%, transparent 8%, #000 42%, #000 92%, transparent 100%);
+    transition: opacity 0.5s var(--suave), transform 0.8s var(--suave);
+}
+.tratamento:hover::before, .tratamento:focus-visible::before { opacity: 0.32; transform: scale(1.04); }
+@media (max-width: 900px) { .tratamento::before { background-size: 270% auto; background-position: 92% 35%; } }
+@media (prefers-reduced-motion: reduce) { .tratamento::before { transition: none; } }
