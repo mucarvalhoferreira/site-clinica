@@ -85,6 +85,7 @@
         janelaAtual = janela;
         acionadorAnterior = acionador;
         janela.hidden = false;
+        janela.inert = false;
         document.body.style.overflow = "hidden";
         requestAnimationFrame(() => janela.classList.add("aberta"));
         janela.querySelector(".janela-fechar").focus();
@@ -95,11 +96,12 @@
         const janela = janelaAtual;
         janelaAtual = null;
         janela.classList.remove("aberta");
+        janela.inert = true;              // enquanto some, o Tab não cai mais nela
         document.body.style.overflow = "";
         fechamento = setTimeout(() => {
             janela.hidden = true;
             if (janela.id === "foto-modal") janela.querySelector("img").src = "";
-        }, reduzido ? 0 : 250);
+        }, reduzido ? 0 : 400);          // espera o fundo escuro clarear (0,4s)
         if (acionadorAnterior) {
             acionadorAnterior.removeAttribute("aria-expanded");
             acionadorAnterior.focus();

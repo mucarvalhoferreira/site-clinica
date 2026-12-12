@@ -136,7 +136,7 @@
        3. a janela muda de altura aos poucos; 4. o próximo passo entra deslizando. */
     const painel = janela.querySelector(".agenda-painel");
     const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const SAIDA_MS = 200;
+    const SAIDA_MS = 150;                 // o passo sai em 0,15s (estilos.css, fim)
     let trocando = null;
     let ultimoClique = null;
 

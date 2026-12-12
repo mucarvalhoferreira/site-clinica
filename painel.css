@@ -549,3 +549,55 @@ body:has(.pn-demo-faixa) .pn-topo { top: 33px; }
 @media (max-width: 760px) {
     .pn-ficha-completa, .pn-ficha-linha { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   MOVIMENTO NO PADRÃO ANIMATE UI (mesmos valores do site, fim de estilos.css)
+   ========================================================= */
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-away: cubic-bezier(0.33, 0.17, 0.67, 0.5);
+}
+
+/* apertar: botões 0,97 (já era) e cartões de consulta 0,985, mais leve por serem maiores */
+.pn-cartao:active, .pn-resultado:active { transform: scale(0.985); }
+.pn-botao, .pn-seta, .pn-filtro, .pn-semana-dia, .pn-sair, .pn-livre, .pn-cartao, .pn-chip, .pn-resultado,
+.pn-janela-fechar, .pn-cal-botao, .pn-cal-nav, .pn-cal-dia, .pn-cal-atalho, .pn-janela button {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+                opacity 0.2s ease, transform 0.16s var(--ease-out);
+}
+/* botão dourado não sobe ao passar o mouse: só ganha sombra */
+.pn-botao-ouro:hover:not(:disabled) { transform: none; }
+.pn-botao-ouro:active:not(:disabled) { transform: scale(0.97); }
+/* no celular o toque não deixa cartão levantado */
+@media not ((hover: hover) and (pointer: fine)) { .pn-cartao:hover { transform: none; } }
+
+/* calendário: abre do botão que o chamou (de 0,9), em 0,22s */
+.pn-cal { transform-origin: top left; animation: pnCalEntra 0.22s var(--ease-soft); }
+@keyframes pnCalEntra { from { opacity: 0; transform: scale(0.9); } }
+
+/* janelas: fundo escurece em 0,4s; a caixa inclina para a frente e desembaça; ao fechar sai em 0,2s */
+.pn-janela { transition: opacity 0.4s var(--ease-soft); }
+.pn-janela:not(.aberta) { pointer-events: none; }
+.pn-janela .pn-janela-caixa {
+    opacity: 0; filter: blur(4px); transform: perspective(500px) rotateX(-20deg) scale(0.8);
+    transition: opacity 0.2s var(--ease-away), filter 0.2s var(--ease-away), transform 0.2s var(--ease-away);
+}
+.pn-janela.aberta .pn-janela-caixa {
+    opacity: 1; filter: none; transform: none;
+    transition: opacity 0.4s var(--ease-soft), filter 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+/* no celular a janela é uma folha que sobe da borda de baixo, pelo próprio tamanho */
+@media (max-width: 640px) {
+    .pn-janela .pn-janela-caixa { opacity: 1; filter: none; transform: translateY(100%); }
+    .pn-janela.aberta .pn-janela-caixa { transition: transform 0.4s var(--ease-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pn-cartao:active, .pn-resultado:active, .pn-botao-ouro:active:not(:disabled) { transform: none; }
+    .pn-cal { animation: pnCalFade 0.22s var(--ease-soft); }
+    .pn-janela { transition: opacity 0.4s var(--ease-soft); }
+    .pn-janela .pn-janela-caixa, .pn-janela.aberta .pn-janela-caixa { transform: none; }
+    @media (max-width: 640px) { .pn-janela .pn-janela-caixa { opacity: 0; } .pn-janela.aberta .pn-janela-caixa { opacity: 1; transition: opacity 0.4s var(--ease-soft); } }
+}
+@keyframes pnCalFade { from { opacity: 0; } }

@@ -483,6 +483,7 @@
         janelaCorpo.replaceChildren(...conteudo.filter((c) => c != null && c !== false));
         clearTimeout(saidaJanela);
         janela.hidden = false;
+        janela.inert = false;
         void janela.offsetWidth;                         // garante que a janela parte do estado "apagado" antes de aparecer
         janela.classList.add("aberta");
         const primeiro = janelaCorpo.querySelector("input, select, textarea, button");
@@ -491,9 +492,10 @@
     let saidaJanela = null;
     function fecharJanela() {
         if (janela.hidden) return;
+        janela.inert = true;                              // enquanto some, o Tab não cai mais nela
         janela.classList.remove("aberta");              // a janela some devagar (ver painel.css) e só depois é escondida
         clearTimeout(saidaJanela);
-        saidaJanela = setTimeout(() => { if (!janela.classList.contains("aberta")) janela.hidden = true; }, SEM_MOVIMENTO ? 0 : 220);
+        saidaJanela = setTimeout(() => { if (!janela.classList.contains("aberta")) janela.hidden = true; }, SEM_MOVIMENTO ? 0 : 400);  // espera o fundo clarear (0,4s)
         if (focoAntes && focoAntes.isConnected) focoAntes.focus();
     }
     janela.querySelector(".pn-janela-fechar").addEventListener("click", fecharJanela);

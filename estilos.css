@@ -1433,3 +1433,89 @@ main { overflow-x: clip; }
 .rodape-fonte a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* a Butler é mais larga: nomes compridos dos profissionais cabem no celular */
 @media (max-width: 600px) { .perfil-texto h3 { font-size: 26px; line-height: 1.12; } }
+
+/* =========================================================
+   MOVIMENTO NO PADRÃO ANIMATE UI
+   Valores fixos por papel (os "tokens" da skill animate-ui):
+   entrar/sair = ease-out · janelas e fundo escuro = ease-soft
+   apertar = 0,97 · cartão apertado = 0,985 · nada cresce ao passar o mouse
+   ========================================================= */
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* o que entra ou sai: responde no 1º quadro */
+    --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1); /* janelas e fundo escuro: abre à vista, sem estalo */
+    --ease-away: cubic-bezier(0.33, 0.17, 0.67, 0.5); /* janela fechada: sai na hora, acelerando */
+    --ease-leave: cubic-bezier(0, 0, 0.58, 1);        /* passo que sai para o próximo entrar */
+    --ease-enter: cubic-bezier(0.25, 0.1, 0.35, 1);   /* passo que entra onde o outro saiu */
+    --apertar: 0.97;
+    --apertar-cartao: 0.985;
+}
+
+/* --- apertar: todo botão afunda um pouco no clique (antes só alguns) --- */
+.botao, .ver-mais, .topo-telefone, .janela-fechar, .agenda-voltar, .botao-linha-escura,
+.agenda-dia, .agenda-hora, .perfil-instagram, .whats-flutuante.visivel, .menu-botao {
+    transition: transform 0.16s var(--ease-out), background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.4s ease;
+}
+.botao:active, .ver-mais:active, .topo-telefone:active, .janela-fechar:active, .agenda-voltar:active,
+.botao-linha-escura:active, .agenda-dia:active, .agenda-hora:active, .perfil-instagram:active,
+.whats-flutuante.visivel:active, .menu-botao:active,
+.abertura-acoes .botao-agendar:active { transform: scale(var(--apertar)); }
+/* cartões inteiros afundam menos: são maiores */
+.agenda-opcao:active, .agenda-dentista:active { transform: scale(var(--apertar-cartao)); }
+
+/* --- passar o mouse: botão muda cor e sombra, não sobe nem cresce --- */
+.botao-ouro:hover { transform: none; }
+.abertura-acoes .botao-agendar:hover { transform: none; }
+.whats-flutuante.visivel:hover { transform: none; box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.6); background: #22B95E; }
+.agenda-dia:hover, .agenda-hora:hover { transform: none; }
+.botao-ouro:active, .abertura-acoes .botao-agendar:active { transform: scale(var(--apertar)); }
+
+/* --- no celular não existe "passar o mouse": o toque não deixa nada levantado/zoomado --- */
+@media not ((hover: hover) and (pointer: fine)) {
+    .tratamento:hover img, .galeria-foto:hover img, .ambiente:hover img,
+    .agenda-opcao:hover, .agenda-dentista:hover { transform: none; }
+    .galeria-foto:hover::after { opacity: 0; transform: scale(0.8); }
+    .tratamento:hover .tratamento-nome::after { transform: translateX(-6px); opacity: 0; }
+}
+
+/* --- janelas: fundo escurece em 0,4s; o quadro inclina para a frente e desembaça;
+       ao fechar, o quadro sai rápido (0,2s) e o fundo clareia --- */
+.janela { transition: opacity 0.4s var(--ease-soft); }
+.janela:not(.aberta) { pointer-events: none; }
+.janela-painel, .janela-agenda .agenda-painel {
+    opacity: 0; filter: blur(4px);
+    transform: perspective(500px) rotateX(-20deg) scale(0.8);
+    transition: opacity 0.2s var(--ease-away), filter 0.2s var(--ease-away), transform 0.2s var(--ease-away);
+}
+.janela-agenda .agenda-painel {
+    transition: opacity 0.2s var(--ease-away), filter 0.2s var(--ease-away), transform 0.2s var(--ease-away),
+                height 0.45s cubic-bezier(0.4, 0, 0.1, 1);
+}
+.janela.aberta .janela-painel, .janela-agenda.aberta .agenda-painel {
+    opacity: 1; filter: none; transform: none;
+    transition: opacity 0.4s var(--ease-soft), filter 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.janela-agenda.aberta .agenda-painel {
+    transition: opacity 0.4s var(--ease-soft), filter 0.45s var(--ease-out), transform 0.45s var(--ease-out),
+                height 0.45s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+/* --- agenda: o passo que sai desliza 24px e desfoca (0,15s); o próximo entra do outro lado (0,3s) --- */
+.agenda-corpo { transition: opacity 0.3s var(--ease-enter), transform 0.3s var(--ease-enter), filter 0.3s var(--ease-enter); }
+.agenda-corpo.saindo { opacity: 0; transform: translateX(-24px); filter: blur(5px);
+    transition: opacity 0.15s var(--ease-leave), transform 0.15s var(--ease-leave), filter 0.15s var(--ease-leave); }
+.agenda-corpo.saindo.voltando { transform: translateX(24px); }
+.agenda-corpo.entrando { opacity: 0; transform: translateX(24px); filter: blur(5px); transition: none; }
+.agenda-corpo.entrando.voltando { transform: translateX(-24px); }
+
+/* --- quem prefere menos movimento: nada desliza, inclina ou cresce, mas tudo ainda aparece aos poucos --- */
+@media (prefers-reduced-motion: reduce) {
+    .botao:active, .ver-mais:active, .topo-telefone:active, .janela-fechar:active, .agenda-voltar:active,
+    .botao-linha-escura:active, .agenda-dia:active, .agenda-hora:active, .perfil-instagram:active,
+    .whats-flutuante.visivel:active, .menu-botao:active, .botao-ouro:active, .abertura-acoes .botao-agendar:active,
+    .agenda-opcao:active, .agenda-dentista:active { transform: none; }
+    .janela-painel, .janela-agenda .agenda-painel { transform: none; }
+    .agenda-corpo.saindo, .agenda-corpo.saindo.voltando, .agenda-corpo.entrando, .agenda-corpo.entrando.voltando { transform: none; }
+}
+.fx-reduzido .janela { transition: opacity 0.4s var(--ease-soft); }
+.fx-reduzido .janela-painel { transform: none; }
