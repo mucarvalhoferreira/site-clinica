@@ -1532,3 +1532,12 @@ main { overflow-x: clip; }
 
 /* abertura: as palavras não ficam azuis ao arrastar o mouse ou tocar e segurar */
 .intro, .abertura { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* abertura: nome com a mesma fonte e o mesmo desenho das palavras da logo do topo
+   (Cinzel em negrito, maiúsculas, três palavras empilhadas do mesmo tamanho) */
+.intro-nome { gap: 0; font-family: var(--marca); font-weight: 700; text-transform: uppercase; line-height: 0.98; color: var(--marfim); margin-top: 6px; }
+.in-pre, .in-nome { font-family: var(--marca); font-weight: 700; font-size: clamp(24px, 5vw, 34px); color: var(--marfim); text-transform: uppercase; }
+.in-pre { display: grid; justify-items: center; letter-spacing: 0.03em; animation-name: ilPreLogo; }
+.in-pre > span { display: block; }
+@keyframes ilPreLogo { from { opacity: 0; letter-spacing: 0.3em; } to { opacity: 1; letter-spacing: 0.03em; } }
+.in-nome { letter-spacing: 0.03em; margin-right: -0.03em; }
