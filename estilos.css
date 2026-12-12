@@ -1637,3 +1637,16 @@ main { overflow-x: clip; }
     .tratamento-nome { font-size: 18px; }
     .tratamento::before { background-size: 270% auto; background-position: 92% 35%; }
 }
+
+/* tratamentos simétricos: sempre 3 por linha (3 fileiras iguais), usando a largura toda */
+.tratamentos-lista { max-width: 1120px; }
+.tratamento { flex: 0 0 calc((100% - 2 * 16px) / 3); min-height: 120px; }
+.tratamento::before { background-size: 205% auto; background-position: 94% 42%; }
+@media (max-width: 640px) {
+    .tratamentos-lista { gap: 8px; }
+    .tratamento { flex-basis: calc((100% - 2 * 8px) / 3); min-height: 104px; padding: 14px 6px 12px; gap: 6px; }
+    .tratamento-num { font-size: 10px; letter-spacing: 0.18em; }
+    .tratamento-num::after { width: 18px; margin-top: 6px; }
+    .tratamento-nome { font-size: 15px; line-height: 1.12; }
+    .tratamento::before { background-size: 240% auto; background-position: 92% 38%; }
+}
