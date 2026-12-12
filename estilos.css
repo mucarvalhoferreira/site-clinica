@@ -728,22 +728,32 @@ section { position: relative; padding: var(--s6) var(--margem); }
 .intro-logo { position: relative; width: min(210px, 46vw); aspect-ratio: 1312 / 1199; }
 .intro-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* os arcos se desenham girando (o "i" fica de fora, num buraco) */
+/* os arcos se desenham girando (o "i" fica de fora, num buraco que contorna
+   a ponta do arco fino, para não cortar o arco nem o pingo do "i") */
 .il-arcos {
-    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 40% 21.4%, 63.8% 21.4%, 63.8% 82%, 40% 82%, 40% 21.4%);
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        50.91% 20.85%, 63.8% 20.85%, 63.8% 82%, 40% 82%, 40% 40.03%, 44.21% 40.03%, 44.36% 29.19%,
+        44.51% 26.69%, 45.27% 24.69%, 46.65% 23.02%, 48.78% 21.85%, 50.91% 20.85%);
     -webkit-mask: conic-gradient(from 105deg at 50% 52%, #000 calc(var(--il-ang) - 24deg), transparent var(--il-ang));
             mask: conic-gradient(from 105deg at 50% 52%, #000 calc(var(--il-ang) - 24deg), transparent var(--il-ang));
     animation: ilArcos 1.5s cubic-bezier(0.45, 0, 0.15, 1) 0.25s forwards;
 }
 @keyframes ilArcos { to { --il-ang: 384deg; } }
 
-/* o "i" sobe de baixo para cima */
+/* o "i" sobe de baixo para cima, dentro de uma moldura do mesmo formato do buraco */
+.il-i-caixa {
+    position: absolute; inset: 0;
+    clip-path: polygon(50.91% 20.85%, 63.8% 20.85%, 63.8% 82%, 40% 82%, 40% 40.03%, 44.21% 40.03%, 44.36% 29.19%,
+        44.51% 26.69%, 45.27% 24.69%, 46.65% 23.02%, 48.78% 21.85%);
+    transform: translateY(6%);
+    animation: ilISobe 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+@keyframes ilISobe { to { transform: none; } }
 .il-i {
     clip-path: inset(82% 36.2% 18% 40%);
-    transform: translateY(6%);
     animation: ilI 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
 }
-@keyframes ilI { to { clip-path: inset(21.4% 36.2% 18% 40%); transform: none; } }
+@keyframes ilI { to { clip-path: inset(20.85% 36.2% 18% 40%); } }
 
 /* um brilho dourado passa pelo logo pronto */
 .il-brilho {
