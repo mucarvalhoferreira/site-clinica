@@ -1542,10 +1542,58 @@ main { overflow-x: clip; }
 @keyframes ilPreLogo { from { opacity: 0; letter-spacing: 0.3em; } to { opacity: 1; letter-spacing: 0.03em; } }
 .in-nome { letter-spacing: 0.03em; margin-right: -0.03em; }
 
-/* tratamentos: tudo centralizado (título, grade e nomes) */
+/* =========================================================
+   TRATAMENTOS: cartões limpos, só tipografia (sem imagens prontas)
+   ========================================================= */
 .tratamentos .cabeca-secao { text-align: center; }
-.tratamentos-lista { margin-left: auto; margin-right: auto; }
-.tratamento { text-align: center; }
-.tratamento-nome { display: block; text-align: center; }
-/* a setinha aparece ao lado do nome sem empurrá-lo para fora do centro */
-.tratamento-nome::after { position: absolute; display: inline-block; margin-left: 8px; }
+.tratamentos-lista {
+    max-width: 1000px; margin-left: auto; margin-right: auto;
+    grid-template-columns: repeat(3, 1fr); gap: 18px;
+}
+.tratamento {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    min-height: 168px; padding: 30px 22px 26px;
+    text-align: center; color: var(--marinho);
+    background: #FFFDF8;
+    border: 1px solid rgba(10, 42, 94, 0.1); border-radius: 12px;
+    transition: transform 0.45s var(--suave), border-color 0.45s, box-shadow 0.45s var(--suave);
+}
+.tratamento-num {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.24em; color: #A9822A;
+}
+.tratamento-nome {
+    display: block; margin: 0; font-family: var(--display); font-weight: 500;
+    font-size: 25px; line-height: 1.15; letter-spacing: 0.01em;
+}
+.tratamento-nome::after { content: none; }
+.tratamento-num::after {
+    content: ""; display: block; width: 26px; height: 1px; margin: 12px auto 0;
+    background: rgba(169, 130, 42, 0.55);
+    transition: width 0.45s var(--suave);
+}
+.tratamento-ver {
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(10, 42, 94, 0.55);
+    transition: color 0.35s, letter-spacing 0.45s var(--suave);
+}
+.tratamento-ver::after { content: " \2192"; }
+.tratamento:hover, .tratamento:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(169, 130, 42, 0.55);
+    box-shadow: 0 18px 36px -26px rgba(10, 42, 94, 0.45);
+}
+.tratamento:hover .tratamento-num::after, .tratamento:focus-visible .tratamento-num::after { width: 44px; }
+.tratamento:hover .tratamento-ver, .tratamento:focus-visible .tratamento-ver { color: #A9822A; letter-spacing: 0.12em; }
+.tratamento:focus-visible { outline: 2px solid #A9822A; outline-offset: 3px; }
+@media (max-width: 900px) {
+    .tratamentos-lista { grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 620px; }
+    .tratamento { min-height: 138px; padding: 22px 14px 20px; gap: 10px; }
+    .tratamento-nome { font-size: 20px; }
+    .tratamento-ver { font-size: 11px; }
+}
+@media (hover: none) {
+    .tratamento:hover { transform: none; box-shadow: none; border-color: rgba(10, 42, 94, 0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tratamento, .tratamento-num::after, .tratamento-ver { transition: none; }
+}
