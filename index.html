@@ -48,7 +48,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preload" href="fontes/butler/Butler-Free-Med.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="stylesheet" href="sites-incriveis.css">
@@ -57,6 +57,8 @@
     <script src="site.js" defer></script>
     <script src="agenda.js" defer></script>
     <script src="js/galeria-paineis.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="js/implante-3d.js" defer></script>
 </head>
 
 <body>
@@ -263,6 +265,48 @@
         </div>
     </section>
 
+    <!-- ===================== 2B. PEÇA POR PEÇA (implante 3D: monta, abre, destaca cada parte e vira vidro) ===================== -->
+    <section class="peca claro" id="implante" aria-labelledby="peca-titulo" data-fx-fundo="#E4EAF2" data-fx-tinta="#15202B">
+        <div class="peca-palco">
+            <div class="peca-texto">
+                <h2 id="peca-titulo" class="peca-titulo"><span>Seu sorriso,</span> <span class="peca-titulo-leve">peça por peça</span></h2>
+                <ol class="peca-passos">
+                    <li data-passo="0" class="ativo">
+                        <p>Cada tratamento começa com um plano: entender o que você precisa e mostrar, etapa por etapa, o caminho até o resultado.</p>
+                    </li>
+                    <li data-passo="1">
+                        <h3><span class="peca-num">01</span> Coroa</h3>
+                        <p>A parte que aparece no sorriso, feita sob medida na cor e no formato dos seus dentes.</p>
+                        <button type="button" class="peca-link" data-abre-tratamento="proteses">Ver Próteses <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </li>
+                    <li data-passo="2">
+                        <h3><span class="peca-num">02</span> Pilar</h3>
+                        <p>A conexão que une a coroa ao implante e ajuda a distribuir a força da mastigação.</p>
+                        <button type="button" class="peca-link" data-abre-tratamento="reabilitacao">Ver Reabilitação Oral <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </li>
+                    <li data-passo="3">
+                        <h3><span class="peca-num">03</span> Implante</h3>
+                        <p>A raiz de titânio, posicionada no osso para substituir a raiz do dente perdido.</p>
+                        <button type="button" class="peca-link" data-abre-tratamento="implantes">Ver Implantes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </li>
+                    <li data-passo="4">
+                        <h3><span class="peca-num">04</span> Planejamento</h3>
+                        <p>Antes de começar, você entende cada etapa do seu tratamento e o que esperar de cada uma.</p>
+                        <button type="button" class="peca-link" data-abre-agenda="avaliacao">Agendar uma avaliação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </li>
+                </ol>
+            </div>
+            <div class="peca-modelo" data-implante="peca"><svg class="implante-reserva" viewBox="0 0 120 230" aria-hidden="true"><path d="M30 70 C 22 52 24 28 40 22 C 50 18 56 24 60 24 C 64 24 70 18 80 22 C 96 28 98 52 90 70 C 86 80 78 86 74 88 L 46 88 C 42 86 34 80 30 70 Z"/><path d="M48 88 L 50 110 L 70 110 L 72 88"/><path d="M44 112 L 76 112 L 74 200 C 72 214 66 222 60 222 C 54 222 48 214 46 200 Z"/><path d="M44 126 L 76 120 M 44 140 L 76 134 M 45 154 L 75 148 M 45 168 L 75 162 M 46 182 L 74 176 M 47 196 L 73 190"/></svg></div>
+            <div class="peca-pontos" role="group" aria-label="Etapas">
+                <button type="button" class="peca-ponto ativo" aria-label="Início"></button>
+                <button type="button" class="peca-ponto" aria-label="Coroa"></button>
+                <button type="button" class="peca-ponto" aria-label="Pilar"></button>
+                <button type="button" class="peca-ponto" aria-label="Implante"></button>
+                <button type="button" class="peca-ponto" aria-label="Planejamento"></button>
+            </div>
+        </div>
+    </section>
+
     <!-- ===================== 3. PROFISSIONAIS ===================== -->
     <section class="profissionais escuro" id="profissionais" aria-labelledby="profissionais-titulo" data-fx-fundo="#0A2A5E" data-fx-tinta="#F5F0E6">
         <div class="cabeca-secao cabeca-centro">
@@ -349,6 +393,7 @@
                         <span data-fx="contar" data-fx-fim="38" data-fx-duracao="1800">38</span>
                     </p>
                     <p class="sobre-numero-legenda">anos de tradição</p>
+                    <div class="sobre-implante" data-implante="montado"><svg class="implante-reserva" viewBox="0 0 120 230" aria-hidden="true"><path d="M30 70 C 22 52 24 28 40 22 C 50 18 56 24 60 24 C 64 24 70 18 80 22 C 96 28 98 52 90 70 C 86 80 78 86 74 88 L 46 88 C 42 86 34 80 30 70 Z"/><path d="M48 88 L 50 110 L 70 110 L 72 88"/><path d="M44 112 L 76 112 L 74 200 C 72 214 66 222 60 222 C 54 222 48 214 46 200 Z"/><path d="M44 126 L 76 120 M 44 140 L 76 134 M 45 154 L 75 148 M 45 168 L 75 162 M 46 182 L 74 176 M 47 196 L 73 190"/></svg></div>
                 </div>
             </div>
 
@@ -510,7 +555,7 @@
         </div>
 
         <div class="fecho" data-fx="crescer">
-            <img class="fecho-logo" src="imagens/logo-imperial.webp" alt="" aria-hidden="true">
+            <div class="fecho-implante" data-implante="vidro"><svg class="implante-reserva" viewBox="0 0 120 230" aria-hidden="true"><path d="M30 70 C 22 52 24 28 40 22 C 50 18 56 24 60 24 C 64 24 70 18 80 22 C 96 28 98 52 90 70 C 86 80 78 86 74 88 L 46 88 C 42 86 34 80 30 70 Z"/><path d="M48 88 L 50 110 L 70 110 L 72 88"/><path d="M44 112 L 76 112 L 74 200 C 72 214 66 222 60 222 C 54 222 48 214 46 200 Z"/><path d="M44 126 L 76 120 M 44 140 L 76 134 M 45 154 L 75 148 M 45 168 L 75 162 M 46 182 L 74 176 M 47 196 L 73 190"/></svg></div>
             <h2 class="fecho-titulo">O primeiro passo para cuidar do seu sorriso</h2>
             <p>Nossa equipe está pronta para entender suas necessidades e ajudar você a agendar uma avaliação odontológica.</p>
             <a id="agendar-link" data-abre-agenda="avaliacao" class="botao botao-ouro botao-grande" target="_blank" rel="noopener noreferrer">
