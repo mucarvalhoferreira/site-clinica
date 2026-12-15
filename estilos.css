@@ -1860,3 +1860,21 @@ main { overflow-x: clip; }
 /* troca de etapa sem textos sobrepostos: o antigo sai rápido e o novo entra logo depois */
 .peca-passos li { transition: opacity 0.25s ease, transform 0.25s ease; }
 .peca-passos li.ativo { transition: opacity 0.55s var(--suave) 0.28s, transform 0.65s var(--suave) 0.28s; }
+
+/* ---- parte Sobre: selo dourado da Imperial embaixo do 38 ---- */
+.sobre-selo { width: min(300px, 80%); aspect-ratio: 1; margin: var(--s4) 0 0; position: relative; }
+.sobre-selo::before {   /* brilho suave atrás do selo */
+    content: ""; position: absolute; inset: -14%; border-radius: 50%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+}
+.sobre-selo svg { width: 100%; height: 100%; overflow: visible; }
+.selo-linha { fill: none; stroke: url(#selo-ouro); stroke-width: 1; opacity: 0.75; }
+.selo-tracejado { stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.6; }
+.selo-borda { stroke-width: 1.6; opacity: 1; }
+.selo-disco { fill: var(--marinho); }
+.selo-texto { font: 600 13.5px var(--texto); letter-spacing: 0.32em; fill: #A9822A; }
+.selo-estrelas path { fill: url(#selo-ouro); }
+.selo-giro { transform-origin: 150px 150px; animation: seloGira 48s linear infinite; }
+@keyframes seloGira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .selo-giro { animation: none; } }
+@media (max-width: 900px) { .sobre-selo { display: none; } }
