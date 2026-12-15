@@ -1833,3 +1833,30 @@ main { overflow-x: clip; }
 .fecho-implante { height: 220px; margin: calc(-1 * var(--s3)) auto var(--s2); max-width: 260px; }
 .fecho-implante .implante-reserva { stroke: #E0B341; }
 @media (max-width: 640px) { .fecho-implante { height: 180px; } }
+
+/* cena "peça por peça" sem rolagem travada: a seção tem a altura normal e as etapas trocam com o tempo */
+.peca { height: auto; padding: var(--s6) var(--margem); }
+.peca-palco { position: relative; top: auto; height: auto; min-height: min(86vh, 820px); padding-top: 0; }
+.peca-modelo { height: min(74vh, 640px); }
+@media (max-width: 900px) {
+    .peca { height: auto; padding: var(--s5) var(--margem); }
+    .peca-palco { min-height: 0; grid-template-rows: 44vh auto; }
+    .peca-modelo { height: 44vh; }
+    .peca-pontos { top: 22vh; }
+}
+
+/* cena "peça por peça" em fundo azul-marinho: o dente branco e o contorno dourado ficam bem visíveis */
+.peca-titulo { color: var(--marfim); }
+.peca-titulo-leve { color: #8FA8CF; }
+.peca-titulo::after, .peca .titulo-secao::after { background: linear-gradient(90deg, #C9962E, #E0B341, #C9962E); }
+.peca-passos h3 { color: var(--marfim); }
+.peca-num { color: var(--ouro); }
+.peca-passos p { color: rgba(245, 240, 230, 0.8); }
+.peca-link { background: rgba(245, 240, 230, 0.08); border-color: rgba(245, 240, 230, 0.3); color: var(--marfim); }
+.peca-link:hover { background: var(--ouro); border-color: var(--ouro); color: var(--marinho); }
+.peca-modelo::before { background: radial-gradient(closest-side, rgba(70, 130, 220, 0.38), rgba(70, 130, 220, 0)); }
+.peca-ponto { border-color: rgba(245, 240, 230, 0.45); }
+.peca-ponto.ativo { background: var(--ouro); border-color: var(--ouro); }
+/* troca de etapa sem textos sobrepostos: o antigo sai rápido e o novo entra logo depois */
+.peca-passos li { transition: opacity 0.25s ease, transform 0.25s ease; }
+.peca-passos li.ativo { transition: opacity 0.55s var(--suave) 0.28s, transform 0.65s var(--suave) 0.28s; }

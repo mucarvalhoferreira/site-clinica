@@ -24,42 +24,50 @@
     const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
     const suave = (x) => x * x * (3 - 2 * x);
 
-    /* ---------- cena "peça por peça": passo atual conforme a rolagem ---------- */
+    /* ---------- cena "peça por peça": as etapas trocam sozinhas com o tempo ----------
+       A página rola normalmente. Enquanto a cena está na tela, cada etapa fica
+       alguns segundos e passa para a próxima (coroa, pilar, implante, planejamento)
+       e depois recomeça. Pausa com o mouse sobre o texto, para dar tempo de ler. */
     const cena = document.querySelector(".peca");
     const passos = cena ? [...cena.querySelectorAll("[data-passo]")] : [];
     const pontos = cena ? [...cena.querySelectorAll(".peca-ponto")] : [];
-    let passoAtual = -1;
-    function atualizarCena() {
-        if (!cena) return;
-        const r = cena.getBoundingClientRect();
-        const curso = Math.max(1, r.height - window.innerHeight);
-        const p = limitar(-r.top / curso, 0, 1);
-        cena.style.setProperty("--peca-progresso", p.toFixed(4));
-        const passo = Math.min(passos.length - 1, Math.floor(p * passos.length));
-        if (passo !== passoAtual) {
-            passoAtual = passo;
-            passos.forEach((el, i) => el.classList.toggle("ativo", i === passo));
-            pontos.forEach((el, i) => el.classList.toggle("ativo", i === passo));
-            cena.dataset.passo = String(passo);
-        }
+    const TEMPO_PASSO = [4200, 3800, 3800, 3800, 4600];   // milissegundos em cada etapa
+    let passoAtual = 0, relogio = null, naTela = false, pausado = false;
+
+    function mostrarPasso(passo) {
+        passoAtual = passo;
+        passos.forEach((el, i) => el.classList.toggle("ativo", i === passo));
+        pontos.forEach((el, i) => el.classList.toggle("ativo", i === passo));
+        cena.dataset.passo = String(passo);
+        window.dispatchEvent(new Event("implante:acordar"));
     }
-    // os pontinhos levam direto a cada passo
-    pontos.forEach((ponto, i) => ponto.addEventListener("click", () => {
-        const r = cena.getBoundingClientRect();
-        const curso = r.height - window.innerHeight;
-        const alvo = window.scrollY + r.top + curso * ((i + 0.5) / passos.length);
-        window.scrollTo({ top: alvo, behavior: SEM_MOVIMENTO ? "auto" : "smooth" });
-    }));
+    function agendar() {
+        clearTimeout(relogio);
+        if (!naTela || pausado || document.hidden) return;
+        relogio = setTimeout(() => {
+            mostrarPasso((passoAtual + 1) % passos.length);
+            agendar();
+        }, TEMPO_PASSO[passoAtual] || 4000);
+    }
+    if (cena && passos.length) {
+        mostrarPasso(0);
+        // os pontinhos levam direto a cada etapa
+        pontos.forEach((ponto, i) => ponto.addEventListener("click", () => { mostrarPasso(i); agendar(); }));
+        const texto = cena.querySelector(".peca-texto");
+        if (texto) {
+            texto.addEventListener("mouseenter", () => { pausado = true; agendar(); });
+            texto.addEventListener("mouseleave", () => { pausado = false; agendar(); });
+            texto.addEventListener("focusin", () => { pausado = true; agendar(); });
+            texto.addEventListener("focusout", () => { pausado = false; agendar(); });
+        }
+        new IntersectionObserver(([e]) => { naTela = e.isIntersecting; agendar(); }, { threshold: 0.35 }).observe(cena);
+        document.addEventListener("visibilitychange", agendar);
+    }
     // "ver tratamento" abre a mesma janela dos cartões de tratamentos
     document.querySelectorAll("[data-abre-tratamento]").forEach((b) => b.addEventListener("click", () => {
         const alvo = document.querySelector(`.tratamento[data-treatment="${b.dataset.abreTratamento}"]`);
         if (alvo) alvo.click();
     }));
-    if (cena) {
-        atualizarCena();
-        window.addEventListener("scroll", atualizarCena, { passive: true });
-        window.addEventListener("resize", atualizarCena);
-    }
 
     /* ---------- o modelo 3D ---------- */
     function iniciar3D() {
@@ -326,6 +334,7 @@
             requestAnimationFrame(quadro);
         }
         window.addEventListener("scroll", acordar, { passive: true });
+        window.addEventListener("implante:acordar", acordar);
         document.addEventListener("visibilitychange", () => { if (!document.hidden) acordar(); });
         renderer.autoClear = false;
         document.documentElement.classList.add("implante-3d");
