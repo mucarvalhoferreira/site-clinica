@@ -8,6 +8,7 @@
                              cada parte e no fim vira vidro (planejamento)
      data-implante="montado" implante inteiro girando devagar
      data-implante="vidro"   implante em vidro com contorno dourado
+     data-implante="dente"   um dente inteiro (coroa e duas raízes) em vidro dourado
 
    O desenho é feito numa única tela fixa, só dentro do espaço reservado
    de cada marcação (nunca por cima de textos). Sem WebGL, sem internet
@@ -199,8 +200,25 @@
 
         const modelo = new THREE.Group();
         modelo.add(coroa, pilar, implante);
+
+        // dente inteiro (data-implante="dente"): a mesma coroa com duas raízes
+        const perfilRaiz = [[0, 0.28], [0.26, 0.28], [0.27, 0.05], [0.25, -0.4], [0.2, -0.85], [0.12, -1.18], [0.05, -1.3], [0, -1.31]];
+        const dente = new THREE.Group();
+        dente.add(new THREE.Mesh(gCoroa, porcelana));
+        dente.add(contorno(perfilCoroa, 12, [2, 5, 6, 9]));
+        [-1, 1].forEach((lado) => {
+            const raiz = new THREE.Group();
+            raiz.add(new THREE.Mesh(lathe(perfilRaiz, 48), porcelana));
+            raiz.add(contorno(perfilRaiz, 8, [2, 3, 4]));
+            raiz.position.x = 0.17 * lado;
+            raiz.rotation.z = 0.1 * lado;
+            dente.add(raiz);
+        });
+        dente.position.y = 0.09;
+        dente.visible = false;
+
         const corpo = new THREE.Group();      // inclinação e giro
-        corpo.add(modelo);
+        corpo.add(modelo, dente);
         cena3d.add(corpo);
 
         /* --- estado animado (vai suavemente até o alvo) --- */
@@ -215,7 +233,7 @@
         function definirAlvo(ancora) {
             const tipo = ancora.dataset.implante;
             alvo.abre = 0; alvo.vidro = 0; alvo.foco = [1, 1, 1];
-            if (tipo === "vidro") alvo.vidro = 1;
+            if (tipo === "vidro" || tipo === "dente") alvo.vidro = 1;
             if (tipo === "peca") {
                 const passo = Number(cena && cena.dataset.passo) || 0;
                 if (passo >= 1 && passo <= 3) {
@@ -312,7 +330,10 @@
 
             // posição e tamanho: centro do espaço reservado
             const r = ativa.getBoundingClientRect();
-            const altura = 3.35 + 1.3 * e;
+            const ehDente = ativa.dataset.implante === "dente";
+            modelo.visible = !ehDente;
+            dente.visible = ehDente;
+            const altura = ehDente ? 2.75 : 3.35 + 1.3 * e;
             const escala = Math.min((r.height * 0.88) / altura, (r.width * 0.88) / 1.8);
             corpo.position.set(r.left + r.width / 2, -(r.top + r.height / 2), 0);
             corpo.scale.setScalar(escala);
