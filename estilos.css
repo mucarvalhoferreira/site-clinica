@@ -1875,3 +1875,30 @@ main { overflow-x: clip; }
 @keyframes seloGira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .selo-giro { animation: none; } }
 @media (max-width: 900px) { .sobre-selo { display: none; } }
+
+/* ---- prévia do mapa (o Google Maps só carrega ao clicar em "Ver mapa") ---- */
+.localizacao-mapa { position: relative; background: linear-gradient(160deg, #0A2A5E, #061B40); }
+.localizacao-mapa iframe[hidden], .mapa-capa[hidden] { display: none; }
+.mapa-capa {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: var(--s4); text-align: center; color: var(--marfim); overflow: hidden; isolation: isolate;
+}
+.mapa-capa::before {   /* ruas desenhadas em linhas finas, como um mapa estilizado */
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.35;
+    background:
+        repeating-linear-gradient(28deg, transparent 0 46px, rgba(224, 179, 65, 0.25) 46px 47px),
+        repeating-linear-gradient(-62deg, transparent 0 64px, rgba(245, 240, 230, 0.16) 64px 65px);
+}
+.mapa-pino {
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 26px;
+    color: var(--marinho); background: linear-gradient(135deg, #F4D27A, #C9962E);
+    box-shadow: 0 0 0 10px rgba(224, 179, 65, 0.16), 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+}
+.mapa-capa-end { font-size: 17px; line-height: 1.5; }
+.mapa-botao {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 12px 26px; border-radius: 999px;
+    border: 1px solid rgba(245, 240, 230, 0.35); background: rgba(245, 240, 230, 0.08); color: var(--marfim);
+    font: 600 15px var(--texto); transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.mapa-botao:hover { background: var(--ouro); border-color: var(--ouro); color: var(--marinho); }
+.mapa-aviso { font-size: 12.5px; opacity: 0.6; max-width: 30ch; }

@@ -16,7 +16,14 @@
     const linkWhats = (texto) => `https://wa.me/${telefoneWhats}?text=${encodeURIComponent(texto)}`;
     document.getElementById("agendar-link").href = linkWhats(mensagemAgendamento);
     document.querySelectorAll("[data-whats-agendar]").forEach((a) => { a.href = linkWhats(mensagemAgendamento); });
-    document.getElementById("localizacao-mapa-iframe").src = `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`;
+    // o mapa do Google só carrega quando a pessoa clica em "Ver mapa"
+    const mapaIframe = document.getElementById("localizacao-mapa-iframe");
+    document.getElementById("mapa-mostrar").addEventListener("click", () => {
+        mapaIframe.src = `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`;
+        mapaIframe.hidden = false;
+        document.getElementById("mapa-capa").hidden = true;
+        mapaIframe.focus();
+    });
     document.getElementById("localizacao-direcoes").href = `https://www.google.com/maps/dir/?api=1&destination=${enderecoCodificado}`;
 
     /* ---------- topo: fica sólido ao rolar; menu do celular ---------- */

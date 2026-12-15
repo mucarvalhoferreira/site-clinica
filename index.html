@@ -48,7 +48,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <link rel="stylesheet" href="sites-incriveis.css">
     <link rel="stylesheet" href="fontes/butler/butler.css">
@@ -57,7 +57,7 @@
     <script src="site.js" defer></script>
     <script src="agenda.js" defer></script>
     <script src="js/galeria-paineis.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="js/implante-3d.js" defer></script>
 </head>
 
@@ -573,7 +573,14 @@
                 </a>
             </div>
             <div class="localizacao-mapa" data-fx="direita" data-fx-atraso="150">
-                <iframe id="localizacao-mapa-iframe" title="Mapa do Centro Odontológico Imperial" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <!-- o mapa do Google só carrega quando a pessoa pede (privacidade e menos avisos do navegador) -->
+                <div class="mapa-capa" id="mapa-capa">
+                    <span class="mapa-pino" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                    <p class="mapa-capa-end">Rua Imperial, 210 · Bairro Imperial<br>São José do Rio Preto — SP</p>
+                    <button type="button" class="mapa-botao" id="mapa-mostrar"><i class="fa-solid fa-map" aria-hidden="true"></i> Ver mapa</button>
+                    <p class="mapa-aviso">Ao abrir o mapa, o Google Maps é carregado nesta página.</p>
+                </div>
+                <iframe id="localizacao-mapa-iframe" title="Mapa do Centro Odontológico Imperial" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
             </div>
         </div>
 
