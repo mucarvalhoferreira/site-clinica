@@ -12,7 +12,10 @@
     const enderecoClinica = "Centro Odontológico Imperial, Rua Imperial, 210, Bairro Imperial, São José do Rio Preto, SP, Brasil";
     const enderecoCodificado = encodeURIComponent(enderecoClinica);
 
-    document.getElementById("agendar-link").href = `https://wa.me/${telefoneWhats}?text=${encodeURIComponent(mensagemAgendamento)}`;
+    // todos os botões de agendar levam para o WhatsApp da clínica
+    const linkWhats = (texto) => `https://wa.me/${telefoneWhats}?text=${encodeURIComponent(texto)}`;
+    document.getElementById("agendar-link").href = linkWhats(mensagemAgendamento);
+    document.querySelectorAll("[data-whats-agendar]").forEach((a) => { a.href = linkWhats(mensagemAgendamento); });
     document.getElementById("localizacao-mapa-iframe").src = `https://www.google.com/maps?q=${enderecoCodificado}&output=embed`;
     document.getElementById("localizacao-direcoes").href = `https://www.google.com/maps/dir/?api=1&destination=${enderecoCodificado}`;
 
@@ -195,12 +198,13 @@
     });
 
     let tratamentoAberto = null;
+    // "Agendar pelo WhatsApp" na janela do tratamento: a mensagem já diz qual tratamento
     document.getElementById("tratamento-modal-agendar").addEventListener("click", () => {
-        const origem = acionadorAnterior;
-        fecharJanela();
-        clearTimeout(fechamento);
-        modalTratamento.hidden = true;
-        if (window.imperialAgenda) window.imperialAgenda.abrir(origem, tratamentoAberto);
+        const t = tratamentos[tratamentoAberto];
+        const texto = t
+            ? `Olá! Vim pelo site do Centro Odontológico Imperial e gostaria de agendar uma avaliação sobre ${t.nome}. Poderiam me informar os horários disponíveis?`
+            : mensagemAgendamento;
+        window.open(linkWhats(texto), "_blank", "noopener");
     });
 
     /* ---------- ampliar fotos (resultados e ambientes) ---------- */
