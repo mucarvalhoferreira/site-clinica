@@ -374,9 +374,6 @@ body { background: radial-gradient(ellipse at 50% -10%, #0c2c62 0%, var(--fundo)
    FONTE BUTLER nos títulos dos painéis (a mesma dos títulos do site)
    Licença em fontes/butler/Butler-EULA-v2-00.pdf
    ========================================================= */
-@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Rmn.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-Med.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Butler"; src: url("fontes/butler/Butler-Free-SBd.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
 :root { --titulo: "Butler", "Playfair Display", Georgia, serif; }
 
 /* =========================================================
