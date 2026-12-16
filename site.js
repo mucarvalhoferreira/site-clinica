@@ -162,7 +162,7 @@
 
     const registrosProfissionais = {
         "Dr. Luciano Pedrin": "Cirurgião-dentista · Especialista em Prótese Dentária · CRO-SP 53216",
-        "Dra. Sandra Cristina": "Cirurgiã-dentista · Clínica geral · CRO-SP 49856"
+        "Dra. Sandra Cristina": "Cirurgiã-dentista · Especialista em Endodontia · CRO-SP 49856"
     };
 
     const modalTratamento = document.getElementById("tratamento-modal");
