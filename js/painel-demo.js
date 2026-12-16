@@ -18,7 +18,7 @@
     const TELEFONES = Object.fromEntries(NOMES.map((n, i) => [n, `(17) 90000-${String(1001 + i * 37).padStart(4, "0")}`]));
     const ANOTACOES = ["Vem com a mãe", "Sensibilidade no dente de trás", "Remarcou por telefone", "Prefere horário cedo", "Primeira consulta", "Trazer exames"];
 
-    // mesmos dentistas e tratamentos do banco de verdade (supabase/01-agenda.sql)
+    // mesmos dentistas e tratamentos do banco de verdade (pasta "Banco de dados (Supabase)", arquivo 01-agenda.sql)
     const dentistas = [
         { id: "luciano", nome: "Dr. Luciano Pedrin Carvalho Ferreira", ativo: true },
         { id: "sandra", nome: "Dra. Sandra Cristina Salustiano Carvalho Ferreira", ativo: true }

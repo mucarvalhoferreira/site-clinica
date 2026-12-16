@@ -681,7 +681,7 @@
             const { data, error } = await db.rpc("lista_pacientes", { p_busca: busca.value.trim() || null });
             if (meu !== pedido) return;
             if (error) {
-                lista.replaceChildren(el("p", { class: "pn-erro", text: semCadastro(error) ? "Falta ligar o cadastro de pacientes no banco: rode o arquivo supabase/05-cadastro-pacientes.sql no Supabase." : mensagemErro(error) }));
+                lista.replaceChildren(el("p", { class: "pn-erro", text: semCadastro(error) ? "Falta ligar o cadastro de pacientes no banco: rode o arquivo 05-cadastro-pacientes.sql (pasta Banco de dados) no Supabase." : mensagemErro(error) }));
                 return;
             }
             info.textContent = data.length ? `${data.length} paciente${data.length > 1 ? "s" : ""}${busca.value.trim() ? " encontrado" + (data.length > 1 ? "s" : "") : ""}` : "";
@@ -712,7 +712,7 @@
         janela.classList.add("larga");
 
         Promise.all([lerCadastro(chave).catch((e) => { if (semCadastro(e)) return { faltaSql: true }; throw e; }), db.rpc("historico_por_chave", { p_chave: chave })]).then(([c, h]) => {
-            if (c && c.faltaSql) { corpo.replaceChildren(el("p", { class: "pn-erro", text: "Falta ligar o cadastro de pacientes no banco: rode o arquivo supabase/05-cadastro-pacientes.sql no Supabase." })); return; }
+            if (c && c.faltaSql) { corpo.replaceChildren(el("p", { class: "pn-erro", text: "Falta ligar o cadastro de pacientes no banco: rode o arquivo 05-cadastro-pacientes.sql (pasta Banco de dados) no Supabase." })); return; }
             const hist = h.error ? [] : (h.data || []);
             const cad = c || {};
             const campoTexto = (rotulo, valor, attrs) => { const i = el(attrs && attrs.rows ? "textarea" : "input", { ...attrs }); i.value = valor || ""; return [campo(rotulo, i), i]; };
